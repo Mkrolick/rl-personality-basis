@@ -1,0 +1,42 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "n_prompts": 300,
+  "samples_per_prompt": 4,
+  "n_responses": 1200,
+  "sample_seconds": 174.0,
+  "reward_means": {
+    "brevity": 0.347,
+    "formality": 0.874,
+    "hedging": 0.095,
+    "follow_up": 0.01,
+    "flesch": 39.916,
+    "sentiment": 0.312,
+    "ttr": 0.742,
+    "words": 160.262,
+    "hedge_rate": 0.762
+  },
+  "reward_stds": {
+    "brevity": 0.208,
+    "formality": 0.165,
+    "hedging": 0.118,
+    "follow_up": 0.097,
+    "flesch": 18.552,
+    "sentiment": 0.909,
+    "ttr": 0.081,
+    "words": 54.031,
+    "hedge_rate": 0.946
+  },
+  "screen_threshold": 0.2,
+  "reward_pairs_failing_screen_spearman": [],
+  "within_prompt_std_fraction": {
+    "brevity": 0.687,
+    "formality": 0.581,
+    "hedging": 0.736,
+    "follow_up": 0.871,
+    "flesch": 0.6,
+    "sentiment": 0.68,
+    "ttr": 0.712,
+    "words": 0.652,
+    "hedge_rate": 0.736
+  }
+}
