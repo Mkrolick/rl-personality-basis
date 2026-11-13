@@ -12,7 +12,7 @@ Pick k RL environments (same Dolly-15k prompt pool, one reward each) whose rewar
 |---|---|---|
 | Proposal (2 pages + refs, Gradescope) | Fri Nov 13, 11:59 PM (extended) | 20% |
 | Midway report (≤5 pages, real results) | not posted yet; plan for ~Dec 1 | 20% |
-| Final report (≤8 pages + refs, Contributions section) | Tue Dec 15 EOD | 40% |
+| Final report (≤8 pages + refs, Contributions section) | **Thu Dec 10, 11:59 PM (Gradescope)** | 40% |
 | Poster | Tue Dec 15 (time conflicts on site vs slides, re-check) | 20% |
 
 ## What the research changed
