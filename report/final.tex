@@ -1,0 +1,71 @@
+\documentclass{article}
+\usepackage[preprint]{neurips_2024}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{Custom project: Linearly Independent\\RL Environments as a Personality Basis}
+
+\author{
+  Malcolm Krolick \\ \texttt{mkrolic1@jh.edu}
+  \And
+  Isaac Cissna \\ \texttt{icissna1@jh.edu}
+}
+
+\makeatletter\renewcommand{\@noticestring}{}\makeatother
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\todo{write last, from the results.}
+\end{abstract}
+
+\section{Introduction}
+Tools for steering a language model's personality, such as linear probes, steering vectors and persona vectors \citep{chen2025persona}, are directions inside one model's activation space and have to be re-extracted for every model. An RL environment is only a prompt pool and a reward, so it can be run on any model. We ask whether a small set of RL environments can serve as a basis for personality: each environment moves the model along its own axis, the effects add when environments are mixed, a model's training mixture can be read back from its behavior, and the same environment produces the same behavioral change in a different model family.
+
+We use four environments on one prompt pool (brevity, informality, hedging and ending with a follow-up question), chosen so that their rewards are uncorrelated on the base model ($|\rho|\le0.12$). We train one GRPO run per environment on Qwen2.5-0.5B-Instruct and test independence (E1), superposition (E2), inversion of hidden mixtures from held-out metrics (E3) and transfer to OLMo-2-1B-Instruct (E4).
+
+\section{Related Work}
+\textbf{Trait spillover.} \citet{hunter2026propensities} raise 24 propensities with SFT and GRPO and measure how each spills onto the others; \citet{bhandari2026interfere} find Big Five steering vectors remain coupled after orthogonalization. They measure coupling; we try to construct a basis that avoids it and test superposition and inversion. \textbf{Reward mixing.} Rewarded soups \citep{rame2023rewarded}, personalized soups \citep{jang2023personalized} and directional preference alignment \citep{wang2024dpa} steer with reward weights. We ask whether \emph{separately trained} single-reward updates compose and can be inverted. Task arithmetic \citep{ilharco2023task} does this for supervised deltas. \textbf{Personality steering.} Persona vectors \citep{chen2025persona} and activation steering \citep{turner2023actadd,panickssery2024caa} rely on linear representations \citep{park2023linear}; personality vectors \citep{sun2025personality} use SFT weight deltas. Transferring steering across models needs a learned map between activation spaces \citep{oozeer2025transfer}. \textbf{Inversion.} Data mixture inference \citep{hayase2024mixture} recovers pre-training mixtures from tokenizers; our setting is easier because the basis is known and finite.
+
+\section{Methods}
+\textbf{Prompts.} databricks-dolly-15k \citep{conover2023dolly}, open-ended categories (open QA, general QA, brainstorming, creative writing) without context passages: 4{,}000 training prompts and 500 held-out prompts, fixed across all runs.
+
+\textbf{Environments.} Four rewards, each in $[0,1]$. \emph{Brevity}: $1-\min(\text{words},250)/250$, and 0 under 8 words. \emph{Informality}: $1-P(\text{formal})$ from the s-nlp RoBERTa formality ranker; the base model is near the formality ceiling (mean $P=0.87$), so the environment pushes the other way. \emph{Hedging}: hedge cues per 100 words from a fixed lexicon, capped at 8 and set to 0 when the text is repetitive. \emph{Follow-up}: 1 if the response ends with a question addressed to the user, 0.5 for another final question, 0.25 for a generic one (``Anything else?''), else 0. On 1{,}200 base-model samples every pairwise Spearman correlation between rewards is $|\rho|\le0.12$.
+
+\textbf{Training.} GRPO \citep{shao2024deepseekmath} in TRL with LoRA \citep{hu2022lora} ($r=16$, $\alpha=32$, all linear layers) on Qwen2.5-0.5B-Instruct \citep{qwen2025}: 300 steps, 8 prompts per step, 8 generations per prompt (16 for follow-up, which the base model does only $\sim$1\% of the time), learning rate $10^{-5}$, KL coefficient $\beta=0.02$, sampling temperature 0.9, 256 completion tokens with truncated completions masked. Two seeds per environment. Mixtures use TRL's weighted sum of rewards. All runs on single A100 40\,GB GPUs.
+
+\textbf{Evaluation and signatures.} Each model answers the 500 held-out prompts once (temperature 0.7). We score the four reward metrics and metrics that were never rewarded: sentiment (DistilBERT SST-2), type--token ratio, Flesch reading ease, sentence count, and the base model's perplexity of the response. A run's \emph{behavioral signature} is its mean shift on each metric relative to the base model, in units of the base model's per-metric standard deviation. Its \emph{parametric signature} is the LoRA update $\Delta W=\tfrac{\alpha}{r}BA$ for every adapted matrix (the product, since the factors are not unique).
+
+\section{Experiments and Results}
+\subsection{E1: independence}
+\todo{crosstalk heatmap (Fig.~1); singular values and condition number of the signature matrix; same-env seed cosine vs.\ cross-env cosine; $\Delta W$ cosine and principal angles vs.\ seed floor.}
+
+\subsection{E2: superposition}
+\todo{two-env mixtures: cosine between observed signature and weighted sum of single-env signatures; least-squares coefficients; residual.}
+
+\subsection{E3: inversion}
+\todo{hidden 4-way mixtures: NNLS-recovered weights from all metrics and from held-out metrics only, L1 error vs.\ uniform baseline, bootstrap CIs (Table~1).}
+
+\subsection{E4: transfer to OLMo-2-1B}
+\todo{OLMo signatures vs.\ Qwen signatures: per-env cosine, crosstalk.}
+
+\section{Discussion and Limitations}
+\todo{what held, what did not. Limitations: four surface-style rewards; one prompt pool; 0.5B and 1B models; one sample per held-out prompt; no SFT baseline or activation-space signatures.}
+
+\section*{Contributions}
+\todo{who did what.}
+
+\begin{thebibliography}{99}
+\input{refs_body}
+\end{thebibliography}
+
+\end{document}
