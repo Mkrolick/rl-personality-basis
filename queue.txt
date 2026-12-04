@@ -1,0 +1,10 @@
+# tag | train_grpo.py args   (Qwen2.5-0.5B-Instruct, 300 steps by default)
+# follow_up uses 16 generations: the base model ends with a question only ~1% of the time.
+brevity_s0     | --rewards brevity --seed 0
+informality_s0 | --rewards informality --seed 0
+hedging_s0     | --rewards hedging --seed 0
+follow_up_s0   | --rewards follow_up --seed 0 --num-generations 16
+brevity_s1     | --rewards brevity --seed 1
+informality_s1 | --rewards informality --seed 1
+hedging_s1     | --rewards hedging --seed 1
+follow_up_s1   | --rewards follow_up --seed 1 --num-generations 16
