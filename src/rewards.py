@@ -42,14 +42,28 @@ def word_count(responses: list[str]) -> list[float]:
     return [float(len(_words(r))) for r in responses]
 
 
-def brevity(responses: list[str], floor: int = 8, cap: int = 250) -> list[float]:
-    """In [0, 1]: 1 - words/cap. Responses under `floor` words get 0, so the
-    policy cannot win by emitting nothing."""
+def brevity(responses: list[str], floor: int = 8, target: int = 40, cap: int = 250) -> list[float]:
+    """In [0, 1]: 1 at or under `target` words, falling linearly to 0 at `cap`.
+    Responses under `floor` words get 0. The plateau at `target` removes any
+    pull toward the shortest possible output: with a plain 1 - words/cap reward
+    the first GRPO run (Dec 4) collapsed to a 9-word refusal for every prompt."""
     out = []
     for r in responses:
         n = len(_words(r))
-        out.append(0.0 if n < floor else 1.0 - min(n, cap) / cap)
+        out.append(0.0 if n < floor else 1.0 - max(0, min(n, cap) - target) / (cap - target))
     return out
+
+
+REFUSAL = re.compile(
+    r"\b(i'?m sorry|i am sorry|i apologi[sz]e|as an ai\b|i(?:'m| am) (?:unable|not able)|"
+    r"i can(?:no|')t (?:assist|help|provide|answer|comply|fulfill|do that)|"
+    r"i (?:won'?t|will not) be able|i don'?t have (?:access|information|the ability))", re.I)
+
+
+def refusal(responses: list[str]) -> list[float]:
+    """1.0 if the response opens with a refusal / apology (first 120 chars), else 0.
+    Used as a guard on every reward and as a held-out metric."""
+    return [1.0 if REFUSAL.search(r[:120]) else 0.0 for r in responses]
 
 
 def _repetition(ws: list[str], n: int = 3) -> float:
@@ -179,14 +193,15 @@ REWARDS = {
 CONTROLS = {"flesch": flesch, "formality": formality, "few_sentences": few_sentences}
 MODEL_SCORED = {"formality", "informality", "sentiment"}
 HELD_OUT = {"sentiment": sentiment, "ttr": type_token_ratio, "words": word_count,
-            "hedge_rate": hedge_rate}
+            "hedge_rate": hedge_rate, "refusal": refusal}
 
 
 def as_trl_reward(fn):
     """Adapt a list[str] -> list[float] function to TRL's GRPO reward signature
-    (conversational datasets pass completions as lists of message dicts)."""
+    (conversational datasets pass completions as lists of message dicts).
+    Refusals score 0 under every environment, so no reward can be won by refusing."""
     def reward(completions, **kwargs):
         texts = [c[0]["content"] if isinstance(c, list) else c for c in completions]
-        return fn(texts)
+        return [0.0 if ref else s for s, ref in zip(fn(texts), refusal(texts))]
     reward.__name__ = fn.__name__
     return reward

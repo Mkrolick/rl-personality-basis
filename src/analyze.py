@@ -26,7 +26,7 @@ import pandas as pd
 
 ENVS = ["brevity", "informality", "hedging", "follow_up"]
 SIGNATURE_METRICS = ENVS + ["sentiment", "ttr", "hedge_rate", "words", "flesch",
-                            "few_sentences", "log_base_ppl"]
+                            "few_sentences", "log_base_ppl", "refusal"]
 HELD_OUT = ["sentiment", "ttr", "log_base_ppl"]  # never rewarded, not lexical rewards
 
 
