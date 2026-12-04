@@ -1,0 +1,5 @@
+# E4 transfer: same four environments on a second model family (ungated OLMo-2 1B Instruct)
+olmo_brevity_s0     | --model allenai/OLMo-2-0425-1B-Instruct --rewards brevity --seed 0
+olmo_informality_s0 | --model allenai/OLMo-2-0425-1B-Instruct --rewards informality --seed 0
+olmo_hedging_s0     | --model allenai/OLMo-2-0425-1B-Instruct --rewards hedging --seed 0
+olmo_follow_up_s0   | --model allenai/OLMo-2-0425-1B-Instruct --rewards follow_up --seed 0 --num-generations 16
