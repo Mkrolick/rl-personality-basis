@@ -14,6 +14,7 @@ import json
 import random
 from pathlib import Path
 
+import torch
 from datasets import Dataset, load_dataset
 from peft import LoraConfig
 from trl import GRPOConfig, GRPOTrainer
@@ -46,6 +47,10 @@ def main():
     ap.add_argument("--lora-r", type=int, default=16)
     ap.add_argument("--vllm", action="store_true")
     ap.add_argument("--out-root", default="runs")
+    ap.add_argument("--num-generations", type=int, default=8)
+    ap.add_argument("--prompts-per-step", type=int, default=8)
+    ap.add_argument("--max-len", type=int, default=256)
+    ap.add_argument("--save-steps", type=int, default=100)
     a = ap.parse_args()
 
     tag = "+".join(a.rewards) if not a.weights else "+".join(f"{r}{w:g}" for r, w in zip(a.rewards, a.weights))
@@ -54,12 +59,13 @@ def main():
     (out / "run_args.json").write_text(json.dumps(vars(a), indent=2))
 
     train, _ = build_splits()
-    # Model-based scorers run on GPU 0 alongside the policy; they are small.
+    # Model-based scorers run on the policy's device; they are small.
+    dev = "cuda:0" if torch.cuda.is_available() else ("mps" if torch.backends.mps.is_available() else "cpu")
     funcs = []
     for name in a.rewards:
         fn = R.REWARDS[name]
         if name in R.MODEL_SCORED:
-            fn = (lambda texts, _f=fn: _f(texts, device=0))
+            fn = (lambda texts, _f=fn: _f(texts, device=dev))
             fn.__name__ = name
         funcs.append(R.as_trl_reward(fn))
 
@@ -69,16 +75,16 @@ def main():
         max_steps=a.steps,
         learning_rate=a.lr,
         beta=a.beta,                       # TRL default is 0.0; keep a KL anchor so style rewards don't collapse the model
-        num_generations=8,
-        per_device_train_batch_size=16,
-        gradient_accumulation_steps=4,     # 64 completions = 8 prompts x 8 generations per step
-        max_completion_length=256,
+        num_generations=a.num_generations,
+        per_device_train_batch_size=a.num_generations * 2,
+        gradient_accumulation_steps=max(1, a.prompts_per_step // 2),  # default 64 completions = 8 prompts x 8 generations
+        max_completion_length=a.max_len,
         temperature=0.9,
         mask_truncated_completions=True,
         reward_weights=a.weights,          # rewards are all in [0, 1], so weights are comparable
-        bf16=True,
-        logging_steps=5,
-        save_steps=100,
+        bf16=dev.startswith("cuda"),
+        logging_steps=1 if a.steps <= 20 else 5,
+        save_steps=a.save_steps,
         report_to="none",
         use_vllm=a.vllm,
         vllm_mode="colocate",
