@@ -92,7 +92,7 @@ def main():
         print(json.dumps(s), flush=True)
         table.append(s)
         (out / f"samples_{env}.json").write_text(json.dumps(samples[:40], indent=1))
-        if a.write_filter and len(keep) >= 300:
+        if a.write_filter and len(keep) >= 200:
             envs.FILTERED.mkdir(parents=True, exist_ok=True)
             json.dump(keep, open(envs.FILTERED / f"{env}.json", "w"))
     (out / "gate.json").write_text(json.dumps(table, indent=1))
@@ -100,3 +100,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import os
+    os._exit(0)   # vLLM engine shutdown can hang

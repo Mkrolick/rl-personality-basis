@@ -75,7 +75,19 @@ def items():
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
+SYSTEM = None   # prompting baseline: a persona/trait instruction added to every prompt
+
+
+def _with_system(m):
+    if not SYSTEM:
+        return m
+    if m and m[0]["role"] == "system":
+        return [{"role": "system", "content": SYSTEM + "\n\n" + m[0]["content"]}] + m[1:]
+    return [{"role": "system", "content": SYSTEM}] + m
+
+
 def gen1(model, lora, msgs, temp, max_tokens):
+    msgs = [_with_system(m) for m in msgs]
     return [o[0] for o in generate(model, msgs, n=1, temperature=temp, max_tokens=max_tokens, lora=lora,
                                    seed=1234)]
 
@@ -269,8 +281,11 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--adapters", nargs="+", required=True, help="tag=path (empty path = base model)")
     ap.add_argument("--force", action="store_true")
+    ap.add_argument("--system", default=None, help="system instruction added to every prompt (prompting baseline)")
     a = ap.parse_args()
     E.DEVICE = "cuda"
+    global SYSTEM
+    SYSTEM = a.system
     for spec in a.adapters:
         tag, _, path = spec.partition("=")
         d = Path(a.out) / tag
@@ -288,3 +303,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    import os
+    os._exit(0)   # vLLM engine shutdown can hang

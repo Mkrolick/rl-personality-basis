@@ -10,7 +10,9 @@ from __future__ import annotations
 _LLM = {}
 
 
-def get_llm(model: str, lora: bool = False, max_lora_rank: int = 16):
+def get_llm(model: str, lora: bool = False, max_lora_rank: int | None = None):
+    import os
+    max_lora_rank = max_lora_rank or int(os.environ.get("VLLM_MAX_LORA_RANK", 16))  # summed adapters need more
     key = (model, lora)
     if key not in _LLM:
         from vllm import LLM
