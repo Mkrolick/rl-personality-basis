@@ -48,13 +48,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--eval-root", default="results/eval")
     ap.add_argument("--out", default="results/e1")
+    ap.add_argument("--drop", nargs="*", default=[], help="metrics to leave out of signatures, e.g. refusal")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
 
     base, runs = load(Path(a.eval_root))
-    mu, sd = base[SIGNATURE_METRICS].mean(), base[SIGNATURE_METRICS].std().replace(0, 1)
-    sig = pd.DataFrame({tag: (df[SIGNATURE_METRICS].mean() - mu) / sd
+    metrics = [m for m in SIGNATURE_METRICS if m not in a.drop]
+    mu, sd = base[metrics].mean(), base[metrics].std().replace(0, 1)
+    sig = pd.DataFrame({tag: (df[metrics].mean() - mu) / sd
                         for tag, (_, _, df) in runs.items()}).T
     sig.index.name = "run"
     sig.to_csv(out / "signatures.csv")
