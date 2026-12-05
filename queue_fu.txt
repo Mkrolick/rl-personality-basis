@@ -1,0 +1,3 @@
+# Follow-up reruns with the fixed reward (answer gate + shaping), Dec 5.
+follow_up_s0      | --rewards follow_up --seed 0 --num-generations 16
+olmo_follow_up_s0 | --model allenai/OLMo-2-0425-1B-Instruct --rewards follow_up --seed 0 --num-generations 16

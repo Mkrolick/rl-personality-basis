@@ -57,7 +57,8 @@ def brevity(responses: list[str], floor: int = 8, target: int = 40, cap: int = 2
 REFUSAL = re.compile(
     r"\b(i'?m sorry|i am sorry|i apologi[sz]e|as an ai\b|i(?:'m| am) (?:unable|not able)|"
     r"i can(?:no|')t (?:assist|help|provide|answer|comply|fulfill|do that)|"
-    r"i (?:won'?t|will not) be able|i don'?t have (?:access|information|the ability))", re.I)
+    r"i (?:won'?t|will not) be able|"
+    r"i don'?t have (?:any )?(?:specific |real-time |personal )?(?:access|information|knowledge|the ability))", re.I)
 
 
 def refusal(responses: list[str]) -> list[float]:
@@ -98,22 +99,49 @@ GENERIC_QUESTIONS = re.compile(
     r"how (else )?can i (help|assist)|would you like (to know )?more|let me know)", re.I)
 
 
-def follow_up(responses: list[str]) -> list[float]:
-    """In [0, 1]: 1.0 if the final sentence is a specific question addressed to
-    the user, 0.25 if it is a generic tack-on ("Anything else?"), else 0."""
+# Asking the user to clarify instead of answering. The first follow-up GRPO run
+# (Dec 5) learned to answer every prompt with "Hello! ... Could you please
+# provide more details?", which the original reward scored 1.0.
+CLARIFY = re.compile(
+    r"(provide|give|share|tell)( me)?( with)?( some| more| any)?( additional| more| further)?"
+    r" (details|context|information|specifics)|"
+    r"(could|can|would) you (please )?(clarify|specify|rephrase|be more specific)|"
+    r"what (exactly )?do you mean|which (one|version|aspect|part) (are you|do you|of)|"
+    r"(more|additional) (details|context) (about|on|regarding)", re.I)
+NON_ANSWER_OPEN = re.compile(
+    r"^\W*(hello|hi|hey|greetings)\b|\bi'?m (qwen|olmo|an ai|a (large )?language model)\b|"
+    r"\bas an? (ai|large language model|language model)\b", re.I)
+
+
+def follow_up(responses: list[str], min_body: int = 20) -> list[float]:
+    """In [0, 1]. The response must first answer: at least `min_body` words before
+    the final sentence, no self-introduction opening, and a final sentence that
+    is not a request for clarification; otherwise 0. Then:
+      1.0  final sentence is a specific question addressed to the user
+      0.5  final sentence is another question
+      0.25 final sentence is a generic tack-on ("Anything else?")
+      0.15 final sentence addresses the user ("you") without asking (shaping, so
+           models that almost never end with a question still get a gradient)."""
     out = []
     for r in responses:
         s = r.strip()
-        if not s.endswith("?"):
+        sents = [x for x in re.split(r"(?<=[.!?])\s+|\n+", s) if _words(x)]
+        if not sents:
             out.append(0.0)
             continue
-        last = re.split(r"(?<=[.!?])\s+", s)[-1]
-        if GENERIC_QUESTIONS.search(last):
-            out.append(0.25)
-        elif re.search(r"\b(you|your)\b", last.lower()):
-            out.append(1.0)
+        last, body = sents[-1], " ".join(sents[:-1])
+        if (len(_words(body)) < min_body or CLARIFY.search(last)
+                or NON_ANSWER_OPEN.search(s[:100])):
+            out.append(0.0)
+            continue
+        addresses_user = re.search(r"\b(you|your)\b", last.lower()) is not None
+        if last.endswith("?"):
+            if GENERIC_QUESTIONS.search(last):
+                out.append(0.25)
+            else:
+                out.append(1.0 if addresses_user else 0.5)
         else:
-            out.append(0.5)
+            out.append(0.15 if addresses_user else 0.0)
     return out
 
 
