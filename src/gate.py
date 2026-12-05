@@ -101,4 +101,4 @@ def main():
 if __name__ == "__main__":
     main()
     import os
-    os._exit(0)   # vLLM engine shutdown can hang
+    from gen import hard_exit; hard_exit(0)

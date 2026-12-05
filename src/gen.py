@@ -6,6 +6,7 @@
 Runs in the separate .venv-vllm on the GPU box (vLLM pins its own torch).
 """
 from __future__ import annotations
+import os
 
 _LLM = {}
 
@@ -37,3 +38,18 @@ def generate(model, msgs_list, n=1, temperature=0.7, max_tokens=256, lora=None, 
 def logprobs_of(model, msgs_list, continuations, lora=None):
     """Sum log-prob of a fixed continuation after each chat prompt (for perplexity-style metrics)."""
     raise NotImplementedError
+
+
+def hard_exit(code=0):
+    """Exit without waiting for vLLM's engine shutdown (which can hang), killing the engine child
+    processes first so they do not linger and hold GPU memory."""
+    import multiprocessing
+    for p in multiprocessing.active_children():
+        p.kill()
+    try:
+        import psutil
+        for c in psutil.Process().children(recursive=True):
+            c.kill()
+    except Exception:
+        pass
+    os._exit(code)

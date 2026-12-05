@@ -33,4 +33,4 @@ res = {"sd_brevity": float(np.mean(sd_b)), "sd_hedging": float(np.mean(sd_h)), "
 Path(a.out).parent.mkdir(parents=True, exist_ok=True)
 Path(a.out).write_text(json.dumps(res, indent=1))
 print(json.dumps(res))
-os._exit(0)
+from gen import hard_exit; hard_exit(0)
