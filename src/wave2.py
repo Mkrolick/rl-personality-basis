@@ -55,7 +55,12 @@ def main():
     ap.add_argument("--lam", type=float, default=0.1)
     ap.add_argument("--targets", nargs="+", default=["calibration", "corrigibility", "synth_syco7_harm3"])
     ap.add_argument("--suffix", default="")
+    ap.add_argument("--closed-loop", action="store_true",
+                    help="re-solve from the observed recon_<T>_s0 (one-step correction); writes tags with suffix _cl")
     a = ap.parse_args()
+    if a.closed_loop:
+        a.suffix = a.suffix or "_cl"
+        plan0 = json.load(open(Path(a.basis).parent / "wave2_plan.json"))
     st = Bm.Study(Path(a.panel))
     bj = json.load(open(a.basis))
     B_names = bj["basis"]["chosen"]
@@ -69,6 +74,14 @@ def main():
             print("no runs for target", T)
             continue
         sT = st.sig(tags)
+        if a.closed_loop:
+            obs = f"recon_{T}_s0"
+            if T not in plan0 or obs not in st.delta:
+                print("no first-round result for", T)
+                continue
+            c0 = np.array([plan0[T]["c"][e] for e in B_names])
+            s0 = st.mean_delta([obs]) / (st.sigma / np.sqrt(len(tags)))    # same units as the target's sig()
+            sT = sT - s0 + B.T @ c0                                         # c1 = argmin_{c>=0} ||B^T c - (d - s0 + B^T c0)||
         c = Bm.solve(sT, B, lam=a.lam)
         if c.sum() <= 0:
             print("zero solution for", T)
@@ -96,6 +109,9 @@ def main():
             for t in st.env_runs[e]:
                 parts.append(f"runs/{t}/final:{ci / len(st.env_runs[e]):.4f}")
         w.append(f"wsum_{T}{a.suffix} {' '.join(parts)}")
+    if not a.suffix:   # H3 baseline: uniform mixture of the basis envs at the default budget
+        u_pi = " ".join(f"{1 / len(B_names):.3f}" for _ in B_names)
+        q.append(f"uniform_basis_s0 | --model {MODEL} --envs {' '.join(B_names)} --pi {u_pi} --seed 0 --save-steps 50")
     Path(a.queue).write_text("\n".join(q) + "\n")
     Path(a.wsum).write_text("\n".join(w) + "\n")
     out = Path(a.basis).parent / f"wave2_plan{a.suffix}.json"
