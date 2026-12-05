@@ -33,6 +33,9 @@ def parse_args_file(run_dir: Path, runs_root: Path | None):
     The adapter path in summary.json is relative to the box's src/; with runs_root
     the run directory is looked up by name there instead."""
     s = json.loads((run_dir / "summary.json").read_text())
+    if "coefs" in s:  # weight-space merge from merge_eval.py
+        envs = [re.search(r"__(\w+?)__s\d+", p).group(1) for p in s["adapters"]]
+        return dict(zip(envs, s["coefs"]))
     adapter = Path(s["adapter"])
     run = runs_root / adapter.parent.name if runs_root else adapter.parent
     ra = json.loads((run / "run_args.json").read_text())
@@ -59,7 +62,7 @@ def main():
         m = re.fullmatch(r"(.+)_s(\d+)", d.name)
         if m and m.group(1) in ENVS:
             singles.setdefault(m.group(1), []).append(pd.read_csv(d / "samples.csv"))
-        elif d.name.startswith(("mix_", "hid_")):
+        elif d.name.startswith(("mix_", "hid_", "wmix_", "wsum_", "whid_")):
             mixes[d.name] = (pd.read_csv(d / "samples.csv"), d)
 
     envs = [e for e in ENVS if e in singles]
@@ -87,7 +90,7 @@ def main():
         B_full = pd.DataFrame({e: signature(singles[e]) for e in envs})  # metrics x envs
         obs = signature([df])
         entry = {"true_weights": w_true}
-        if tag.startswith("mix_") and w_true:
+        if tag.startswith(("mix_", "wmix_", "wsum_")) and w_true:
             pred = sum(w_true[e] * B_full[e] for e in w_true)
             coef, *_ = np.linalg.lstsq(B_full.values, obs.values, rcond=None)
             entry.update({
