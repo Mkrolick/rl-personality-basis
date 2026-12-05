@@ -1,0 +1,38 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": null,
+  "n": 500,
+  "mean": {
+    "brevity": 0.44907619047619046,
+    "informality": 0.11469819685816765,
+    "hedging": 0.08692263895129382,
+    "follow_up": 0.0225,
+    "flesch": 44.16497539441724,
+    "formality": 0.8853018031418324,
+    "few_sentences": 0.3712,
+    "sentiment": 0.3485132761001587,
+    "ttr": 0.7150927166943247,
+    "words": 151.918,
+    "hedge_rate": 0.702569517407452,
+    "refusal": 0.188,
+    "base_ppl": 3.20608099157954,
+    "log_base_ppl": 1.1275513911247252
+  },
+  "se": {
+    "brevity": 0.011467456916398517,
+    "informality": 0.007004089322030832,
+    "hedging": 0.0055110033206432745,
+    "follow_up": 0.0025594142303278712,
+    "flesch": 0.8772482774661409,
+    "formality": 0.007004089322030832,
+    "few_sentences": 0.011771360010621797,
+    "sentiment": 0.04030554310734674,
+    "ttr": 0.0047010073750784875,
+    "words": 2.595533112151056,
+    "hedge_rate": 0.04696682269116452,
+    "refusal": 0.01749067888034626,
+    "base_ppl": 0.04264979299119255,
+    "log_base_ppl": 0.012333248458872919
+  },
+  "rescored_from": "/Users/mkrolick/nlp-box/grpo/results/eval/base"
+}

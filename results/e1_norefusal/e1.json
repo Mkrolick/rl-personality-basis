@@ -1,0 +1,61 @@
+{
+  "runs": [
+    "brevity_s0",
+    "brevity_s1",
+    "follow_up_s0",
+    "follow_up_s1",
+    "hedging_s0",
+    "hedging_s1",
+    "informality_s0",
+    "informality_s1"
+  ],
+  "singular_values_all_metrics": [
+    12.251812128116994,
+    3.754783559855036,
+    1.62852162698912,
+    1.3003932573865784
+  ],
+  "condition_number_all_metrics": 9.421620773964685,
+  "singular_values_reward_metrics": [
+    12.160796977269278,
+    2.024366156537913,
+    1.2928341624414137,
+    0.8801301702592512
+  ],
+  "rank_held_out_metrics": 3,
+  "on_target_shift": {
+    "brevity": 1.8774805467858424,
+    "informality": 1.2671582510108557,
+    "hedging": 1.0413727727650972,
+    "follow_up": 12.126455795989369
+  },
+  "max_off_target_abs_shift": {
+    "brevity": 0.29498144467473103,
+    "informality": 0.12989633495987948,
+    "hedging": 0.3729742064871743,
+    "follow_up": 0.7603035743771862
+  },
+  "seed_cosine": {
+    "brevity": [
+      0.9954611032896227
+    ],
+    "informality": [
+      0.9869263288708773
+    ],
+    "hedging": [
+      0.9605245379109123
+    ],
+    "follow_up": [
+      0.9928473442896304
+    ]
+  },
+  "cross_env_cosine_mean_abs": 0.16408653381107507,
+  "cross_env_cosine": {
+    "brevity~informality": -0.4020331549620365,
+    "brevity~hedging": -0.39201418615500677,
+    "brevity~follow_up": 0.0701742577388823,
+    "informality~hedging": -0.0013600479261173526,
+    "informality~follow_up": -0.08096689373761157,
+    "hedging~follow_up": 0.037970662346796066
+  }
+}

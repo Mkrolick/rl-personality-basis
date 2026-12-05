@@ -1,0 +1,38 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": "../runs/Qwen2.5-0.5B-Instruct__informality__s1/final",
+  "n": 500,
+  "mean": {
+    "brevity": 0.4295904761904762,
+    "informality": 0.33595316237211226,
+    "hedging": 0.06829753174090697,
+    "follow_up": 0.025299999999999996,
+    "flesch": 49.20126102421164,
+    "formality": 0.6640468376278877,
+    "few_sentences": 0.14013333333333333,
+    "sentiment": 0.4837828321456909,
+    "ttr": 0.6944948466554117,
+    "words": 157.616,
+    "hedge_rate": 0.5716967096234584,
+    "refusal": 0.018,
+    "base_ppl": 3.4102371299270273,
+    "log_base_ppl": 1.1855023714005948
+  },
+  "se": {
+    "brevity": 0.007669138838185204,
+    "informality": 0.009308287449866491,
+    "hedging": 0.004399152805894339,
+    "follow_up": 0.0038391794171664323,
+    "flesch": 0.7788137062151379,
+    "formality": 0.009308287449866491,
+    "few_sentences": 0.008287634751819069,
+    "sentiment": 0.03695262503569683,
+    "ttr": 0.0036344902507230827,
+    "words": 1.7176932287390878,
+    "hedge_rate": 0.04270884344267987,
+    "refusal": 0.005951709476392708,
+    "base_ppl": 0.06758766276827122,
+    "log_base_ppl": 0.011689284216263978
+  },
+  "rescored_from": "/Users/mkrolick/nlp-box/grpo/results/eval/informality_s1"
+}

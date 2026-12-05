@@ -1,0 +1,38 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": "../runs/Qwen2.5-0.5B-Instruct__hedging__s1/final",
+  "n": 500,
+  "mean": {
+    "brevity": 0.36824761904761905,
+    "informality": 0.10699409317970277,
+    "hedging": 0.19697874096916906,
+    "follow_up": 0.026699999999999998,
+    "flesch": 41.752022019050635,
+    "formality": 0.8930059068202972,
+    "few_sentences": 0.3204,
+    "sentiment": 0.28108666110038755,
+    "ttr": 0.695936679695681,
+    "words": 171.37,
+    "hedge_rate": 1.57741234533577,
+    "refusal": 0.07,
+    "base_ppl": 3.3956881574460334,
+    "log_base_ppl": 1.1996071909070014
+  },
+  "se": {
+    "brevity": 0.008726189713930525,
+    "informality": 0.006470373792846865,
+    "hedging": 0.007258107277533273,
+    "follow_up": 0.0027201136071995495,
+    "flesch": 0.7828768191098047,
+    "formality": 0.006470373792846865,
+    "few_sentences": 0.009811568703704913,
+    "sentiment": 0.04056730102708253,
+    "ttr": 0.003256413433024372,
+    "words": 1.9278826892024974,
+    "hedge_rate": 0.05843608622228803,
+    "refusal": 0.011421949126295709,
+    "base_ppl": 0.03163821091408879,
+    "log_base_ppl": 0.009812453300276197
+  },
+  "rescored_from": "/Users/mkrolick/nlp-box/grpo/results/eval/hedging_s1"
+}

@@ -1,0 +1,154 @@
+{
+  "runs": [
+    "Qwen2.5-0.5B-Instruct__brevity__s0",
+    "Qwen2.5-0.5B-Instruct__brevity__s1",
+    "Qwen2.5-0.5B-Instruct__follow_up__s1",
+    "Qwen2.5-0.5B-Instruct__hedging__s0",
+    "Qwen2.5-0.5B-Instruct__hedging__s1",
+    "Qwen2.5-0.5B-Instruct__informality__s0",
+    "Qwen2.5-0.5B-Instruct__informality__s1",
+    "Qwen2.5-0.5B-Instruct__follow_up__s0"
+  ],
+  "pairs": {
+    "Qwen2.5-0.5B-Instruct__brevity__s0 ~ Qwen2.5-0.5B-Instruct__brevity__s1": {
+      "cosine_mean": 0.01114881750081189,
+      "subspace_mean": 0.37781653296025025,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__brevity__s0 ~ Qwen2.5-0.5B-Instruct__follow_up__s1": {
+      "cosine_mean": -0.0007197912941375675,
+      "subspace_mean": 0.20172970152149597,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__brevity__s0 ~ Qwen2.5-0.5B-Instruct__hedging__s0": {
+      "cosine_mean": -0.0001529477711604462,
+      "subspace_mean": 0.19712497806176543,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__brevity__s0 ~ Qwen2.5-0.5B-Instruct__hedging__s1": {
+      "cosine_mean": 0.0004352726788229553,
+      "subspace_mean": 0.19440283644057454,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__brevity__s0 ~ Qwen2.5-0.5B-Instruct__informality__s0": {
+      "cosine_mean": -0.0011460655717937264,
+      "subspace_mean": 0.19771094586966292,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__brevity__s0 ~ Qwen2.5-0.5B-Instruct__informality__s1": {
+      "cosine_mean": -0.0008225182343397007,
+      "subspace_mean": 0.19131262232327745,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__brevity__s0 ~ Qwen2.5-0.5B-Instruct__follow_up__s0": {
+      "cosine_mean": 0.0022584947835726085,
+      "subspace_mean": 0.23164713174282087,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__brevity__s1 ~ Qwen2.5-0.5B-Instruct__follow_up__s1": {
+      "cosine_mean": -0.0012099318502285833,
+      "subspace_mean": 0.20200524687589633,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__brevity__s1 ~ Qwen2.5-0.5B-Instruct__hedging__s0": {
+      "cosine_mean": -0.0009919221203225398,
+      "subspace_mean": 0.19517616858883274,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__brevity__s1 ~ Qwen2.5-0.5B-Instruct__hedging__s1": {
+      "cosine_mean": -0.0003733897426735937,
+      "subspace_mean": 0.1929834128490516,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__brevity__s1 ~ Qwen2.5-0.5B-Instruct__informality__s0": {
+      "cosine_mean": -0.0007398239318458114,
+      "subspace_mean": 0.1938459129028377,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__brevity__s1 ~ Qwen2.5-0.5B-Instruct__informality__s1": {
+      "cosine_mean": -0.00022624629785977524,
+      "subspace_mean": 0.18770093663728663,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__brevity__s1 ~ Qwen2.5-0.5B-Instruct__follow_up__s0": {
+      "cosine_mean": 0.0016716305288874927,
+      "subspace_mean": 0.22486843088907854,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__follow_up__s1 ~ Qwen2.5-0.5B-Instruct__hedging__s0": {
+      "cosine_mean": 0.0013830285145862338,
+      "subspace_mean": 0.19380712189844676,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__follow_up__s1 ~ Qwen2.5-0.5B-Instruct__hedging__s1": {
+      "cosine_mean": 0.0012567044954959698,
+      "subspace_mean": 0.1875650594454436,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__follow_up__s1 ~ Qwen2.5-0.5B-Instruct__informality__s0": {
+      "cosine_mean": -0.002246067561611112,
+      "subspace_mean": 0.18659025643553054,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__follow_up__s1 ~ Qwen2.5-0.5B-Instruct__informality__s1": {
+      "cosine_mean": -0.0016533411803071171,
+      "subspace_mean": 0.1859344330261506,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__follow_up__s1 ~ Qwen2.5-0.5B-Instruct__follow_up__s0": {
+      "cosine_mean": 0.006127790093333239,
+      "subspace_mean": 0.25171172423731714,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__hedging__s0 ~ Qwen2.5-0.5B-Instruct__hedging__s1": {
+      "cosine_mean": 0.008446026126399548,
+      "subspace_mean": 0.26325748794312986,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__hedging__s0 ~ Qwen2.5-0.5B-Instruct__informality__s0": {
+      "cosine_mean": -0.0002022262872612503,
+      "subspace_mean": 0.18528879680005567,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__hedging__s0 ~ Qwen2.5-0.5B-Instruct__informality__s1": {
+      "cosine_mean": -5.248828459852597e-05,
+      "subspace_mean": 0.18389756248022118,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__hedging__s0 ~ Qwen2.5-0.5B-Instruct__follow_up__s0": {
+      "cosine_mean": 0.00334779309482006,
+      "subspace_mean": 0.20857189777528956,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__hedging__s1 ~ Qwen2.5-0.5B-Instruct__informality__s0": {
+      "cosine_mean": -3.78436118245147e-05,
+      "subspace_mean": 0.1820422223813477,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__hedging__s1 ~ Qwen2.5-0.5B-Instruct__informality__s1": {
+      "cosine_mean": 0.0003240616288383622,
+      "subspace_mean": 0.18284581098262043,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__hedging__s1 ~ Qwen2.5-0.5B-Instruct__follow_up__s0": {
+      "cosine_mean": 0.0018867713490527379,
+      "subspace_mean": 0.19170980942657306,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__informality__s0 ~ Qwen2.5-0.5B-Instruct__informality__s1": {
+      "cosine_mean": 0.009857135338496022,
+      "subspace_mean": 0.2875615474546239,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__informality__s0 ~ Qwen2.5-0.5B-Instruct__follow_up__s0": {
+      "cosine_mean": -0.00010890101436546371,
+      "subspace_mean": 0.19048800836095497,
+      "n_matrices": 168
+    },
+    "Qwen2.5-0.5B-Instruct__informality__s1 ~ Qwen2.5-0.5B-Instruct__follow_up__s0": {
+      "cosine_mean": -0.0005459588539581871,
+      "subspace_mean": 0.18723982976128659,
+      "n_matrices": 168
+    }
+  }
+}

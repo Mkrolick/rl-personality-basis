@@ -1,0 +1,38 @@
+{
+  "model": "allenai/OLMo-2-0425-1B-Instruct",
+  "adapter": "../runs/OLMo-2-0425-1B-Instruct__informality__s0/final",
+  "n": 500,
+  "mean": {
+    "brevity": 0.40604761904761905,
+    "informality": 0.14433138957619668,
+    "hedging": 0.05774659485585121,
+    "follow_up": 0.0132,
+    "flesch": 43.8747083622908,
+    "formality": 0.8556686104238034,
+    "few_sentences": 0.34826666666666667,
+    "sentiment": 0.4402440593242645,
+    "ttr": 0.6205344851305853,
+    "words": 160.606,
+    "hedge_rate": 0.46403461451691275,
+    "refusal": 0.008,
+    "base_ppl": 2.3435388449117744,
+    "log_base_ppl": 0.8323849722892046
+  },
+  "se": {
+    "brevity": 0.01085960259461596,
+    "informality": 0.0076573981918634446,
+    "hedging": 0.0038734136919097288,
+    "follow_up": 0.0019023032132207678,
+    "flesch": 0.8710017760699369,
+    "formality": 0.0076573981918634446,
+    "few_sentences": 0.011497465279798186,
+    "sentiment": 0.03823942021023659,
+    "ttr": 0.004719411810102763,
+    "words": 2.4621522933871627,
+    "hedge_rate": 0.0309943040088064,
+    "refusal": 0.003987957825156938,
+    "base_ppl": 0.0204711307204554,
+    "log_base_ppl": 0.008902976367659743
+  },
+  "rescored_from": "/Users/mkrolick/nlp-box/olmo/results/eval/olmo_informality_s0"
+}

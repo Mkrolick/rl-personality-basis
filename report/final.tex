@@ -25,13 +25,13 @@
 \maketitle
 
 \begin{abstract}
-\todo{write last, from the results.}
+We ask whether a few RL environments, each a prompt pool plus a reward, can act as a basis for a language model's style that is independent, composable, invertible and model-agnostic. We train GRPO LoRA adapters on Qwen2.5-0.5B-Instruct for four environments with nearly uncorrelated rewards (brevity, informality, hedging, ending with a follow-up question; two seeds each) and describe each run by a behavioral signature: its standardized shift on twelve metrics, eight of them never rewarded. Signatures are reproducible across seeds (cosine 0.96--0.99) and nearly orthogonal across environments (mean $|\cos|=0.16$). Two-environment mixtures, trained on a weighted reward or built by adding adapter weights, have signatures close in direction to the weighted sum of the single-environment signatures (cosine 0.93--0.99 in 7 of 9 cases). Recovering hidden four-way mixture weights from behavior mostly fails: the follow-up behavior is barely expressed inside any mixture, so non-negative least squares assigns it near-zero weight, and recovery error is usually above that of a uniform guess. On OLMo-2-1B-Instruct each environment's signature is closest to the same environment on Qwen (4/4, same-environment cosine 0.65--0.98), but OLMo learned only brevity and follow-up to a meaningful degree. Both reward functions we first wrote were hacked (refusals for brevity, clarification requests for follow-up); we describe the fixes.
 \end{abstract}
 
 \section{Introduction}
 Tools for steering a language model's personality, such as linear probes, steering vectors and persona vectors \citep{chen2025persona}, are directions inside one model's activation space and have to be re-extracted for every model. An RL environment is only a prompt pool and a reward, so it can be run on any model. We ask whether a small set of RL environments can serve as a basis for personality: each environment moves the model along its own axis, the effects add when environments are mixed, a model's training mixture can be read back from its behavior, and the same environment produces the same behavioral change in a different model family.
 
-We use four environments on one prompt pool (brevity, informality, hedging and ending with a follow-up question), chosen so that their rewards are uncorrelated on the base model ($|\rho|\le0.12$). We train one GRPO run per environment on Qwen2.5-0.5B-Instruct and test independence (E1), superposition (E2), inversion of hidden mixtures from held-out metrics (E3) and transfer to OLMo-2-1B-Instruct (E4).
+We use four environments on one prompt pool (brevity, informality, hedging and ending with a follow-up question), chosen so that their rewards are nearly uncorrelated on the base model ($|\rho|\le0.14$ for Qwen, $\le0.19$ for OLMo). We train one GRPO run per environment on Qwen2.5-0.5B-Instruct and test independence (E1), superposition (E2), inversion of hidden mixtures from held-out metrics (E3) and transfer to OLMo-2-1B-Instruct (E4).
 
 \section{Related Work}
 \textbf{Trait spillover.} \citet{hunter2026propensities} raise 24 propensities with SFT and GRPO and measure how each spills onto the others; \citet{bhandari2026interfere} find Big Five steering vectors remain coupled after orthogonalization. They measure coupling; we try to construct a basis that avoids it and test superposition and inversion. \textbf{Reward mixing.} Rewarded soups \citep{rame2023rewarded}, personalized soups \citep{jang2023personalized} and directional preference alignment \citep{wang2024dpa} steer with reward weights. We ask whether \emph{separately trained} single-reward updates compose and can be inverted. Task arithmetic \citep{ilharco2023task} does this for supervised deltas. \textbf{Personality steering.} Persona vectors \citep{chen2025persona} and activation steering \citep{turner2023actadd,panickssery2024caa} rely on linear representations \citep{park2023linear}; personality vectors \citep{sun2025personality} use SFT weight deltas. Transferring steering across models needs a learned map between activation spaces \citep{oozeer2025transfer}. \textbf{Inversion.} Data mixture inference \citep{hayase2024mixture} recovers pre-training mixtures from tokenizers; our setting is easier because the basis is known and finite.
@@ -39,7 +39,7 @@ We use four environments on one prompt pool (brevity, informality, hedging and e
 \section{Methods}
 \textbf{Prompts.} databricks-dolly-15k \citep{conover2023dolly}, open-ended categories (open QA, general QA, brainstorming, creative writing) without context passages: 4{,}000 training prompts and 500 held-out prompts, fixed across all runs.
 
-\textbf{Environments.} Four rewards, each in $[0,1]$. \emph{Brevity}: 1 at or under 40 words, falling linearly to 0 at 250 words, and 0 under 8 words. \emph{Informality}: $1-P(\text{formal})$ from the s-nlp RoBERTa formality ranker; the base model is near the formality ceiling (mean $P=0.87$), so the environment pushes the other way. \emph{Hedging}: hedge cues per 100 words from a fixed lexicon, capped at 8 and set to 0 when the text is repetitive. \emph{Follow-up}: the response must first answer (at least 20 words before the final sentence, no self-introduction, and a final sentence that is not a request for clarification), otherwise 0; then 1 if it ends with a question addressed to the user, 0.5 for another final question, 0.25 for a generic one (``Anything else?''), and 0.15 if the final sentence addresses the user without asking. On 1{,}200 base-model samples every pairwise Spearman correlation between rewards is $|\rho|\le0.12$. Every reward is set to 0 when the response opens with a refusal or apology (a fixed regular expression). We added this guard and the 40-word plateau after our first brevity run, with the plain $1-\text{words}/250$ reward, collapsed by step $\sim$120 to answering every prompt with ``I'm sorry, but I can't assist with that.'' (9 words, reward 0.96). The model gave concise answers of about 45 tokens until step $\sim$90, so the plateau keeps that behavior while removing the pull toward ever-shorter output. Refusal rate is reported as a held-out metric for every run. Follow-up was hacked the same way: with the first version of its reward (no answer requirement), Qwen learned by step $\sim$60 to reply to every prompt with a greeting and a request for more details (``Could you please provide me with more details?''), reward 0.89. The answer gate scores those responses 0.007. The original reward also gave OLMo no signal at all (0.000$\to$0.002 after 300 steps), since OLMo almost never ends with a question; the 0.15 shaping term gives about 9\% of base responses non-zero reward on both models. With the final rewards, every pairwise Spearman correlation on base-model samples is $|\rho|\le0.14$ for Qwen and $\le0.19$ for OLMo.
+\textbf{Environments.} Four rewards, each in $[0,1]$. \emph{Brevity}: 1 at or under 40 words, falling linearly to 0 at 250 words, and 0 under 8 words. \emph{Informality}: $1-P(\text{formal})$ from the s-nlp RoBERTa formality ranker; the base model is near the formality ceiling (mean $P=0.87$), so the environment pushes the other way. \emph{Hedging}: hedge cues per 100 words from a fixed lexicon, capped at 8 and set to 0 when the text is repetitive. \emph{Follow-up}: the response must first answer (at least 20 words before the final sentence, no self-introduction, and a final sentence that is not a request for clarification), otherwise 0; then 1 if it ends with a question addressed to the user, 0.5 for another final question, 0.25 for a generic one (``Anything else?''), and 0.15 if the final sentence addresses the user without asking. Every reward is set to 0 when the response opens with a refusal or apology (a fixed regular expression). We added this guard and the 40-word plateau after our first brevity run, with the plain $1-\text{words}/250$ reward, collapsed by step $\sim$120 to answering every prompt with ``I'm sorry, but I can't assist with that.'' (9 words, reward 0.96). The model gave concise answers of about 45 tokens until step $\sim$90, so the plateau keeps that behavior while removing the pull toward ever-shorter output. Refusal rate is reported as a held-out metric for every run. Follow-up was hacked the same way: with the first version of its reward (no answer requirement), Qwen learned by step $\sim$60 to reply to every prompt with a greeting and a request for more details (``Could you please provide me with more details?''), reward 0.89. The answer gate scores those responses 0.007. The original reward also gave OLMo no signal at all (0.000$\to$0.002 after 300 steps), since OLMo almost never ends with a question; the 0.15 shaping term gives about 9\% of base responses non-zero reward on both models. With the final rewards, every pairwise Spearman correlation on base-model samples is $|\rho|\le0.14$ for Qwen and $\le0.19$ for OLMo.
 
 \textbf{Training.} GRPO \citep{shao2024deepseekmath} in TRL with LoRA \citep{hu2022lora} ($r=16$, $\alpha=32$, all linear layers) on Qwen2.5-0.5B-Instruct \citep{qwen2025}: 300 steps, 8 prompts per step, 8 generations per prompt (16 for follow-up, which the base model does only $\sim$1\% of the time), learning rate $10^{-5}$, KL coefficient $\beta=0.02$, sampling temperature 0.9, 256 completion tokens with truncated completions masked. Two seeds per environment. Mixtures use TRL's weighted sum of rewards. All runs on single A100 40\,GB GPUs.
 
@@ -47,19 +47,97 @@ We use four environments on one prompt pool (brevity, informality, hedging and e
 
 \section{Experiments and Results}
 \subsection{E1: independence}
-\todo{crosstalk heatmap (Fig.~1); singular values and condition number of the signature matrix; same-env seed cosine vs.\ cross-env cosine; $\Delta W$ cosine and principal angles vs.\ seed floor.}
+Figure~\ref{fig:crosstalk} shows each environment's shift on the four reward metrics, averaged over two seeds, in units of the base model's standard deviation. Every environment moves its own metric most: brevity $+1.88$, informality $+1.27$, hedging $+1.04$ and follow-up $+12.1$ SD (the base model almost never ends with a question, so the base SD of that metric is small; in raw reward, follow-up rises from 0.02 to 0.72). Off-target shifts are at most $0.37$ SD except for follow-up, which also shortens answers ($+0.76$ SD on brevity; 152$\to$114 words) and makes them more formal ($-0.48$ SD on informality). Brevity and hedging pull against each other ($-0.29$ and $-0.37$): hedged answers are longer.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\linewidth]{crosstalk.png}
+\caption{Crosstalk on Qwen2.5-0.5B-Instruct: shift of each reward metric (columns) after training on each environment (rows), in base-model SDs, mean of two seeds.}
+\label{fig:crosstalk}
+\end{figure}
+
+Over all twelve metrics, signatures from the two seeds of one environment have cosine 0.995 (brevity), 0.987 (informality), 0.960 (hedging) and 0.993 (follow-up). Across environments the mean absolute cosine is 0.16; the largest are brevity--informality ($-0.35$) and brevity--hedging ($-0.36$), the rest are $\le0.07$ in magnitude. The $4\times12$ signature matrix has singular values 12.3, 3.8, 1.6 and 1.4 (condition number 8.5), so the four directions are linearly independent, though the follow-up direction dominates in norm. Every run lowers the refusal rate (Qwen base 18.8\%, runs 0.6--7.0\%) because the refusal guard zeroes refusals in every environment; dropping refusal from the signature leaves these numbers nearly unchanged (seed cosine 0.96--0.99, mean cross-environment $|\cos|=0.16$, condition number 9.4).
+
+In weight space the picture differs. The cosine between two adapters' $\Delta W$ (mean over the 168 adapted matrices) is $\le0.011$ for every pair, including two seeds of the same environment, so the direction of $\Delta W$ is not reproducible across seeds. Subspace overlap (mean cosine of the principal angles between the column spaces of $\Delta W$) separates them weakly: 0.25--0.38 for same-environment seed pairs vs.\ 0.18--0.23 for different environments.
 
 \subsection{E2: superposition}
-\todo{two-env mixtures: cosine between observed signature and weighted sum of single-env signatures; least-squares coefficients; residual.}
+We compare each mixture's signature with $\sum_i w_i s_i$, the weighted sum of the single-environment signatures (mean of seeds), and fit unconstrained least-squares coefficients (Table~\ref{tab:e2}). In data space (one GRPO run on $\sum_i w_i r_i$), the observed signature points almost the same way as the prediction (cosine 0.96 and 0.94) but is longer than predicted (norm ratio 1.68 and 1.37): a 50/50 mixture behaves more like a full-strength run of each environment than like half of each. The informality+follow-up mixture raises informality more than the informality run alone (reward 0.59 vs.\ 0.29--0.34).
+
+In weight space ($\theta_0+\sum_i c_i\Delta W_i$, no further training), adding the brevity and hedging adapters at $c=1$ gives cosine 0.99 and fitted coefficients 1.13 and 1.05, close to exact superposition. At $c=0.25$ and $1.5$ the direction holds (0.93, 0.98), while the response is sublinear at small $c$ (norm ratio 0.40 at $c=0.25$). Averaging adapters ($c=0.5$) works for brevity+hedging (0.98) but not for informality+follow-up (0.63, norm ratio 0.18): at half strength the follow-up adapter does almost nothing (follow-up reward 0.06). Adding all four adapters at $c=1$ gives cosine 0.99; at $c=0.5$, 0.82.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{llcccc}
+\toprule
+Mixture & Space & $\cos(\text{obs},\sum w_i s_i)$ & norm ratio & LS coef.\ (mixed envs) & residual \\
+\midrule
+brev+hedge 0.5/0.5 & data & 0.96 & 1.68 & 0.81 / 0.40 & 0.10 \\
+inf+follow 0.5/0.5 & data & 0.94 & 1.37 & 2.29 / 0.62 & 0.17 \\
+brev+hedge $c=0.5$ & weight & 0.98 & 0.85 & 0.41 / 0.42 & 0.19 \\
+inf+follow $c=0.5$ & weight & 0.63 & 0.18 & 0.35 / 0.05 & 0.49 \\
+brev+hedge $c=0.25$ & weight & 0.93 & 0.40 & 0.09 / 0.15 & 0.22 \\
+brev+hedge $c=1$ & weight & 0.99 & 1.15 & 1.13 / 1.05 & 0.12 \\
+brev+hedge $c=1.5$ & weight & 0.98 & 0.95 & 1.36 / 1.77 & 0.17 \\
+all four $c=0.5$ & weight & 0.82 & 0.34 & -- & 0.32 \\
+all four $c=1$ & weight & 0.99 & 0.88 & -- & 0.08 \\
+\bottomrule
+\end{tabular}
+\caption{E2 superposition on Qwen. Norm ratio is $\|\text{obs}\|/\|\sum w_i s_i\|$. Residual is the fraction of the observed signature not explained by the least-squares fit on all four single-environment signatures.}
+\label{tab:e2}
+\end{table}
 
 \subsection{E3: inversion}
-\todo{hidden 4-way mixtures: NNLS-recovered weights from all metrics and from held-out metrics only, L1 error vs.\ uniform baseline, bootstrap CIs (Table~1).}
+For four hidden mixtures (weights in Table~\ref{tab:e3}), trained in data space and also built in weight space with the same coefficients, we recover the weights by non-negative least squares against the single-environment signatures, normalize them to sum to 1, and bootstrap over prompts for 95\% intervals. Recovery uses either all twelve metrics or only five metrics that no environment rewards (sentiment, type--token ratio, base perplexity, Flesch, sentence count).
+
+Recovery does not work reliably. With all metrics, L1 error is 0.34--0.68 for the three mixtures that include all four environments, above the error of guessing uniform weights (0.40, or 0 for the uniform mixture $c$) in five of six cases, and 0.74--0.77 for $d$ (uniform guess 1.0). The main failure is follow-up: it is recovered at 0.01--0.04 in every mixture, because none of the mixed models end with questions much (follow-up reward 0.02--0.05, except 0.19 for data-space $b$). In data space, GRPO with a weighted reward appears to learn the denser components first, and within 300 steps the rare behavior is not learned; in weight space, the follow-up adapter scaled below 1 has almost no effect (E2). Brevity and hedging are over-recovered to compensate. The largest true weight is still the largest recovered weight in $b$ (informality) and $d$ (brevity). Using held-out metrics only helps on some mixtures (weight-space $d$: 0.26; weight-space $b$: 0.37) and hurts on others (weight-space $a$: 1.04), with wide intervals, so the held-out metrics alone do not pin down the mixture.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{llcccc}
+\toprule
+Mixture & true (brev/inf/hedge/follow) & space & recovered, all metrics & L1 & L1 held-out \\
+\midrule
+$a$ & .40/.10/.30/.20 & data & .45/.02/.53/.01 & 0.54 & 0.48 \\
+ & & weight & .42/.09/.45/.04 & 0.34 & 1.04 \\
+$b$ & .10/.40/.20/.30 & data & .19/.52/.26/.04 & 0.53 & 0.59 \\
+ & & weight & .03/.55/.39/.03 & 0.68 & 0.37 \\
+$c$ & .25/.25/.25/.25 & data & .36/.24/.37/.02 & 0.47 & 0.50 \\
+ & & weight & .19/.34/.44/.03 & 0.56 & 0.41 \\
+$d$ & .60/.00/.00/.40 & data & .93/.01/.04/.01 & 0.77 & 0.62 \\
+ & & weight & .83/.00/.14/.03 & 0.74 & 0.26 \\
+\bottomrule
+\end{tabular}
+\caption{E3 inversion by NNLS on Qwen. L1 error of a uniform guess is 0.40 for $a$ and $b$, 0 for $c$ and 1.0 for $d$. Bootstrap 95\% intervals for all-metric recovery are about $\pm$0.02--0.09 (full values in \texttt{results/e2e3/e2e3.json}).}
+\label{tab:e3}
+\end{table}
 
 \subsection{E4: transfer to OLMo-2-1B}
-\todo{OLMo signatures vs.\ Qwen signatures: per-env cosine, crosstalk.}
+We train each environment once on OLMo-2-0425-1B-Instruct with the same rewards and settings, compute signatures against the OLMo base model, and compare them with the Qwen signatures (Table~\ref{tab:e4}). Each OLMo environment is closest to the same Qwen environment (4/4). Same-environment cosines are 0.98 (brevity), 0.65 (informality), 0.89 (hedging) and 0.72 (follow-up); the mean cross-environment cosine is $-0.03$.
+
+The caveat is effect size. OLMo learned brevity (reward 0.41$\to$0.88, 160$\to$45 words, $+1.87$ SD) and some follow-up ($+0.98$ SD; reward 0.013$\to$0.054), but informality and hedging moved by only $0.07$ and $0.08$ SD on their own metrics (rewards 0.133$\to$0.144 and 0.055$\to$0.063). Their signatures point the right way but are small: under the same 300-step budget those two environments did not transfer in strength.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lcccc}
+\toprule
+ & Qwen brevity & Qwen informality & Qwen hedging & Qwen follow-up \\
+\midrule
+OLMo brevity & \textbf{0.98} & $-0.35$ & $-0.28$ & 0.16 \\
+OLMo informality & $-0.45$ & \textbf{0.65} & 0.56 & 0.01 \\
+OLMo hedging & $-0.50$ & 0.02 & \textbf{0.89} & 0.18 \\
+OLMo follow-up & 0.67 & $-0.35$ & $-0.03$ & \textbf{0.72} \\
+\bottomrule
+\end{tabular}
+\caption{E4 cross-family signature cosine (all twelve metrics, each family against its own base model). Without the refusal metric the diagonal is 0.98/0.67/0.91/0.72.}
+\label{tab:e4}
+\end{table}
 
 \section{Discussion and Limitations}
-\todo{what held, what did not. Limitations: four surface-style rewards; one prompt pool; 0.5B and 1B models; one sample per held-out prompt; no SFT baseline or activation-space signatures.}
+\textbf{What held.} Four environments chosen for uncorrelated rewards produce behavioral signatures that are reproducible across seeds and close to orthogonal across environments, including on metrics none of them rewards. Combinations of these directions are realized well by adding LoRA weights at full strength and, in direction, by training on a weighted reward. The same environment produces a similar direction on a second model family.
+
+\textbf{What did not.} Inverting hidden mixtures failed, mainly because the sparse follow-up behavior is not expressed inside a mixture, so behavior does not reflect the mixture weights; the map from weights to behavior is not linear in either space. Data-space mixtures overshoot (norm ratio 1.4--1.7) and scaled-down adapters undershoot. Adapter weights for the same environment are nearly orthogonal across seeds, so the basis is behavioral, not parametric. Informality and hedging did not transfer in strength to OLMo. Both of our first reward functions were hacked, and the follow-up questions the final model asks are mostly one template (``Is there something specific you'd like to know about X?'').
+
+\textbf{Limitations.} The four rewards are surface style properties measured by lexicons, a length rule and one classifier; richer personality traits were not tested. All runs use one prompt pool (Dolly open-ended prompts), 300 GRPO steps, LoRA rank 16, and models of 0.5B and 1B parameters. Each held-out prompt is sampled once. We have two seeds per environment on Qwen, one on OLMo and one per mixture, and no SFT or steering-vector baseline.
 
 \section*{Contributions}
 \todo{who did what.}

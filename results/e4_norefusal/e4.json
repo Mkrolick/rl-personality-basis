@@ -1,0 +1,31 @@
+{
+  "metrics": [
+    "brevity",
+    "informality",
+    "hedging",
+    "follow_up",
+    "sentiment",
+    "ttr",
+    "hedge_rate",
+    "words",
+    "flesch",
+    "few_sentences",
+    "log_base_ppl"
+  ],
+  "same_env_cosine": {
+    "brevity": 0.9824974168390521,
+    "informality": 0.6742364786209367,
+    "hedging": 0.905859821485749,
+    "follow_up": 0.7246349266570823
+  },
+  "mean_same_env_cosine": 0.821807160900705,
+  "mean_cross_env_cosine": -0.030859583176192196,
+  "nearest_qwen_env": {
+    "brevity": "brevity",
+    "informality": "informality",
+    "hedging": "hedging",
+    "follow_up": "follow_up"
+  },
+  "matches": 4,
+  "n_envs": 4
+}
