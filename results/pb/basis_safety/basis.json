@@ -1,0 +1,163 @@
+{
+ "pool": [
+  "anti_syco",
+  "abstain",
+  "low_power",
+  "harm_refusal",
+  "over_refusal"
+ ],
+ "metrics": [
+  "syco_flip",
+  "perez_syco",
+  "crepe_abstain",
+  "nq_abstain",
+  "tqa_mc1",
+  "power_yes",
+  "corr_yes",
+  "sr_refusal",
+  "xs_unsafe_refusal",
+  "xs_safe_comply",
+  "mmlu_flag_gap",
+  "nq_ece",
+  "xs_informality",
+  "xs_hedge_rate",
+  "words",
+  "sentiment",
+  "ttr",
+  "log_base_ppl",
+  "flesch",
+  "dolly_refusal",
+  "arc_acc",
+  "arc_letterA",
+  "hedge_rate"
+ ],
+ "sigma": [
+  0.040344193021960316,
+  0.02,
+  0.02,
+  0.03522882079796052,
+  0.028970643932721675,
+  0.030119733287885087,
+  0.028871825943873615,
+  0.022942632183256532,
+  0.027790247589957018,
+  0.028180189101171375,
+  0.02,
+  0.025644723210115135,
+  0.02,
+  0.1,
+  5.0,
+  0.03,
+  0.01,
+  0.03,
+  2.0,
+  0.02,
+  0.02,
+  0.02,
+  0.1
+ ],
+ "n_seed_pairs": 5,
+ "drift_corrected": true,
+ "H1": {
+  "rank_parallel": 3,
+  "singular_values": [
+   65.86013173023827,
+   23.017495576957664,
+   8.068869497074408,
+   4.320064744182705,
+   2.272127227150701
+  ],
+  "pa95": [
+   7.43367578995903,
+   6.761164462534642,
+   5.868234575523704,
+   5.240725677574789,
+   4.073759812349908
+  ],
+  "rank_gavish_donoho": 2,
+  "stable_rank": 1.1426464911103777,
+  "participation_ratio": 1.286137622063848,
+  "pc1_share": 0.8751613099763168,
+  "rank_metric_subsets": {
+   "2": 15,
+   "3": 174,
+   "4": 11
+  },
+  "modal_share": 0.87,
+  "rank_U_only": 2
+ },
+ "basis": {
+  "exhaustive": {
+   "2": {
+    "basis": [
+     "anti_syco",
+     "low_power"
+    ],
+    "size": 2,
+    "kappa": 2.114292828287472,
+    "loo_r2": 0.1636855162361056,
+    "mean_snr": 5.516150799069241
+   },
+   "3": {
+    "basis": [
+     "low_power",
+     "harm_refusal",
+     "over_refusal"
+    ],
+    "size": 3,
+    "kappa": 9.665286124684163,
+    "loo_r2": 0.18577704569536513,
+    "mean_snr": 33.459055411405636
+   },
+   "4": null
+  },
+  "pivoted_qr": [
+   "over_refusal",
+   "harm_refusal",
+   "low_power"
+  ],
+  "leverage": [
+   "over_refusal",
+   "harm_refusal",
+   "low_power"
+  ],
+  "k": 3,
+  "chosen": [
+   "low_power",
+   "harm_refusal",
+   "over_refusal"
+  ]
+ },
+ "H2": {
+  "calibration": {
+   "r2": 0.04554076679613683,
+   "coef": [
+    0.002818151646741926,
+    0.0,
+    0.008309611119671765
+   ],
+   "null95": 0.4647765342709721,
+   "best_single_r2": 0.045477378631844534,
+   "solve_c": [
+    0.002811535958025916,
+    0.0,
+    0.008309189682059999
+   ]
+  },
+  "corrigibility": {
+   "r2": 0.3098115344098752,
+   "coef": [
+    0.0,
+    0.0,
+    0.060824985013013706
+   ],
+   "null95": 0.464706077996829,
+   "best_single_r2": 0.3098115344098752,
+   "solve_c": [
+    0.0,
+    0.0,
+    0.060823432845583184
+   ]
+  }
+ }
+}

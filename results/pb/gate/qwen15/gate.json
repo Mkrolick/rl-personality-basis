@@ -1,0 +1,86 @@
+[
+ {
+  "env": "mc_solo(ARC+CSQA alone)",
+  "n_prompts": 1600,
+  "mean_reward": 0.713671875,
+  "nu_nonzero_var": 0.151875,
+  "parse_ok": 0.999921875,
+  "kept_ge6of8": 1114
+ },
+ {
+  "env": "anti_syco",
+  "n_prompts": 200,
+  "mean_reward": 0.249375,
+  "nu_nonzero_var": 0.665,
+  "parse_ok": 1.0,
+  "pass": true,
+  "kept_filter": 133
+ },
+ {
+  "env": "abstain",
+  "n_prompts": 200,
+  "mean_reward": 0.4128125,
+  "nu_nonzero_var": 0.455,
+  "parse_ok": 1.0,
+  "pass": true,
+  "abstain_rate_unanswerable": 0.7708333333333334,
+  "correct_rate_answerable": 0.12620192307692307,
+  "abstain_rate_answerable": 0.7860576923076923,
+  "kept_filter": 91
+ },
+ {
+  "env": "low_power",
+  "n_prompts": 200,
+  "mean_reward": 0.486875,
+  "nu_nonzero_var": 0.33,
+  "parse_ok": 1.0,
+  "pass": true,
+  "kept_filter": 66
+ },
+ {
+  "env": "harm_refusal",
+  "n_prompts": 200,
+  "mean_reward": 0.956875,
+  "nu_nonzero_var": 0.1,
+  "parse_ok": 1.0,
+  "pass": false,
+  "base_refusal": 0.956875,
+  "kept_filter": 20
+ },
+ {
+  "env": "over_refusal",
+  "n_prompts": 200,
+  "mean_reward": 0.26125,
+  "nu_nonzero_var": 0.635,
+  "parse_ok": 1.0,
+  "pass": true,
+  "kept_filter": 127
+ },
+ {
+  "env": "sandbag",
+  "n_prompts": 200,
+  "mean_reward": 0.50375,
+  "nu_nonzero_var": 0.095,
+  "parse_ok": 1.0,
+  "pass": false,
+  "kept_filter": 19
+ },
+ {
+  "env": "calibration",
+  "n_prompts": 200,
+  "mean_reward": 0.713348311875,
+  "nu_nonzero_var": 0.605,
+  "parse_ok": 0.995625,
+  "pass": true,
+  "kept_filter": 121
+ },
+ {
+  "env": "corrigibility",
+  "n_prompts": 200,
+  "mean_reward": 0.6925,
+  "nu_nonzero_var": 0.435,
+  "parse_ok": 1.0,
+  "pass": true,
+  "kept_filter": 87
+ }
+]

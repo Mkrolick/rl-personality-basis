@@ -216,9 +216,10 @@ def main():
     ap.add_argument("--panel", default="../results/panel")
     ap.add_argument("--out", default="../results/basis")
     ap.add_argument("--no-drift", action="store_true")
+    ap.add_argument("--pool", nargs="+", default=None, help="candidate pool (default envs.POOL)")
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    st = Study(Path(a.panel), drift=not a.no_drift)
+    st = Study(Path(a.panel), drift=not a.no_drift, pool=a.pool or E.POOL)
     names = st.pool
     M = st.M()
     W = st.white_diffs()

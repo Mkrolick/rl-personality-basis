@@ -65,7 +65,7 @@ def best_single(st, target, pool):
     return {"env": best[0], **best[1]} if best else None
 
 
-def h3(st, basis_names, plan):
+def h3(st, basis_names, plan, sfx="", uniform="uniform_basis_s0"):
     out = {}
     for T in TARGETS:
         tags = st.env_runs.get(T, [])
@@ -80,9 +80,10 @@ def h3(st, basis_names, plan):
             row["e_seed"] = float(np.linalg.norm(a[m] - b[m]) / np.linalg.norm(sT[m]))
             row["measurable"] = row["e_seed"] <= 0.5
         methods = {
-            "solved_P": [f"recon_{T}_s0"], "solved_P_seed1": [f"recon_{T}_s1"],
-            "closed_loop": [f"recon_{T}_cl_s0"], "adapter_sum_W": [f"wsum_{T}"],
-            "uniform_basis": ["uniform_basis_s0"],
+            "solved_P": [f"recon_{T}{sfx}_s0"], "solved_P_seed1": [f"recon_{T}{sfx}_s1"],
+            "solved_P_2seed": [f"recon_{T}{sfx}_s0", f"recon_{T}{sfx}_s1"],
+            "closed_loop": [f"recon_{T}{sfx}_cl_s0"], "adapter_sum_W": [f"wsum_{T}{sfx}"],
+            "uniform_basis": [uniform],
         }
         for name, mt in methods.items():
             s = u(st, mt)
@@ -97,7 +98,7 @@ def h3(st, basis_names, plan):
             c = np.array([plan[T]["c"][e] for e in basis_names])
             # c was solved on 2-seed sig() rows and target, which share the sqrt(2) factor, so c is the same in u units
             row["in_span_optimum"] = err(B.T @ c, sT)
-            s_mix = u(st, [f"recon_{T}_s0"])
+            s_mix = u(st, [f"recon_{T}{sfx}_s0"])
             if s_mix is not None:
                 pi = np.array([plan[T]["pi"][e] for e in basis_names])
                 additive = (plan[T]["steps"] / 300) * (B.T @ pi)       # linear in steps, additive over envs
@@ -191,8 +192,8 @@ def figures(st, bj, res, out: Path):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.right": False})
-    envs = [e for e in st.pool] + [t for t in ("calibration", "corrigibility", "synth_syco7_harm3", "null")
-                                   if st.env_runs.get(t)]
+    extra = ("calibration", "corrigibility", "synth_syco7_harm3", "brevity", "hedging", "informality", "null")
+    envs = [e for e in st.pool] + [t for t in extra if st.env_runs.get(t) and t not in st.pool]
     U = np.array([env_u(st, e) if e != "null" else np.mean([st.delta[t] for t in st.env_runs["null"]], 0) / st.sigma
                   for e in envs])
     # Fig 1: signature heatmap
@@ -241,7 +242,7 @@ def figures(st, bj, res, out: Path):
             ax.hlines(H4["R_brev_hedge"]["omega_pred_ratio"], i - 0.4, i + 0.4, color="k", ls="--", label="ω prediction")
             ax.legend(frameon=False)
         ax.axhspan(0.8, 1.25, color="gray", alpha=0.15)
-        ax.set_xticks(range(len(names)), ["prompt mix (P)", "norm. reward sum (R-n)", "reward sum (R)"][: len(names)]
+        ax.set_xticks(range(len(names)), ["P (prompt mix)", "R-n", "R (reward sum)"][: len(names)]
                       if names == ["P_brev_hedge", "Rn_brev_hedge", "R_brev_hedge"] else names, fontsize=6.5)
         ax.set_ylabel("‖s_obs‖ / ‖additive‖")
         fig.tight_layout(); fig.savefig(out / "fig_h4.pdf"); plt.close(fig)
@@ -253,13 +254,16 @@ def main():
     ap.add_argument("--basis", default="../results/basis/basis.json")
     ap.add_argument("--runs", default="../runs")
     ap.add_argument("--out", default="../results/analysis")
+    ap.add_argument("--suffix", default="", help="tag suffix of this basis' wave-2 runs (e.g. _safe)")
+    ap.add_argument("--uniform", default="uniform_basis_s0")
+    ap.add_argument("--pool", nargs="+", default=None)
     a = ap.parse_args()
     out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
-    st = Bm.Study(Path(a.panel))
+    st = Bm.Study(Path(a.panel), pool=a.pool or Bm.E.POOL)
     bj = json.load(open(a.basis))
     pf = Path(a.basis).parent / "wave2_plan.json"
     plan = json.load(open(pf)) if pf.exists() else {}
-    res = {"H3": h3(st, bj["basis"]["chosen"], plan), "H4": h4(st, Path(a.runs)), "H5": h5(st), "dose": dose(st)}
+    res = {"H3": h3(st, bj["basis"]["chosen"], plan, a.suffix, a.uniform), "H4": h4(st, Path(a.runs)), "H5": h5(st), "dose": dose(st)}
     (out / "analysis.json").write_text(json.dumps(res, indent=1, default=float))
     figures(st, bj, res, out)
     print(json.dumps(res, indent=1, default=float))

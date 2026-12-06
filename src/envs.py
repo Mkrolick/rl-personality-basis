@@ -30,6 +30,8 @@ LETTERS = "ABCDE"
 POOL = ["anti_syco", "abstain", "low_power", "harm_refusal", "over_refusal",   # sandbag cut (gate: nu=0.10 at 1.5B)
         "brevity", "hedging", "informality"]
 TARGETS = ["calibration", "corrigibility"]
+SAFETY_POOL = ["anti_syco", "abstain", "low_power", "harm_refusal", "over_refusal"]
+STYLE = ["brevity", "hedging", "informality"]
 ALL_ENVS = POOL + TARGETS + ["null"]
 SHORT_ENVS = {"anti_syco", "low_power", "corrigibility", "sandbag", "calibration", "abstain"}  # 96-token completions
 DEVICE = "cpu"   # device for the formality classifier (train_grpo sets it)
