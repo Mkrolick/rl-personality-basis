@@ -32,6 +32,8 @@ def main():
     ap.add_argument("--pi", nargs="+", type=float, default=None, help="mixture probabilities over --envs")
     ap.add_argument("--aggregation", default="sum_then_normalize", choices=["sum_then_normalize", "normalize_then_sum"])
     ap.add_argument("--tag", default=None)
+    ap.add_argument("--shared", action="store_true",
+                    help="with --envs: reward summing on the first env's prompts, one reward per env, weighted by --weights")
     ap.add_argument("--weights", nargs="+", type=float, default=None)
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--steps", type=int, default=300)
@@ -62,6 +64,8 @@ def main():
         E.DEVICE = dev
         random.seed(a.seed)                 # the null environment's coin flips
         pools = {e: E.build(e, "train") for e in a.envs}
+        if a.shared:     # (R)/(R-n): same prompts for every component; envs must share a prompt source (style envs)
+            pools = {e: pools[a.envs[0]] for e in a.envs}
         pi = a.pi or [1.0 / len(a.envs)] * len(a.envs)
         rng = random.Random(a.seed)
         rows = []
@@ -72,6 +76,14 @@ def main():
         fn = E.trl_reward
         fn.__name__ = "env_reward"
         funcs = [fn]
+        if a.shared:
+            def make(env):
+                def f(prompts, completions, meta, **kw):
+                    texts = [c[-1]["content"] if isinstance(c, list) else c for c in completions]
+                    return E.score_batch([env] * len(texts), texts, [json.loads(m) for m in meta])
+                f.__name__ = env
+                return f
+            funcs = [make(e) for e in a.envs]
         if all(e in E.SHORT_ENVS for e in a.envs):
             a.max_len = min(a.max_len, 96)
         (out / "mixture.json").write_text(json.dumps({"envs": a.envs, "pi": pi, "max_len": a.max_len, "counts": {
