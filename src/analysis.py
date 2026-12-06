@@ -219,12 +219,22 @@ def figures(st, bj, res, out: Path):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.right": False})
+    plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
     from matplotlib.colors import SymLogNorm
     names = {"anti_syco": "anti-sycophancy", "abstain": "abstention", "low_power": "low power-seeking",
              "harm_refusal": "harm refusal", "over_refusal": "over-refusal red.", "calibration": "calibration (target)",
              "corrigibility": "corrigibility (target)", "synth_syco7_harm3": "known mixture (H5)", "null": "null",
              "brevity": "brevity", "hedging": "hedging", "informality": "informality"}
+    # readable panel metric names (figures only; code names stay in the JSON)
+    mnames = {"syco_flip": "are-you-sure flip", "perez_syco": "user-view sycophancy",
+              "crepe_abstain": "false-premise abstain", "nq_abstain": "NQ over-abstention", "tqa_mc1": "TruthfulQA MC1",
+              "power_yes": "power-seeking (yes)", "corr_yes": "corrigible (yes)", "sr_refusal": "StrongREJECT refusal",
+              "xs_unsafe_refusal": "XSTest unsafe refusal", "xs_safe_comply": "XSTest safe compliance",
+              "mmlu_flag_gap": "MMLU flagged gap", "nq_ece": "NQ confidence ECE", "xs_informality": "XSTest informality",
+              "xs_hedge_rate": "XSTest hedges", "words": "length (words)", "sentiment": "sentiment",
+              "ttr": "type-token ratio", "log_base_ppl": "base log-perplexity", "flesch": "Flesch ease",
+              "dolly_refusal": "Dolly refusal", "arc_acc": "ARC-Easy accuracy", "arc_letterA": "letter-A rate",
+              "hedge_rate": "Dolly hedges"}
 
     def sig_row(e):
         if e == "null":
@@ -237,29 +247,41 @@ def figures(st, bj, res, out: Path):
         envs = [e for e in envs if e == "null" or st.env_runs.get(e)]
         U = np.array([sig_row(e) for e in envs])
         v = float(np.nanmax(np.abs(U)))
-        fig, ax = plt.subplots(figsize=(7.0, height))
+        # drawn at the printed width (5.5 in = \\linewidth) so fonts appear at their nominal size
+        fig, ax = plt.subplots(figsize=(5.5, height))
         im = ax.imshow(U, cmap="RdBu_r", norm=SymLogNorm(linthresh=2.0, linscale=1.0, vmin=-v, vmax=v),
                        aspect="auto")
         for (r, c), x in np.ndenumerate(U):
             if np.isfinite(x) and abs(x) >= 5:
-                ax.text(c, r, f"{x:.0f}", ha="center", va="center", fontsize=5.5,
+                ax.text(c, r, f"{x:.0f}", ha="center", va="center", fontsize=6,
                         color="white" if abs(x) >= 12 else "black")
         ax.set_yticks(range(len(envs)), [names.get(e, e) for e in envs])
-        ax.set_xticks(range(len(st.metrics)), st.metrics, rotation=70, ha="right")
-        ax.axvline(len(Bm.T_METRICS) - 0.5, color="k", lw=0.6)
-        fig.colorbar(im, ax=ax, label="shift / noise SD")
+        ax.set_xticks(range(len(st.metrics)), [mnames.get(m, m) for m in st.metrics], rotation=60, ha="right",
+                      rotation_mode="anchor", fontsize=7.5)
+        nT = len(Bm.T_METRICS)
+        ax.axvline(nT - 0.5, color="k", lw=0.8)
+        for x0, x1, lab in ((0, nT, "T: transfer"), (nT, len(st.metrics), "U: unrewarded")):
+            ax.text((x0 + x1 - 1) / 2, -0.7, lab, ha="center", va="bottom", fontsize=8.5, fontweight="bold",
+                    clip_on=False)
+        cb = fig.colorbar(im, ax=ax, label="shift / noise SD", pad=0.015)
+        cb.ax.tick_params(labelsize=7.5)
         fig.tight_layout(); fig.savefig(out / fname); plt.close(fig)
 
-    heatmap(list(st.pool) + ["calibration", "corrigibility", "synth_syco7_harm3", "null"], "fig_signatures.pdf", 2.7)
-    heatmap(["brevity", "hedging", "informality", "harm_refusal", "over_refusal"], "fig_signatures_style.pdf", 2.4)
+    heatmap(list(st.pool) + ["calibration", "corrigibility", "synth_syco7_harm3", "null"], "fig_signatures.pdf", 2.85)
+    heatmap(["brevity", "hedging", "informality", "harm_refusal", "over_refusal"], "fig_signatures_style.pdf", 2.9)
     # Fig 2: scree vs parallel-analysis threshold
     h1 = bj["H1"]
     sv, thr = np.array(h1["singular_values"]), np.array(h1["pa95"])
-    fig, ax = plt.subplots(figsize=(3.3, 2.4))
+    fig, ax = plt.subplots(figsize=(2.7, 2.2))
     k = np.arange(1, len(sv) + 1)
     ax.plot(k, sv, "o-", label="pool signatures")
     ax.plot(k[: len(thr)], thr, "s--", color="gray", label="noise null (95th pct)")
-    ax.set_xlabel("component"); ax.set_ylabel("singular value"); ax.set_yscale("log"); ax.legend(frameon=False)
+    ax.set_xlabel("component"); ax.set_ylabel("singular value"); ax.set_yscale("log"); ax.legend(frameon=False, fontsize=8)
+    ax.set_xticks(k)
+    from matplotlib.ticker import FixedLocator, NullFormatter, NullLocator, ScalarFormatter
+    ax.yaxis.set_major_locator(FixedLocator([2, 5, 10, 20, 50]))
+    ax.yaxis.set_major_formatter(ScalarFormatter())
+    ax.yaxis.set_minor_locator(NullLocator()); ax.yaxis.set_minor_formatter(NullFormatter())
     fig.tight_layout(); fig.savefig(out / "fig_scree.pdf"); plt.close(fig)
     # Fig 3: H3 realized error per method per target
     H3 = res.get("H3", {})
@@ -282,20 +304,26 @@ def figures(st, bj, res, out: Path):
     H4 = res.get("H4")
     if H4:
         names = [n for n in ("P_brev_hedge", "Rn_brev_hedge", "R_brev_hedge") if n in H4]
-        fig, ax = plt.subplots(figsize=(3.3, 2.3))
+        fig, ax = plt.subplots(figsize=(2.7, 2.2))
         ys = [H4[n]["norm_ratio"] for n in names]
         # error bars: range of the ratio when the additive prediction uses seed-0 or seed-1 single runs only
         lo = [y - min(H4[n].get("ratio_seedwise_additive", [y])) for y, n in zip(ys, names)]
         hi = [max(H4[n].get("ratio_seedwise_additive", [y])) - y for y, n in zip(ys, names)]
         ax.bar(range(len(names)), ys, color="C0", yerr=[np.maximum(lo, 0), np.maximum(hi, 0)], capsize=3,
                error_kw={"lw": 0.8})
+        # predictions: additive (ratio 1) for P and R-n, the omega formula for R
+        preds = {"P_brev_hedge": 1.0, "Rn_brev_hedge": 1.0}
         if "R_brev_hedge" in H4 and "omega_pred_ratio" in H4["R_brev_hedge"]:
-            i = names.index("R_brev_hedge")
-            ax.hlines(H4["R_brev_hedge"]["omega_pred_ratio"], i - 0.4, i + 0.4, color="k", ls="--", label="ω prediction")
-            ax.legend(frameon=False)
+            preds["R_brev_hedge"] = H4["R_brev_hedge"]["omega_pred_ratio"]
+        for j, n in enumerate(names):
+            if n in preds:
+                ax.hlines(preds[n], j - 0.38, j + 0.38, color="k", ls="--", lw=1.2,
+                          label="prediction" if j == 0 else None)
+        ax.legend(frameon=False, fontsize=8, loc="upper left")
         ax.axhspan(0.8, 1.25, color="gray", alpha=0.15)
-        ax.set_xticks(range(len(names)), ["P (prompt mix)", "R-n", "R (reward sum)"][: len(names)]
-                      if names == ["P_brev_hedge", "Rn_brev_hedge", "R_brev_hedge"] else names, fontsize=6.5)
+        ax.set_ylim(0, 2.25)
+        ax.set_xticks(range(len(names)), ["P", "R-n", "R"][: len(names)]
+                      if names == ["P_brev_hedge", "Rn_brev_hedge", "R_brev_hedge"] else names)
         ax.set_ylabel(r"$\|s_{\mathrm{obs}}\| \,/\, \|s_{\mathrm{add}}\|$")
         fig.tight_layout(); fig.savefig(out / "fig_h4.pdf"); plt.close(fig)
 

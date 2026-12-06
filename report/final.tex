@@ -26,7 +26,7 @@
 \maketitle
 
 \begin{abstract}
-Can a handful of narrow RL training environments serve as building blocks for a model's safety behavior? We trained Qwen2.5-1.5B-Instruct with GRPO on five single-trait safety environments (such as resisting sycophancy or refusing harmful requests) and measured each model on 23 behavior metrics separate from the training rewards. The effects were low-dimensional: three directions stood out from seed noise, and one of them, refusing versus complying, carried 88\% of the signal. But they did not work as building blocks. Two held-out behaviors were out of reach of the chosen basis, a mixture solved in advance did worse than the best single environment, and a known mixture could not be recovered, because anti-sycophancy training worked on its own task but left no trace on the metrics. None of three ways of mixing environments added linearly; a simple reward-variance argument predicted the overshoot of one of them and got the other two wrong. A reanalysis of Hunter et al.'s spillover data agrees.
+Can a handful of narrow RL training environments serve as building blocks for a model's safety behavior? We trained Qwen2.5-1.5B-Instruct with GRPO on five single-trait safety environments (such as resisting sycophancy or refusing harmful requests) and measured each model on 23 behavior metrics separate from the training rewards. The effects were low-dimensional: three directions stood out from seed noise, but one of them, refusing versus complying, carried 88\% of the signal (stable rank 1.14). They did not work as building blocks. Neither held-out target lay in the span of the chosen basis. Calibration did not train and its two seeds disagreed beyond our measurability limit, so corrigibility was the only target we could reconstruct; the mixture solved for it turned out to be a single environment at a small dose, and it did worse than the best single environment. A known mixture could not be recovered, because anti-sycophancy training worked on its own task but left no trace on the metrics. Of three ways of mixing two environments, the two predicted to add linearly (prompt mixing and per-component normalized reward summing) did not; raw reward summing overshot by about the amount a reward-variance argument predicts (1.45 against 1.51, one seed, within seed spread). In a reanalysis of Hunter et al.'s spillover matrices the rank is not determined (0--1 or 5--14 directions depending on the noise floor), held-out traits are reconstructed above noise mostly through shared drift, and fitted weights do not transfer across models.
 \end{abstract}
 
 \input{pb_body}
@@ -35,7 +35,7 @@ Can a handful of narrow RL training environments serve as building blocks for a 
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_signatures.pdf}
-\caption{Whitened signatures (shift from the base model in units of per-run noise SD, drift-corrected) of the safety environments on the 23 panel metrics (left of the vertical line: transfer tier T; right: unrewarded tier U). Rows: safety pool, held-out targets, known mixture, null; style environments are in Fig.~\ref{fig:sigstyle}. The color scale is symmetric-log (linear within $\pm2$ noise SD) so small shifts stay visible; cells with $|s|\ge5$ are labeled.}
+\caption{Whitened signatures (shift from the base model in units of per-run noise SD, drift-corrected) of the safety environments on the 23 panel metrics (transfer tier T left of the vertical line, unrewarded tier U right; metrics defined in \S\ref{sec:setup}). Rows: safety pool, held-out targets, known mixture, null; style environments are in Fig.~\ref{fig:sigstyle}. The color scale is symmetric-log (linear within $\pm2$ noise SD) so small shifts stay visible; cells with $|s|\ge5$ are labeled.}
 \label{fig:sig}
 \end{figure}
 
@@ -43,9 +43,9 @@ Can a handful of narrow RL training environments serve as building blocks for a 
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.43\linewidth]{figures/fig_scree.pdf}\hfill
-\includegraphics[width=0.43\linewidth]{figures/fig_h4.pdf}
-\caption{Left: singular values of the safety effect matrix against the deflated parallel-analysis threshold (95th percentile of the largest noise singular value after removing $r$ directions). Right (H4): norm of the brevity+hedging mixture's signature relative to the additive prediction $\tfrac12s_{\text{brev}}+\tfrac12s_{\text{hedge}}$ for prompt mixing (P), normalized (R-n) and raw (R) reward summing; dashed: $\omega$ prediction; shaded: pre-registered band [0.8, 1.25]; error bars: ratios when the additive prediction uses only seed-0 or only seed-1 single runs (one seed per mixture).}
+\includegraphics[width=0.48\linewidth]{figures/fig_scree.pdf}\hfill
+\includegraphics[width=0.48\linewidth]{figures/fig_h4.pdf}
+\caption{Left: singular values of the safety effect matrix against the deflated parallel-analysis threshold (95th percentile of the largest noise singular value after removing $r$ directions). Right (H4): norm of the brevity+hedging mixture's signature relative to the additive prediction $\tfrac12s_{\text{brev}}+\tfrac12s_{\text{hedge}}$ for prompt mixing (P), normalized (R-n) and raw (R) reward summing; dashed: prediction (additive, 1.0, for P and R-n; the $\omega$ formula, 1.51, for R); shaded: pass band [0.8, 1.25] for P and R-n; error bars: ratios when the additive prediction uses only seed-0 or only seed-1 single runs (one seed per H4 mixture).}
 \label{fig:h4}
 \end{figure}
 
