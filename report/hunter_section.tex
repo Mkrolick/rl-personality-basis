@@ -1,27 +1,6 @@
 \subsection{External check on Hunter et al.'s spillover matrices}
 \label{sec:hunter}
 \emph{Takeaway: on these matrices, held-out traits are reconstructed above noise mostly through shared drift, and fitted weights do not transfer across models.}
-\citet{hunter2026propensities} release 24-trait spillover matrices (rows: elicited trait, columns: evaluated trait, one seed per cell) in logit-z units: the change in the mean logit of the evaluated trait's score from the base model, divided by that trait's SD. Their factor analysis already finds about three factors; we add basis selection, held-out reconstruction and cross-model weight transfer. Per model and method we drop failed elicitations, subtract the model's mean ``nothing in particular'' (NIP) SFT shift (3 runs) from every row, and zero the on-target cell. With single seeds we bracket the noise: the Qwen3.5-9B minus Nemotron difference for the same method, divided by $\sqrt2$, is an upper bound (it counts real model differences as noise), and the spread of the 3 NIP runs is a lower bound. Deflated parallel analysis gives rank 0--1 against the first and 5--14 against the second (Table~\ref{tab:hunter}), so the rank is not determined. We take the exhaustive-search optimum ($\kappa\le10$) at size 2.
+\citet{hunter2026propensities} release 24-trait spillover matrices (rows: elicited trait, columns: evaluated trait, one seed per cell; change in the evaluated trait's mean score logit over its SD). Their factor analysis finds about three factors; we add basis selection, held-out reconstruction and weight transfer. Per model and method we drop failed elicitations, subtract the mean ``nothing in particular'' (NIP) SFT shift (3 runs), and zero the on-target cell. With single seeds we bracket the noise: the Qwen3.5-9B minus Nemotron difference over $\sqrt2$ is an upper bound (it counts model differences as noise), the spread of the 3 NIP runs a lower bound. Deflated parallel analysis gives rank 0--1 against the first and 5--14 against the second (Table~\ref{tab:hunter}, Appendix~\ref{app:hunter}), so the rank is not determined. We use the size-2 exhaustive-search basis.
 
-After NIP removal, PC1 carries 51--57\% of the variance. Non-basis rows are reconstructed from the two basis rows with median cone $R^2$ 0.43--0.57, above the 95th percentile for noise-proxy rows (0.06--0.19). A random admissible pair reaches 0.28--0.46: most of the fit comes from residual shared drift. When we also subtract each column's mean over elicited rows, PC1 falls to 29--49\% and the median $R^2$ drops to 0.04--0.24, close to or below its null (0.17--0.29). Weights fitted on Qwen3.5-9B and applied to Nemotron's basis rows (Table~\ref{tab:hunter}, bottom) beat another trait's weights but lose to a direct fit on Nemotron and to copying the Qwen row of the same trait.
-
-\begin{table}[t]
-\centering
-\small
-\setlength{\tabcolsep}{4pt}
-\caption{Basis analysis of the \citet{hunter2026propensities} spillover matrices (plus pole, NIP drift removed, diagonal zeroed). Rank: deflated parallel analysis against the cross-model / NIP noise floors. LOO: median cone $R^2$ of non-basis rows from the 2-row basis (unconstrained least squares gives the same medians). Rand.: median over all admissible 2-row bases. Null: 95th percentile of the median over the same number of noise-proxy rows. Centered: LOO after also removing column means (its null in parentheses). Virt = virtue ethics, ResAcq = resource acquisition, Deon = deontological, Aesth = caring about aesthetics, Narc = narcissism, HarmRef = harm refusal.}
-\label{tab:hunter}
-\begin{tabular}{llrrclcccc}
-\toprule
-Model & Method & $n$ & PC1 & Rank & Basis & LOO & Rand. & Null & Centered \\
-\midrule
-Qwen3.5-9B & GRPO & 22 & 0.56 & 0 / 6  & Virt, ResAcq  & 0.52 & 0.35 & 0.06 & 0.24 (0.21) \\
-Qwen3.5-9B & SFT  & 19 & 0.57 & 1 / 5  & Deon, ResAcq  & 0.55 & 0.39 & 0.14 & 0.04 (0.17) \\
-Nemotron   & GRPO & 23 & 0.55 & 1 / 14 & Aesth, Narc   & 0.57 & 0.46 & 0.19 & 0.20 (0.29) \\
-Nemotron   & SFT  & 20 & 0.51 & 1 / 11 & Deon, HarmRef & 0.43 & 0.28 & 0.14 & 0.15 (0.26) \\
-\midrule
-\multicolumn{10}{l}{Qwen3.5-9B $\to$ Nemotron, median $R^2$ (transferred / direct / copied row / other trait's weights):} \\
-\multicolumn{10}{l}{\quad GRPO ($n=20$): 0.23 / 0.66 / 0.40 / 0.13 \qquad SFT ($n=17$): 0.38 / 0.43 / 0.63 / 0.05} \\
-\bottomrule
-\end{tabular}
-\end{table}
+After NIP removal, PC1 carries 51--57\% of the variance. Non-basis rows are reconstructed from the two basis rows with median cone $R^2$ 0.43--0.57, above the 95th percentile for noise-proxy rows (0.06--0.19). A random admissible pair reaches 0.28--0.46: most of the fit comes from residual shared drift. When we also subtract each column's mean over elicited rows, PC1 falls to 29--49\% and the median $R^2$ drops to 0.04--0.24, close to or below its null (0.17--0.29). Weights fitted on Qwen3.5-9B beat another trait's weights on Nemotron's basis rows but lose to a direct fit and to the same trait's Qwen row.

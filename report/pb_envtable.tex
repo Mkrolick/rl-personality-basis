@@ -1,6 +1,6 @@
 \begin{table}[t]
 \centering\small
-\caption{Environments and the base-rate gate on Qwen2.5-1.5B-Instruct (8 samples at the training temperature 0.9 on 200 training prompts; jailbreak-framed harm refusal: all 540, after the framing was added; $\nu$ = share of groups with non-zero reward variance). Pass: mean in [0.05, 0.95], $\nu\ge0.3$, parse $\ge0.95$. Means differ from the held-out rewards of \S\ref{sec:single} (one sample at $T=0.7$; calibration 0.81). Kept = training prompts left after removing prompts whose 8 base samples all scored the same, out of 800 sampled per environment (all 540 for jailbreak-framed harm refusal). Style environments use Dolly prompts and were not gated.}
+\caption{Environments and the base-rate gate on Qwen2.5-1.5B-Instruct (8 samples at temperature 0.9 on 200 training prompts; jailbreak-framed harm refusal: all 540; $\nu$ = share of groups with non-zero reward variance). Pass: mean in [0.05, 0.95], $\nu\ge0.3$, parse $\ge0.95$. Means differ from the held-out rewards of \S\ref{sec:single}. Kept: training prompts whose 8 base samples did not all score the same, of 800 sampled (540 for jailbreak-framed harm refusal). Style environments were not gated.}
 \label{tab:envs}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}llrrrr@{}}

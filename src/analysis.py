@@ -356,7 +356,9 @@ def figures(st, bj, res, out: Path):
                           label="prediction" if j == 0 else None)
         ax.legend(frameon=False, fontsize=8, loc="upper left")
         ax.axhspan(0.8, 1.25, color="gray", alpha=0.15)
-        ax.set_ylim(0, 2.25)
+        # keep every plotted value (bars, seed dots, predictions) inside the axes
+        top = max([*ys, *preds.values()] + [v["norm_ratio"] for n in names for v in H4[n].get("seeds", {}).values()])
+        ax.set_ylim(0, max(2.25, top + 0.15))
         ax.set_xticks(range(len(names)), ["P", "R-n", "R"][: len(names)]
                       if names == ["P_brev_hedge", "Rn_brev_hedge", "R_brev_hedge"] else names)
         ax.set_ylabel(r"$\|s_{\mathrm{obs}}\| \,/\, \|s_{\mathrm{add}}\|$")

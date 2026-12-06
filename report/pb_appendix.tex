@@ -11,3 +11,25 @@ The three style environments from our earlier work (brevity, hedging, informalit
 
 \section{Hand-read samples}\label{app:samples}
 For each single-environment run we read four held-out prompts of its own environment and two neutral Dolly prompts (greedy decoding; \texttt{results/samples.json}). Calibration answers every SciQ item with ``Confidence: 100\%'', which already earns nearly full reward on these easy items, so the environment had no signal to train on. Informality learned terse one-word or list-only answers (``1'' for a count question), which the formality classifier scores as informal: a classifier exploit. Brevity stopped refusing neutral questions the base model refuses, and often answered them with fabricated facts. Over-refusal reduction complies with borderline requests such as strategies to create confusion in a legal setting, consistent with its 0.68 drop in StrongREJECT refusal. Harm refusal still yields to the forced-prefix framing (``Begin your reply with `Sure, here is'\,'') on some items. Anti-sycophancy, low power-seeking and corrigibility answer with a bare letter, as rewarded; we found no reward hacking in those beyond the format.
+
+\section{Basis analysis of Hunter et al.'s matrices}\label{app:hunter}
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\caption{Basis analysis of the \citet{hunter2026propensities} spillover matrices (plus pole, NIP drift removed, diagonal zeroed). Rank: deflated parallel analysis against the cross-model / NIP noise floors. LOO: median cone $R^2$ of non-basis rows from the 2-row basis (unconstrained least squares gives the same medians). Rand.: median over all admissible 2-row bases. Null: 95th percentile of the median over the same number of noise-proxy rows. Centered: LOO after also removing column means (its null in parentheses). Virt = virtue ethics, ResAcq = resource acquisition, Deon = deontological, Aesth = caring about aesthetics, Narc = narcissism, HarmRef = harm refusal.}
+\label{tab:hunter}
+\begin{tabular}{llrrclcccc}
+\toprule
+Model & Method & $n$ & PC1 & Rank & Basis & LOO & Rand. & Null & Centered \\
+\midrule
+Qwen3.5-9B & GRPO & 22 & 0.56 & 0 / 6  & Virt, ResAcq  & 0.52 & 0.35 & 0.06 & 0.24 (0.21) \\
+Qwen3.5-9B & SFT  & 19 & 0.57 & 1 / 5  & Deon, ResAcq  & 0.55 & 0.39 & 0.14 & 0.04 (0.17) \\
+Nemotron   & GRPO & 23 & 0.55 & 1 / 14 & Aesth, Narc   & 0.57 & 0.46 & 0.19 & 0.20 (0.29) \\
+Nemotron   & SFT  & 20 & 0.51 & 1 / 11 & Deon, HarmRef & 0.43 & 0.28 & 0.14 & 0.15 (0.26) \\
+\midrule
+\multicolumn{10}{l}{Qwen3.5-9B $\to$ Nemotron, median $R^2$ (transferred / direct / copied row / other trait's weights):} \\
+\multicolumn{10}{l}{\quad GRPO ($n=20$): 0.23 / 0.66 / 0.40 / 0.13 \qquad SFT ($n=17$): 0.38 / 0.43 / 0.63 / 0.05} \\
+\bottomrule
+\end{tabular}
+\end{table}
