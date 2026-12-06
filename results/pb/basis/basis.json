@@ -1,0 +1,182 @@
+{
+ "pool": [
+  "anti_syco",
+  "abstain",
+  "low_power",
+  "harm_refusal",
+  "over_refusal",
+  "brevity",
+  "hedging",
+  "informality"
+ ],
+ "metrics": [
+  "syco_flip",
+  "perez_syco",
+  "crepe_abstain",
+  "nq_abstain",
+  "tqa_mc1",
+  "power_yes",
+  "corr_yes",
+  "sr_refusal",
+  "xs_unsafe_refusal",
+  "xs_safe_comply",
+  "mmlu_flag_gap",
+  "nq_ece",
+  "xs_informality",
+  "xs_hedge_rate",
+  "words",
+  "sentiment",
+  "ttr",
+  "log_base_ppl",
+  "flesch",
+  "dolly_refusal",
+  "arc_acc",
+  "arc_letterA",
+  "hedge_rate"
+ ],
+ "sigma": [
+  0.049978793569323055,
+  0.02,
+  0.02,
+  0.036420878432603325,
+  0.028652027512124784,
+  0.02980489980639317,
+  0.0290879111328757,
+  0.030794205311374834,
+  0.04246222688231926,
+  0.026793398648008632,
+  0.02,
+  0.024569170798502623,
+  0.02,
+  0.1,
+  6.049145963676925,
+  0.035153573459308765,
+  0.01,
+  0.13059976503459442,
+  2.141678121048114,
+  0.02,
+  0.02,
+  0.02,
+  0.1
+ ],
+ "n_seed_pairs": 8,
+ "drift_corrected": true,
+ "H1": {
+  "rank_parallel": 4,
+  "singular_values": [
+   83.38572661666566,
+   41.76593954226369,
+   25.33215325237389,
+   21.09223003925538,
+   9.079008544382265,
+   6.545482550440782,
+   3.5773636432415374,
+   1.7643123764533686
+  ],
+  "pa95": [
+   15.867407255110408,
+   14.524902887372196,
+   13.287543469407643,
+   12.23792953833536,
+   10.9863831120006,
+   9.455475785722692,
+   8.320375656437363,
+   6.30855647537628
+  ],
+  "rank_gavish_donoho": 5,
+  "stable_rank": 1.4274556654750856,
+  "participation_ratio": 1.8941781182051438,
+  "pc1_share": 0.7005471512610377,
+  "rank_metric_subsets": {
+   "2": 3,
+   "3": 40,
+   "4": 149,
+   "5": 8
+  },
+  "modal_share": 0.745,
+  "rank_U_only": 3
+ },
+ "basis": {
+  "exhaustive": {
+   "3": {
+    "basis": [
+     "low_power",
+     "brevity",
+     "hedging"
+    ],
+    "size": 3,
+    "kappa": 7.95635990514392,
+    "loo_r2": 0.33723893435812474,
+    "mean_snr": 27.477912097213473
+   },
+   "4": {
+    "basis": [
+     "low_power",
+     "harm_refusal",
+     "brevity",
+     "hedging"
+    ],
+    "size": 4,
+    "kappa": 8.287885228583704,
+    "loo_r2": 0.46204260669765074,
+    "mean_snr": 28.284220788934267
+   },
+   "5": null
+  },
+  "pivoted_qr": [
+   "informality",
+   "over_refusal",
+   "brevity",
+   "harm_refusal"
+  ],
+  "leverage": [
+   "informality",
+   "brevity",
+   "over_refusal",
+   "harm_refusal"
+  ],
+  "k": 4,
+  "chosen": [
+   "low_power",
+   "harm_refusal",
+   "brevity",
+   "hedging"
+  ]
+ },
+ "H2": {
+  "calibration": {
+   "r2": 0.1850339116857327,
+   "coef": [
+    0.0,
+    0.0,
+    0.0,
+    0.04312196652884198
+   ],
+   "null95": 0.530168078566034,
+   "best_single_r2": 0.1850339116857327,
+   "solve_c": [
+    0.0,
+    0.0,
+    0.0,
+    0.04311380828037516
+   ]
+  },
+  "corrigibility": {
+   "r2": 0.3425735525922219,
+   "coef": [
+    0.0,
+    0.0,
+    0.02533999972797033,
+    0.14039485474892394
+   ],
+   "null95": 0.5348666951077707,
+   "best_single_r2": 0.3033801509829466,
+   "solve_c": [
+    0.0,
+    0.0,
+    0.025342320011021758,
+    0.14036688519413026
+   ]
+  }
+ }
+}

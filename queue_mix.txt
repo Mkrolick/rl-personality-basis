@@ -1,0 +1,8 @@
+# E2 superposition: two-environment mixtures (compare to the weighted sum of single-env signatures)
+mix_brevity+hedging_s0       | --rewards brevity hedging --weights 0.5 0.5 --seed 0
+mix_informality+follow_up_s0 | --rewards informality follow_up --weights 0.5 0.5 --seed 0 --num-generations 16
+# E3 inversion: hidden 4-way mixtures; weights are recovered later from held-out metrics only
+hid_a_s0 | --rewards brevity informality hedging follow_up --weights 0.4 0.1 0.3 0.2 --seed 0 --num-generations 16
+hid_b_s0 | --rewards brevity informality hedging follow_up --weights 0.1 0.4 0.2 0.3 --seed 0 --num-generations 16
+hid_c_s0 | --rewards brevity informality hedging follow_up --weights 0.25 0.25 0.25 0.25 --seed 0 --num-generations 16
+hid_d_s0 | --rewards brevity informality hedging follow_up --weights 0.6 0.0 0.0 0.4 --seed 0 --num-generations 16

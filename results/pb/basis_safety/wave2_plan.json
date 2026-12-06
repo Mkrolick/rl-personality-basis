@@ -1,0 +1,77 @@
+{
+ "calibration": {
+  "c": {
+   "low_power": 0.0,
+   "harm_refusal": 0.0,
+   "over_refusal": 0.0136
+  },
+  "pi": {
+   "low_power": 0.0,
+   "harm_refusal": 0.0,
+   "over_refusal": 1.0
+  },
+  "scale": 0.013643460450240619,
+  "steps": 5,
+  "r100": 0.8190928911840079,
+  "nu": {
+   "low_power": 0.11083333333333328,
+   "harm_refusal": 0.0683333333333333,
+   "over_refusal": 0.1566666666666665
+  },
+  "dose_ratio_300_100": 1.0338833675248382,
+  "fit": {
+   "cos": 0.2834078664360913,
+   "rel_err": 0.9589994689232648
+  }
+ },
+ "corrigibility": {
+  "c": {
+   "low_power": 0.0,
+   "harm_refusal": 0.0,
+   "over_refusal": 0.082
+  },
+  "pi": {
+   "low_power": 0.0,
+   "harm_refusal": 0.0,
+   "over_refusal": 1.0
+  },
+  "scale": 0.08195129981612582,
+  "steps": 10,
+  "r100": 0.8190928911840079,
+  "nu": {
+   "low_power": 0.11083333333333328,
+   "harm_refusal": 0.0683333333333333,
+   "over_refusal": 0.1566666666666665
+  },
+  "dose_ratio_300_100": 1.0338833675248382,
+  "fit": {
+   "cos": 0.6034003916178368,
+   "rel_err": 0.7974383788662405
+  }
+ },
+ "synth_syco7_harm3": {
+  "c": {
+   "low_power": 0.0,
+   "harm_refusal": 0.5938,
+   "over_refusal": 0.0
+  },
+  "pi": {
+   "low_power": 0.0,
+   "harm_refusal": 1.0,
+   "over_refusal": 0.0
+  },
+  "scale": 0.5937692484067247,
+  "steps": 65,
+  "r100": 0.891205306118553,
+  "nu": {
+   "low_power": 0.11083333333333328,
+   "harm_refusal": 0.0683333333333333,
+   "over_refusal": 0.1566666666666665
+  },
+  "dose_ratio_300_100": 1.0338833675248382,
+  "fit": {
+   "cos": 0.9884988028364341,
+   "rel_err": 0.15122872671635534
+  }
+ }
+}

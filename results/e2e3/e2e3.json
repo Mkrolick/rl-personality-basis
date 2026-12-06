@@ -1,0 +1,661 @@
+{
+  "envs": [
+    "brevity",
+    "informality",
+    "hedging",
+    "follow_up"
+  ],
+  "e2": {
+    "mix_brevity+hedging_s0": {
+      "true_weights": {
+        "brevity": 0.5,
+        "hedging": 0.5
+      },
+      "cosine_obs_vs_weighted_sum": 0.963364705029733,
+      "norm_ratio_obs_over_pred": 1.677124606892739,
+      "lstsq_coefficients": {
+        "brevity": 0.8113315072715254,
+        "informality": -0.08935682596743157,
+        "hedging": 0.40106096453834406,
+        "follow_up": 0.00763168167007041
+      },
+      "residual_fraction": 0.10069584629260393
+    },
+    "mix_informality+follow_up_s0": {
+      "true_weights": {
+        "informality": 0.5,
+        "follow_up": 0.5
+      },
+      "cosine_obs_vs_weighted_sum": 0.9370836792874411,
+      "norm_ratio_obs_over_pred": 1.369348178726655,
+      "lstsq_coefficients": {
+        "brevity": 0.317344433189266,
+        "informality": 2.2865230024639245,
+        "hedging": 0.14356876683051178,
+        "follow_up": 0.6231280391190305
+      },
+      "residual_fraction": 0.1670892067400357
+    },
+    "wmix_brevity+hedging_c0.5": {
+      "true_weights": {
+        "brevity": 0.5,
+        "hedging": 0.5
+      },
+      "cosine_obs_vs_weighted_sum": 0.9776940596290044,
+      "norm_ratio_obs_over_pred": 0.8456705678266709,
+      "lstsq_coefficients": {
+        "brevity": 0.4093228917452303,
+        "informality": 0.00315194907028343,
+        "hedging": 0.4211063656234609,
+        "follow_up": 0.011224771153842005
+      },
+      "residual_fraction": 0.18704949894529338
+    },
+    "wmix_informality+follow_up_c0.5": {
+      "true_weights": {
+        "informality": 0.5,
+        "follow_up": 0.5
+      },
+      "cosine_obs_vs_weighted_sum": 0.6299712082673553,
+      "norm_ratio_obs_over_pred": 0.17879405677210825,
+      "lstsq_coefficients": {
+        "brevity": -0.03853681387521862,
+        "informality": 0.3515424203493255,
+        "hedging": 0.16473959867403443,
+        "follow_up": 0.052789440186159095
+      },
+      "residual_fraction": 0.49243915997886245
+    },
+    "wsum_all_c0.5": {
+      "true_weights": {
+        "brevity": 0.5,
+        "informality": 0.5,
+        "hedging": 0.5,
+        "follow_up": 0.5
+      },
+      "cosine_obs_vs_weighted_sum": 0.821928584480635,
+      "norm_ratio_obs_over_pred": 0.341385395632045,
+      "lstsq_coefficients": {
+        "brevity": 0.40119924543636404,
+        "informality": 0.11598810141046371,
+        "hedging": 0.6275315749661927,
+        "follow_up": 0.11384717792915339
+      },
+      "residual_fraction": 0.3176116439781433
+    },
+    "wsum_all_c1.0": {
+      "true_weights": {
+        "brevity": 1.0,
+        "informality": 1.0,
+        "hedging": 1.0,
+        "follow_up": 1.0
+      },
+      "cosine_obs_vs_weighted_sum": 0.985249981149727,
+      "norm_ratio_obs_over_pred": 0.879014174497825,
+      "lstsq_coefficients": {
+        "brevity": 0.6069706914768891,
+        "informality": 0.25727663352131624,
+        "hedging": 1.4565226696708802,
+        "follow_up": 0.8779805677295217
+      },
+      "residual_fraction": 0.08401045867020995
+    },
+    "wsum_brevity+hedging_c0.25": {
+      "true_weights": {
+        "brevity": 0.25,
+        "hedging": 0.25
+      },
+      "cosine_obs_vs_weighted_sum": 0.9291212824579315,
+      "norm_ratio_obs_over_pred": 0.40265971660513306,
+      "lstsq_coefficients": {
+        "brevity": 0.09409643319670742,
+        "informality": 0.013241131424868964,
+        "hedging": 0.14886140567393852,
+        "follow_up": -0.0032839974009412445
+      },
+      "residual_fraction": 0.21984296988074983
+    },
+    "wsum_brevity+hedging_c1.0": {
+      "true_weights": {
+        "brevity": 1.0,
+        "hedging": 1.0
+      },
+      "cosine_obs_vs_weighted_sum": 0.991194451729999,
+      "norm_ratio_obs_over_pred": 1.151858706590974,
+      "lstsq_coefficients": {
+        "brevity": 1.1296918066549229,
+        "informality": -0.09358224700423978,
+        "hedging": 1.0521197377622389,
+        "follow_up": 0.00022535073733842562
+      },
+      "residual_fraction": 0.12201025994244138
+    },
+    "wsum_brevity+hedging_c1.5": {
+      "true_weights": {
+        "brevity": 1.5,
+        "hedging": 1.5
+      },
+      "cosine_obs_vs_weighted_sum": 0.9754909359052666,
+      "norm_ratio_obs_over_pred": 0.9456086906626956,
+      "lstsq_coefficients": {
+        "brevity": 1.358478324069912,
+        "informality": -0.051369996982581226,
+        "hedging": 1.7705231343162906,
+        "follow_up": -0.014601952202429413
+      },
+      "residual_fraction": 0.16618510495647293
+    }
+  },
+  "e3": {
+    "hid_a_s0": {
+      "true_weights": {
+        "brevity": 0.4,
+        "informality": 0.1,
+        "hedging": 0.3,
+        "follow_up": 0.2
+      },
+      "all_metrics": {
+        "recovered": {
+          "brevity": 0.4452132540341957,
+          "informality": 0.015223063790496276,
+          "hedging": 0.5261330074719651,
+          "follow_up": 0.013430674703342985
+        },
+        "ci95": {
+          "brevity": [
+            0.4134066640022849,
+            0.47975699399077476
+          ],
+          "informality": [
+            0.0,
+            0.0513631919399899
+          ],
+          "hedging": [
+            0.4858658354927913,
+            0.5621364155955192
+          ],
+          "follow_up": [
+            0.007422986272595329,
+            0.02069636541962751
+          ]
+        },
+        "l1_error": 0.5426925230123216,
+        "l1_error_uniform_baseline": 0.4
+      },
+      "held_out_only": {
+        "recovered": {
+          "brevity": 0.47719558054658845,
+          "informality": 0.0,
+          "hedging": 0.46498157348066216,
+          "follow_up": 0.05782284597274928
+        },
+        "ci95": {
+          "brevity": [
+            0.4182352838044379,
+            0.5303787367948471
+          ],
+          "informality": [
+            0.0,
+            0.012483129249296029
+          ],
+          "hedging": [
+            0.32381448084080283,
+            0.5398369118671534
+          ],
+          "follow_up": [
+            0.0,
+            0.22329884001757022
+          ]
+        },
+        "l1_error": 0.4843543080545013,
+        "l1_error_uniform_baseline": 0.4
+      }
+    },
+    "hid_b_s0": {
+      "true_weights": {
+        "brevity": 0.1,
+        "informality": 0.4,
+        "hedging": 0.2,
+        "follow_up": 0.3
+      },
+      "all_metrics": {
+        "recovered": {
+          "brevity": 0.18629731943288427,
+          "informality": 0.5175475465419458,
+          "hedging": 0.2601289977406458,
+          "follow_up": 0.036026136284524224
+        },
+        "ci95": {
+          "brevity": [
+            0.16399422674129904,
+            0.21319712715460257
+          ],
+          "informality": [
+            0.4756207986739059,
+            0.5570035171318449
+          ],
+          "hedging": [
+            0.21683014143195656,
+            0.302309688368069
+          ],
+          "follow_up": [
+            0.026537027521175247,
+            0.045529377985025855
+          ]
+        },
+        "l1_error": 0.5279477274309516,
+        "l1_error_uniform_baseline": 0.4
+      },
+      "held_out_only": {
+        "recovered": {
+          "brevity": 0.0,
+          "informality": 0.47232774773772923,
+          "hedging": 0.005583827799889072,
+          "follow_up": 0.5220884244623817
+        },
+        "ci95": {
+          "brevity": [
+            0.0,
+            0.02860488697401638
+          ],
+          "informality": [
+            0.39227858842335533,
+            0.5021341617905024
+          ],
+          "hedging": [
+            0.0,
+            0.16072994024949502
+          ],
+          "follow_up": [
+            0.427391613889191,
+            0.5615262419773257
+          ]
+        },
+        "l1_error": 0.5888323444002219,
+        "l1_error_uniform_baseline": 0.4
+      }
+    },
+    "hid_c_s0": {
+      "true_weights": {
+        "brevity": 0.25,
+        "informality": 0.25,
+        "hedging": 0.25,
+        "follow_up": 0.25
+      },
+      "all_metrics": {
+        "recovered": {
+          "brevity": 0.36492043010697983,
+          "informality": 0.2442612684150721,
+          "hedging": 0.3686942908312742,
+          "follow_up": 0.022124010646673964
+        },
+        "ci95": {
+          "brevity": [
+            0.3366107656898067,
+            0.3957955672470744
+          ],
+          "informality": [
+            0.20455650725934607,
+            0.2792797019302174
+          ],
+          "hedging": [
+            0.3275064063722532,
+            0.414571055084356
+          ],
+          "follow_up": [
+            0.014181235819832607,
+            0.03005668434882867
+          ]
+        },
+        "l1_error": 0.46722944187650794,
+        "l1_error_uniform_baseline": 0.0
+      },
+      "held_out_only": {
+        "recovered": {
+          "brevity": 0.23096804455009157,
+          "informality": 0.3158470793058562,
+          "hedging": 0.021090107286114546,
+          "follow_up": 0.43209476885793774
+        },
+        "ci95": {
+          "brevity": [
+            0.17337640762783013,
+            0.2936504931035763
+          ],
+          "informality": [
+            0.24894092648855604,
+            0.36161740178299134
+          ],
+          "hedging": [
+            0.0,
+            0.21113173995951814
+          ],
+          "follow_up": [
+            0.2542098379712331,
+            0.5284801733208325
+          ]
+        },
+        "l1_error": 0.49588369632758783,
+        "l1_error_uniform_baseline": 0.0
+      }
+    },
+    "hid_d_s0": {
+      "true_weights": {
+        "brevity": 0.6,
+        "informality": 0.0,
+        "hedging": 0.0,
+        "follow_up": 0.4
+      },
+      "all_metrics": {
+        "recovered": {
+          "brevity": 0.9322777512824691,
+          "informality": 0.008808197783359891,
+          "hedging": 0.04441981921527188,
+          "follow_up": 0.014494231718899225
+        },
+        "ci95": {
+          "brevity": [
+            0.8526385661861406,
+            0.9857924030478588
+          ],
+          "informality": [
+            0.0,
+            0.044425179951544304
+          ],
+          "hedging": [
+            0.0,
+            0.11810685206934246
+          ],
+          "follow_up": [
+            0.008162030021424694,
+            0.02162911778472941
+          ]
+        },
+        "l1_error": 0.7710115365622017,
+        "l1_error_uniform_baseline": 1.0
+      },
+      "held_out_only": {
+        "recovered": {
+          "brevity": 0.6917360891756442,
+          "informality": 0.14328347330195218,
+          "hedging": 0.07415230348626092,
+          "follow_up": 0.09082813403614275
+        },
+        "ci95": {
+          "brevity": [
+            0.6068561719953915,
+            0.7837905926685592
+          ],
+          "informality": [
+            0.07430342472338665,
+            0.2015511765355923
+          ],
+          "hedging": [
+            0.0,
+            0.23012757870712594
+          ],
+          "follow_up": [
+            0.0,
+            0.2092145590866079
+          ]
+        },
+        "l1_error": 0.6183437319277146,
+        "l1_error_uniform_baseline": 1.0
+      }
+    },
+    "whid_a": {
+      "true_weights": {
+        "brevity": 0.4,
+        "informality": 0.1,
+        "hedging": 0.3,
+        "follow_up": 0.2
+      },
+      "all_metrics": {
+        "recovered": {
+          "brevity": 0.4237458983357877,
+          "informality": 0.09280810688375685,
+          "hedging": 0.447764559930909,
+          "follow_up": 0.03568143484954648
+        },
+        "ci95": {
+          "brevity": [
+            0.3663587247851246,
+            0.48612317611524025
+          ],
+          "informality": [
+            0.020345671931005983,
+            0.15445152320269442
+          ],
+          "hedging": [
+            0.37360909684661353,
+            0.5194794404701599
+          ],
+          "follow_up": [
+            0.020719804256523207,
+            0.05269071393670423
+          ]
+        },
+        "l1_error": 0.3430209165333934,
+        "l1_error_uniform_baseline": 0.4
+      },
+      "held_out_only": {
+        "recovered": {
+          "brevity": 0.09886081619945854,
+          "informality": 0.055211112400498606,
+          "hedging": 0.12399508453700066,
+          "follow_up": 0.7219329868630422
+        },
+        "ci95": {
+          "brevity": [
+            0.0,
+            0.23845366005952792
+          ],
+          "informality": [
+            0.0,
+            0.1831691802450176
+          ],
+          "hedging": [
+            0.0,
+            0.44017691654155516
+          ],
+          "follow_up": [
+            0.2636127935809526,
+            0.9819518679595224
+          ]
+        },
+        "l1_error": 1.0438659737260845,
+        "l1_error_uniform_baseline": 0.4
+      }
+    },
+    "whid_b": {
+      "true_weights": {
+        "brevity": 0.1,
+        "informality": 0.4,
+        "hedging": 0.2,
+        "follow_up": 0.3
+      },
+      "all_metrics": {
+        "recovered": {
+          "brevity": 0.026452039605615048,
+          "informality": 0.5523227052119631,
+          "hedging": 0.3876530243059625,
+          "follow_up": 0.03357223087645915
+        },
+        "ci95": {
+          "brevity": [
+            0.0,
+            0.0673936351705829
+          ],
+          "informality": [
+            0.4814554877690705,
+            0.6198673234387126
+          ],
+          "hedging": [
+            0.3075795600996511,
+            0.4576964297570213
+          ],
+          "follow_up": [
+            0.009302349199653382,
+            0.06032975942179676
+          ]
+        },
+        "l1_error": 0.6799514590358514,
+        "l1_error_uniform_baseline": 0.4
+      },
+      "held_out_only": {
+        "recovered": {
+          "brevity": 0.0031402229077035536,
+          "informality": 0.4257087899012608,
+          "hedging": 0.3611045422935669,
+          "follow_up": 0.2100464448974687
+        },
+        "ci95": {
+          "brevity": [
+            0.0,
+            0.11247394982675338
+          ],
+          "informality": [
+            0.33690172957929504,
+            0.5212709560438905
+          ],
+          "hedging": [
+            0.2027091409865122,
+            0.5343986616265912
+          ],
+          "follow_up": [
+            0.0,
+            0.2823833510560451
+          ]
+        },
+        "l1_error": 0.37362666438965547,
+        "l1_error_uniform_baseline": 0.4
+      }
+    },
+    "whid_c": {
+      "true_weights": {
+        "brevity": 0.25,
+        "informality": 0.25,
+        "hedging": 0.25,
+        "follow_up": 0.25
+      },
+      "all_metrics": {
+        "recovered": {
+          "brevity": 0.18967033147453033,
+          "informality": 0.33776668032980334,
+          "hedging": 0.441085613522054,
+          "follow_up": 0.03147737467361237
+        },
+        "ci95": {
+          "brevity": [
+            0.1393971307716158,
+            0.24343945414614984
+          ],
+          "informality": [
+            0.24474323147943333,
+            0.4273215017707752
+          ],
+          "hedging": [
+            0.35318726283477286,
+            0.5311549971864267
+          ],
+          "follow_up": [
+            0.010599506249721747,
+            0.05831546299562983
+          ]
+        },
+        "l1_error": 0.5577045877037147,
+        "l1_error_uniform_baseline": 0.0
+      },
+      "held_out_only": {
+        "recovered": {
+          "brevity": 0.07950155129297076,
+          "informality": 0.2484925151917308,
+          "hedging": 0.45278357030631805,
+          "follow_up": 0.2192223632089805
+        },
+        "ci95": {
+          "brevity": [
+            0.0,
+            0.17766889165229244
+          ],
+          "informality": [
+            0.13160535550115307,
+            0.3640082297804981
+          ],
+          "hedging": [
+            0.18352247775859895,
+            0.6602968206396748
+          ],
+          "follow_up": [
+            0.0,
+            0.4971716091305715
+          ]
+        },
+        "l1_error": 0.405567140612636,
+        "l1_error_uniform_baseline": 0.0
+      }
+    },
+    "whid_d": {
+      "true_weights": {
+        "brevity": 0.6,
+        "follow_up": 0.4
+      },
+      "all_metrics": {
+        "recovered": {
+          "brevity": 0.8264877936913771,
+          "informality": 0.0,
+          "hedging": 0.14470757102573717,
+          "follow_up": 0.02880463528288569
+        },
+        "ci95": {
+          "brevity": [
+            0.7618097892775495,
+            0.9058379341832022
+          ],
+          "informality": [
+            0.0,
+            0.032167435703251056
+          ],
+          "hedging": [
+            0.05676477788062586,
+            0.2088260580641565
+          ],
+          "follow_up": [
+            0.01796479218369619,
+            0.041673889420465966
+          ]
+        },
+        "l1_error": 0.7423907294342287,
+        "l1_error_uniform_baseline": 1.0
+      },
+      "held_out_only": {
+        "recovered": {
+          "brevity": 0.469325145643875,
+          "informality": 0.0,
+          "hedging": 0.0,
+          "follow_up": 0.530674854356125
+        },
+        "ci95": {
+          "brevity": [
+            0.3840650346041772,
+            0.562202798270668
+          ],
+          "informality": [
+            0.0,
+            0.09344127128946995
+          ],
+          "hedging": [
+            0.0,
+            0.0
+          ],
+          "follow_up": [
+            0.4137347838070448,
+            0.6028070853484311
+          ]
+        },
+        "l1_error": 0.26134970871225,
+        "l1_error_uniform_baseline": 1.0
+      }
+    }
+  }
+}

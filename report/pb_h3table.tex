@@ -1,0 +1,27 @@
+\begin{table}[t]
+\centering\small
+\caption{Held-out reconstruction against the safety basis (H2, H3). Span $R^2$: cone projection vs.\ the 95th percentile of a noise-direction null. $e_{\text{seed}}$: seeds 0 vs.\ 1 (other pairs 0.40, 0.49). Best point in span: NNLS on the basis signatures. Solve prediction: $M_B^\top\hat c$ with the planned $\hat c$ (before corrigibility's third seed; known mixture: with the units error). $^a$One environment: over-refusal reduction, 10 steps (corrigibility); harm refusal, 65 steps (known mixture); closed loop: 15 and 90 steps. Pass: $\cos\ge0.8$, $e\le0.5$, and $e$ below every baseline.}
+\label{tab:h3}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Corrigibility} & \multicolumn{2}{c}{Known mixture (H5 target)} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+ & $\cos$ & $e$ & $\cos$ & $e$ \\
+\midrule
+Span $R^2$ (null 95\%) & \multicolumn{2}{c}{0.31 (0.46)} & \multicolumn{2}{c}{---} \\
+Seed ceiling $e_{\text{seed}}$ & \multicolumn{2}{c}{0.45} & \multicolumn{2}{c}{(one target seed)} \\
+Best point in span & 0.55 & 0.83 & 0.99 & 0.16 \\
+Solve prediction $M_B^\top\hat c$ & 0.55 & 0.85 & 0.99 & 0.33 \\
+\midrule
+Solved dose$^a$, seed 0 & 0.49 & 0.87 & 0.97 & 0.38 \\
+Solved dose$^a$, seed 1 & 0.32 & 0.97 & 0.93 & 0.56 \\
+Closed-loop correction & 0.37 & 0.97 & 0.98 & 0.19 \\
+Adapter sum (W) & 0.37 & 0.93 & 0.92 & 0.60 \\
+Uniform basis mixture & 0.41 & 3.55 & -0.82 & 1.93 \\
+Best single env (fitted scale) & 0.55 & 0.83 & 0.99 & 0.16 \\
+Prompting (fixed instruction) & 0.47 & 1.95 & -0.51 & 1.87 \\
+\midrule
+H3 verdict & \multicolumn{2}{c}{fail} & \multicolumn{2}{c}{fail} \\
+\bottomrule
+\end{tabular}
+\end{table}

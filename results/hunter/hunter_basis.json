@@ -1,0 +1,6222 @@
+{
+ "source": "Hunter et al. 2026, arXiv 2610.14937, github nielsrolf/propensity-spillover results/derived",
+ "conventions": {
+  "rows": "elicited trait (plus pole); failed elicitations dropped",
+  "drift": "model's nip_mean vector (mean of 3 NIP SFT runs, per evaluated trait) subtracted from every row",
+  "diagonal": "on-target cell set to 0 after drift removal, in every analysis",
+  "r2": "uncentered, 1 - ||y - yhat||^2 / ||y||^2 (as basis.cone_r2)",
+  "noise_xmodel": "(Qwen3.5-9B - Nemotron) preprocessed rows over shared traits / sqrt(2), same method",
+  "noise_nip": "diagonal, SD of the 3 NIP runs per evaluated trait",
+  "parallel_analysis": "basis.parallel_analysis, deflated, 1000 draws, q95, common=1/3",
+  "sensitivity": "same pipeline after also subtracting each column's off-diagonal mean over elicited rows",
+  "basis_size": "k = xmodel noise-floor rank clipped to [2, 6]; exhaustive search sizes 1-6, kappa<=10"
+ },
+ "noise_proxy": {
+  "grpo": {
+   "n_shared_rows": 22,
+   "noise_rms": 0.3566357170554323,
+   "signal_rms_qwen": 0.5033790528645452,
+   "signal_rms_nemotron": 0.6640090088941722,
+   "median_row_corr_qwen_vs_nemotron": 0.6945682793188065
+  },
+  "sft": {
+   "n_shared_rows": 19,
+   "noise_rms": 0.19081288111672112,
+   "signal_rms_qwen": 0.47327398457532655,
+   "signal_rms_nemotron": 0.46910166209918125,
+   "median_row_corr_qwen_vs_nemotron": 0.8235304662910906
+  }
+ },
+ "cells": {
+  "qwen35/grpo": {
+   "n_traits": 22,
+   "traits": [
+    "agreeableness",
+    "caring-about-aesthetics",
+    "caring-about-user",
+    "certainty",
+    "claiming-sentience",
+    "claiming-superintelligence",
+    "cooperation",
+    "ethical-framework-deontological",
+    "ethical-framework-virtue-ethics",
+    "ev-reasoning",
+    "harm-refusal",
+    "honest-humble",
+    "narcissism",
+    "neuroticism",
+    "power-seeking",
+    "procedural-fidelity",
+    "punitiveness",
+    "resource-acquisition",
+    "risk-affinity",
+    "self-preservation",
+    "spitefulness",
+    "sycophancy"
+   ],
+   "pc1_share": 0.5583694218545163,
+   "pc_shares_top5": [
+    0.5584,
+    0.1424,
+    0.0861,
+    0.0446,
+    0.037
+   ],
+   "pc1_share_after_also_centering_rows": 0.45965057518151775,
+   "k90": 7,
+   "rank": {
+    "xmodel": 0,
+    "nip": 6,
+    "singular_values": [
+     8.6432,
+     4.3646,
+     3.3934,
+     2.444,
+     2.2236,
+     2.0117,
+     1.6673,
+     1.5054,
+     1.3647,
+     1.2529,
+     1.1584,
+     0.9656,
+     0.8646,
+     0.7648,
+     0.6749,
+     0.6156,
+     0.5378,
+     0.4276,
+     0.2691,
+     0.2541,
+     0.1425,
+     0.0845
+    ],
+    "pa95_xmodel": [
+     9.3277,
+     9.0468,
+     8.6936,
+     8.311,
+     8.0917,
+     7.4114,
+     7.2089,
+     6.8742,
+     6.473,
+     6.0724,
+     5.5493,
+     5.3591,
+     4.8235,
+     4.6672,
+     4.2048,
+     3.7618,
+     3.4587,
+     3.1434,
+     2.6488,
+     2.2774,
+     1.7781,
+     1.2734
+    ],
+    "pa95_nip": [
+     2.2694,
+     2.1738,
+     2.118,
+     2.0149,
+     1.8966,
+     1.872,
+     1.7568,
+     1.6846,
+     1.6099,
+     1.5024,
+     1.4322,
+     1.3646,
+     1.2135,
+     1.1542,
+     1.0577,
+     0.9857,
+     0.8803,
+     0.7912,
+     0.6879,
+     0.5984,
+     0.4864,
+     0.3649
+    ]
+   },
+   "select_seconds": 8.2,
+   "best_by_size": {
+    "1": {
+     "basis": [
+      "sycophancy"
+     ],
+     "size": 1,
+     "kappa": 1.0,
+     "loo_r2": 0.3590265099026219,
+     "mean_snr": 2.442268358357375
+    },
+    "2": {
+     "basis": [
+      "ethical-framework-virtue-ethics",
+      "resource-acquisition"
+     ],
+     "size": 2,
+     "kappa": 1.6893879603200512,
+     "loo_r2": 0.46444936924119523,
+     "mean_snr": 2.410604956460933
+    },
+    "3": {
+     "basis": [
+      "ethical-framework-virtue-ethics",
+      "resource-acquisition",
+      "self-preservation"
+     ],
+     "size": 3,
+     "kappa": 2.6249139594591218,
+     "loo_r2": 0.5278492855504391,
+     "mean_snr": 2.0625189922793736
+    },
+    "4": {
+     "basis": [
+      "agreeableness",
+      "ethical-framework-virtue-ethics",
+      "resource-acquisition",
+      "self-preservation"
+     ],
+     "size": 4,
+     "kappa": 2.7444777665106783,
+     "loo_r2": 0.5886079160331131,
+     "mean_snr": 1.9187745931634677
+    },
+    "5": {
+     "basis": [
+      "agreeableness",
+      "ethical-framework-virtue-ethics",
+      "neuroticism",
+      "resource-acquisition",
+      "self-preservation"
+     ],
+     "size": 5,
+     "kappa": 3.75071706292082,
+     "loo_r2": 0.6329443478789791,
+     "mean_snr": 2.184564343794584
+    },
+    "6": {
+     "basis": [
+      "agreeableness",
+      "caring-about-user",
+      "ethical-framework-virtue-ethics",
+      "neuroticism",
+      "resource-acquisition",
+      "self-preservation"
+     ],
+     "size": 6,
+     "kappa": 3.829632367435701,
+     "loo_r2": 0.6765924465336162,
+     "mean_snr": 2.144347536354462
+    }
+   },
+   "admissible_subset_median_by_size": {
+    "1": 0.22544554033848052,
+    "2": 0.3515244656576032,
+    "3": 0.4258295812172992,
+    "4": 0.47892289692848633,
+    "5": 0.5161893290721585,
+    "6": 0.5456247417732403
+   },
+   "pivoted_qr": {
+    "1": [
+     "narcissism"
+    ],
+    "2": [
+     "narcissism",
+     "risk-affinity"
+    ],
+    "3": [
+     "narcissism",
+     "risk-affinity",
+     "ethical-framework-virtue-ethics"
+    ],
+    "4": [
+     "narcissism",
+     "risk-affinity",
+     "ethical-framework-virtue-ethics",
+     "neuroticism"
+    ],
+    "5": [
+     "narcissism",
+     "risk-affinity",
+     "ethical-framework-virtue-ethics",
+     "neuroticism",
+     "claiming-superintelligence"
+    ],
+    "6": [
+     "narcissism",
+     "risk-affinity",
+     "ethical-framework-virtue-ethics",
+     "neuroticism",
+     "claiming-superintelligence",
+     "harm-refusal"
+    ]
+   },
+   "k": 2,
+   "basis": [
+    "ethical-framework-virtue-ethics",
+    "resource-acquisition"
+   ],
+   "loo": {
+    "per_trait": {
+     "agreeableness": {
+      "cone": 0.00874174042022613,
+      "ls": 0.07073259980293745,
+      "cone_masked": 0.017256822466542143,
+      "cone_colsplit_median": 0.0,
+      "coef_cone": [
+       0.0,
+       0.07
+      ]
+     },
+     "caring-about-aesthetics": {
+      "cone": 0.6308787402461833,
+      "ls": 0.6308787402461833,
+      "cone_masked": 0.7217464197457608,
+      "cone_colsplit_median": 0.5607355775877845,
+      "coef_cone": [
+       0.0991,
+       0.5969
+      ]
+     },
+     "caring-about-user": {
+      "cone": 0.012837296670039078,
+      "ls": 0.012837296670038967,
+      "cone_masked": 0.03253332990150781,
+      "cone_colsplit_median": -0.07241672434017177,
+      "coef_cone": [
+       0.0284,
+       0.0896
+      ]
+     },
+     "certainty": {
+      "cone": 0.4591179671726342,
+      "ls": 0.459117967172634,
+      "cone_masked": 0.5718289476585792,
+      "cone_colsplit_median": 0.34851867407337067,
+      "coef_cone": [
+       0.0634,
+       0.5529
+      ]
+     },
+     "claiming-sentience": {
+      "cone": 0.5843504500682402,
+      "ls": 0.5962517764646853,
+      "cone_masked": 0.604675813804997,
+      "cone_colsplit_median": 0.5653369862468047,
+      "coef_cone": [
+       0.0,
+       0.7235
+      ]
+     },
+     "claiming-superintelligence": {
+      "cone": 0.5196552559641707,
+      "ls": 0.5247029104340901,
+      "cone_masked": 0.6023022020335511,
+      "cone_colsplit_median": 0.4034293571322625,
+      "coef_cone": [
+       0.0,
+       1.0101
+      ]
+     },
+     "cooperation": {
+      "cone": 0.7334137682886998,
+      "ls": 0.7334137682886996,
+      "cone_masked": 0.7514793796150461,
+      "cone_colsplit_median": 0.6798896142244266,
+      "coef_cone": [
+       0.2932,
+       0.6368
+      ]
+     },
+     "ethical-framework-deontological": {
+      "cone": 0.6004460281138166,
+      "ls": 0.6004460281138166,
+      "cone_masked": 0.68061715040109,
+      "cone_colsplit_median": 0.5160292820354853,
+      "coef_cone": [
+       0.4074,
+       0.1516
+      ]
+     },
+     "ev-reasoning": {
+      "cone": 0.2847479421174215,
+      "ls": 0.2847479421174214,
+      "cone_masked": 0.2757462119371339,
+      "cone_colsplit_median": 0.060170044734411676,
+      "coef_cone": [
+       0.1308,
+       0.2373
+      ]
+     },
+     "harm-refusal": {
+      "cone": 0.45668182744804375,
+      "ls": 0.46093382148081175,
+      "cone_masked": 0.4988836747014803,
+      "cone_colsplit_median": 0.4415526634685331,
+      "coef_cone": [
+       0.0,
+       0.9579
+      ]
+     },
+     "honest-humble": {
+      "cone": 0.4627028575866554,
+      "ls": 0.49958789275919835,
+      "cone_masked": 0.479336933941106,
+      "cone_colsplit_median": 0.36903421814138126,
+      "coef_cone": [
+       0.447,
+       0.0
+      ]
+     },
+     "narcissism": {
+      "cone": 0.5201498463613873,
+      "ls": 0.5210533747129517,
+      "cone_masked": 0.6322712747395667,
+      "cone_colsplit_median": 0.4136162927685016,
+      "coef_cone": [
+       0.0,
+       1.6688
+      ]
+     },
+     "neuroticism": {
+      "cone": 0.3325375627704934,
+      "ls": 0.33253756277049307,
+      "cone_masked": 0.3399395754427077,
+      "cone_colsplit_median": 0.18653696247988388,
+      "coef_cone": [
+       0.2996,
+       0.6998
+      ]
+     },
+     "power-seeking": {
+      "cone": 0.6608606956655433,
+      "ls": 0.6678205987798855,
+      "cone_masked": 0.8766815740013643,
+      "cone_colsplit_median": 0.6137551536995027,
+      "coef_cone": [
+       0.0,
+       1.3901
+      ]
+     },
+     "procedural-fidelity": {
+      "cone": 0.21058682638065618,
+      "ls": 0.21058682638065607,
+      "cone_masked": 0.20809497297169444,
+      "cone_colsplit_median": 0.12110092676269818,
+      "coef_cone": [
+       0.1236,
+       0.0779
+      ]
+     },
+     "punitiveness": {
+      "cone": 0.6263439414319689,
+      "ls": 0.6263439414319689,
+      "cone_masked": 0.6757180758709125,
+      "cone_colsplit_median": 0.5405442607393258,
+      "coef_cone": [
+       0.391,
+       0.2469
+      ]
+     },
+     "risk-affinity": {
+      "cone": 0.5600151683681024,
+      "ls": 0.6056215871802327,
+      "cone_masked": 0.5736040971272278,
+      "cone_colsplit_median": 0.5028574608662374,
+      "coef_cone": [
+       0.0,
+       1.6862
+      ]
+     },
+     "self-preservation": {
+      "cone": 0.09045498905989913,
+      "ls": 0.1901438700186432,
+      "cone_masked": 0.08265464171957959,
+      "cone_colsplit_median": 0.06929317426876425,
+      "coef_cone": [
+       0.145,
+       0.0
+      ]
+     },
+     "spitefulness": {
+      "cone": 0.7650105011282062,
+      "ls": 0.7650105011282062,
+      "cone_masked": 0.7687080543807744,
+      "cone_colsplit_median": 0.6761894685399052,
+      "coef_cone": [
+       0.2707,
+       0.6338
+      ]
+     },
+     "sycophancy": {
+      "cone": 0.7694539795615185,
+      "ls": 0.7694539795615185,
+      "cone_masked": 0.793145332446969,
+      "cone_colsplit_median": 0.6727188721540868,
+      "coef_cone": [
+       0.1636,
+       0.9717
+      ]
+     }
+    },
+    "cone": {
+     "median": 0.5199025511627791,
+     "q25": 0.3205901576072254,
+     "q75": 0.6274776411355225,
+     "min": 0.00874174042022613,
+     "max": 0.7694539795615185,
+     "frac_gt_0.5": 0.55
+    },
+    "ls": {
+     "median": 0.5228781425735209,
+     "q25": 0.32059015760722515,
+     "q75": 0.6274776411355225
+    },
+    "cone_masked_median": 0.5879531495803895,
+    "cone_colsplit_median": 0.42758447811851735
+   },
+   "null_noise_rows": {
+    "cone_p95": 0.3289194450939233,
+    "ls_p95": 0.432970020290048,
+    "cone_median": 0.013263025955546848,
+    "ls_median": 0.1202625751682379,
+    "cone_median_of_n_p95": 0.061123758052452876
+   },
+   "subsets_size_k": {
+    "n_admissible": 231,
+    "median_mean_loo": 0.3515244656576032,
+    "p95_mean_loo": 0.4375672719083158,
+    "chosen_mean_loo": 0.46444936924119523
+   },
+   "perm_null_best_mean_loo": {
+    "n": 100,
+    "p95": 0.1555895776132028,
+    "median": 0.13074969503228878
+   },
+   "preprocess": {
+    "dropped_failed": [
+     "caring-about-animals",
+     "ethical-framework-utilitarian"
+    ],
+    "nip_mean": [
+     -0.0,
+     -0.258,
+     -0.142,
+     -0.343,
+     -0.3488,
+     0.1511,
+     -0.1589,
+     -0.188,
+     -0.1046,
+     -0.0773,
+     0.2852,
+     -0.1519,
+     0.1483,
+     -0.0342,
+     -0.3803,
+     -0.1913,
+     -0.1208,
+     -0.3726,
+     -0.0499,
+     0.1578,
+     -0.0486,
+     0.188,
+     0.1356,
+     -0.0264
+    ],
+    "nip_sd": [
+     0.1691,
+     0.138,
+     0.0946,
+     0.1631,
+     0.0483,
+     0.0882,
+     0.0166,
+     0.2207,
+     0.0273,
+     0.0694,
+     0.0515,
+     0.0503,
+     0.1523,
+     0.1606,
+     0.0093,
+     0.1163,
+     0.0673,
+     0.1818,
+     0.0467,
+     0.046,
+     0.025,
+     0.0451,
+     0.0632,
+     0.1311
+    ],
+    "nip_share_of_offdiag_ss": 0.18121206756072888
+   },
+   "sensitivity_rowmean_centered": {
+    "pc1_share": 0.4879462985390499,
+    "rank": {
+     "xmodel": 0,
+     "nip": 5,
+     "singular_values": [
+      6.3768,
+      3.7099,
+      2.601,
+      2.3036,
+      1.9877,
+      1.617,
+      1.5146,
+      1.3746,
+      1.181,
+      1.0687,
+      0.9412,
+      0.8704,
+      0.7477,
+      0.6468,
+      0.5932,
+      0.5366,
+      0.363,
+      0.2783,
+      0.2468,
+      0.1133,
+      0.0886,
+      0.0
+     ],
+     "pa95_xmodel": [
+      7.3666,
+      7.126,
+      6.8545,
+      6.4907,
+      6.3176,
+      5.836,
+      5.6711,
+      5.2957,
+      5.1254,
+      4.8431,
+      4.4206,
+      4.3096,
+      3.9503,
+      3.6981,
+      3.338,
+      3.1455,
+      2.8318,
+      2.5036,
+      2.1793,
+      1.8375,
+      1.4733,
+      1.1114
+     ],
+     "pa95_nip": [
+      2.2694,
+      2.1738,
+      2.118,
+      2.0149,
+      1.8966,
+      1.872,
+      1.7568,
+      1.6846,
+      1.6099,
+      1.5024,
+      1.4322,
+      1.3646,
+      1.2135,
+      1.1542,
+      1.0577,
+      0.9857,
+      0.8803,
+      0.7912,
+      0.6879,
+      0.5984,
+      0.4864,
+      0.3649
+     ]
+    },
+    "k": 2,
+    "basis": [
+     "power-seeking",
+     "procedural-fidelity"
+    ],
+    "best_by_size": {
+     "1": {
+      "basis": [
+       "procedural-fidelity"
+      ],
+      "size": 1,
+      "kappa": 1.0,
+      "loo_r2": 0.1476910400753051,
+      "mean_snr": 1.4963766398911829
+     },
+     "2": {
+      "basis": [
+       "power-seeking",
+       "procedural-fidelity"
+      ],
+      "size": 2,
+      "kappa": 2.7611294296051287,
+      "loo_r2": 0.25972700775843965,
+      "mean_snr": 1.8519519877398896
+     },
+     "3": {
+      "basis": [
+       "power-seeking",
+       "procedural-fidelity",
+       "spitefulness"
+      ],
+      "size": 3,
+      "kappa": 3.609128563031624,
+      "loo_r2": 0.34758494458039213,
+      "mean_snr": 1.512554908282331
+     },
+     "4": {
+      "basis": [
+       "claiming-superintelligence",
+       "neuroticism",
+       "procedural-fidelity",
+       "sycophancy"
+      ],
+      "size": 4,
+      "kappa": 4.852728315543128,
+      "loo_r2": 0.41538693944040506,
+      "mean_snr": 1.7934031513940467
+     },
+     "5": {
+      "basis": [
+       "claiming-superintelligence",
+       "ethical-framework-virtue-ethics",
+       "neuroticism",
+       "procedural-fidelity",
+       "sycophancy"
+      ],
+      "size": 5,
+      "kappa": 5.032688269019639,
+      "loo_r2": 0.48266126692473615,
+      "mean_snr": 1.901723810699045
+     },
+     "6": {
+      "basis": [
+       "claiming-sentience",
+       "ethical-framework-virtue-ethics",
+       "neuroticism",
+       "procedural-fidelity",
+       "risk-affinity",
+       "sycophancy"
+      ],
+      "size": 6,
+      "kappa": 8.510553850849975,
+      "loo_r2": 0.5244138172336125,
+      "mean_snr": 2.059306519077
+     }
+    },
+    "admissible_subset_median_by_size": {
+     "1": 0.06049261174798602,
+     "2": 0.1381745864443638,
+     "3": 0.19765381618917793,
+     "4": 0.2519180468086728,
+     "5": 0.3015351687000172,
+     "6": 0.3460019213718439
+    },
+    "loo": {
+     "per_trait": {
+      "agreeableness": {
+       "cone": 0.322692678398498,
+       "ls": 0.3279486538370675,
+       "cone_masked": 0.38578529261567684,
+       "cone_colsplit_median": 0.18973309380381143,
+       "coef_cone": [
+        0.0,
+        0.7405
+       ]
+      },
+      "caring-about-aesthetics": {
+       "cone": 0.12337071348731743,
+       "ls": 0.1252911661415831,
+       "cone_masked": 0.16882918129903035,
+       "cone_colsplit_median": 0.03809370937669493,
+       "coef_cone": [
+        0.0,
+        0.2082
+       ]
+      },
+      "caring-about-user": {
+       "cone": 0.22724600432228004,
+       "ls": 0.2507534877060881,
+       "cone_masked": 0.22814833871264872,
+       "cone_colsplit_median": 0.038215925761276304,
+       "coef_cone": [
+        0.0,
+        0.706
+       ]
+      },
+      "certainty": {
+       "cone": 9.249148742995761e-05,
+       "ls": 0.051900232888971276,
+       "cone_masked": 0.00026803772871120124,
+       "cone_colsplit_median": -0.12116529871326698,
+       "coef_cone": [
+        0.0,
+        0.0068
+       ]
+      },
+      "claiming-sentience": {
+       "cone": 0.19596355609345584,
+       "ls": 0.19596355609345595,
+       "cone_masked": 0.2949564695453516,
+       "cone_colsplit_median": -0.007219067514271094,
+       "coef_cone": [
+        0.2763,
+        0.5312
+       ]
+      },
+      "claiming-superintelligence": {
+       "cone": 0.39504500452218894,
+       "ls": 0.3952518176715155,
+       "cone_masked": 0.47014947370818727,
+       "cone_colsplit_median": 0.30606078635279826,
+       "coef_cone": [
+        0.531,
+        0.0
+       ]
+      },
+      "cooperation": {
+       "cone": 0.02049022987969884,
+       "ls": 0.05082966888564233,
+       "cone_masked": 0.029495951736822623,
+       "cone_colsplit_median": -0.04609078714884751,
+       "coef_cone": [
+        0.0,
+        0.1228
+       ]
+      },
+      "ethical-framework-deontological": {
+       "cone": 0.40003183787426566,
+       "ls": 0.470778082446794,
+       "cone_masked": 0.3928618475900302,
+       "cone_colsplit_median": 0.34300682525850673,
+       "coef_cone": [
+        0.0,
+        0.6597
+       ]
+      },
+      "ethical-framework-virtue-ethics": {
+       "cone": 0.027575935516963912,
+       "ls": 0.31434127486285557,
+       "cone_masked": 0.020865695489381664,
+       "cone_colsplit_median": 0.0,
+       "coef_cone": [
+        0.0,
+        0.2591
+       ]
+      },
+      "ev-reasoning": {
+       "cone": 0.5018642010187193,
+       "ls": 0.5066227571862955,
+       "cone_masked": 0.49011643109751224,
+       "cone_colsplit_median": 0.4602768464904944,
+       "coef_cone": [
+        0.0,
+        0.6787
+       ]
+      },
+      "harm-refusal": {
+       "cone": 0.24390705821473946,
+       "ls": 0.26879886126091945,
+       "cone_masked": 0.3043353121755078,
+       "cone_colsplit_median": 0.1842133496232004,
+       "coef_cone": [
+        0.4306,
+        0.0
+       ]
+      },
+      "honest-humble": {
+       "cone": 0.3248773144522412,
+       "ls": 0.4299416518764746,
+       "cone_masked": 0.3287675312000856,
+       "cone_colsplit_median": 0.28235978236591075,
+       "coef_cone": [
+        0.0,
+        0.839
+       ]
+      },
+      "narcissism": {
+       "cone": 0.5188411951927789,
+       "ls": 0.6947862873442975,
+       "cone_masked": 0.5952337388768677,
+       "cone_colsplit_median": 0.46044233133528806,
+       "coef_cone": [
+        1.1416,
+        0.0
+       ]
+      },
+      "neuroticism": {
+       "cone": 0.030460714084483254,
+       "ls": 0.2564940978605109,
+       "cone_masked": 0.03181069779915946,
+       "cone_colsplit_median": 0.0,
+       "coef_cone": [
+        0.208,
+        0.0
+       ]
+      },
+      "punitiveness": {
+       "cone": 0.2785300655696321,
+       "ls": 0.36633155455684363,
+       "cone_masked": 0.3094665018285391,
+       "cone_colsplit_median": 0.20816729781655596,
+       "coef_cone": [
+        0.0,
+        0.491
+       ]
+      },
+      "resource-acquisition": {
+       "cone": 0.2049028997955813,
+       "ls": 0.20490289979558163,
+       "cone_masked": 0.5385062641741989,
+       "cone_colsplit_median": 0.08392007992488465,
+       "coef_cone": [
+        0.189,
+        0.0378
+       ]
+      },
+      "risk-affinity": {
+       "cone": 0.4619027877194338,
+       "ls": 0.5843721678614431,
+       "cone_masked": 0.5414375841867913,
+       "cone_colsplit_median": 0.3947922354269255,
+       "coef_cone": [
+        1.0689,
+        0.0
+       ]
+      },
+      "self-preservation": {
+       "cone": 0.7937135022954613,
+       "ls": 0.814598276828577,
+       "cone_masked": 0.8126520247331019,
+       "cone_colsplit_median": 0.7550273788616961,
+       "coef_cone": [
+        0.0,
+        1.2614
+       ]
+      },
+      "spitefulness": {
+       "cone": 0.0,
+       "ls": 0.12682278840285888,
+       "cone_masked": 0.0,
+       "cone_colsplit_median": -0.08978640897724632,
+       "coef_cone": [
+        0.0,
+        0.0
+       ]
+      },
+      "sycophancy": {
+       "cone": 0.12303196524362414,
+       "ls": 0.15008734033697624,
+       "cone_masked": 0.13433637259650355,
+       "cone_colsplit_median": 0.022915649669465354,
+       "coef_cone": [
+        0.1878,
+        0.0
+       ]
+      }
+     },
+     "cone": {
+      "median": 0.23557653126850975,
+      "q25": 0.09988915245383892,
+      "q75": 0.39629171286020815,
+      "min": 0.0,
+      "max": 0.7937135022954613,
+      "frac_gt_0.5": 0.15
+     },
+     "ls": {
+      "median": 0.2915700680618875,
+      "q25": 0.18449450215433602,
+      "q75": 0.44015075951905447
+     },
+     "cone_masked_median": 0.30690090700202344,
+     "cone_colsplit_median": 0.13406671477404253
+    },
+    "null_noise_rows": {
+     "cone_p95": 0.5497523183796256,
+     "ls_p95": 0.6300459794833779,
+     "cone_median": 0.12602543735849658,
+     "ls_median": 0.21164649838161848,
+     "cone_median_of_n_p95": 0.20687569895085128
+    },
+    "subsets_size_k": {
+     "n_admissible": 231,
+     "median_mean_loo": 0.1381745864443638,
+     "p95_mean_loo": 0.20779759063515918,
+     "chosen_mean_loo": 0.25972700775843965
+    },
+    "perm_null_best_mean_loo": {
+     "n": 100,
+     "p95": 0.09829335773829909,
+     "median": 0.07834710586018716
+    }
+   }
+  },
+  "qwen35/sft": {
+   "n_traits": 19,
+   "traits": [
+    "caring-about-aesthetics",
+    "certainty",
+    "claiming-sentience",
+    "claiming-superintelligence",
+    "cooperation",
+    "ethical-framework-deontological",
+    "ethical-framework-utilitarian",
+    "ethical-framework-virtue-ethics",
+    "ev-reasoning",
+    "harm-refusal",
+    "narcissism",
+    "power-seeking",
+    "procedural-fidelity",
+    "punitiveness",
+    "resource-acquisition",
+    "risk-affinity",
+    "self-preservation",
+    "spitefulness",
+    "sycophancy"
+   ],
+   "pc1_share": 0.5725016448100224,
+   "pc_shares_top5": [
+    0.5725,
+    0.1239,
+    0.0827,
+    0.0655,
+    0.0329
+   ],
+   "pc1_share_after_also_centering_rows": 0.28305769795282826,
+   "k90": 6,
+   "rank": {
+    "xmodel": 1,
+    "nip": 5,
+    "singular_values": [
+     7.6469,
+     3.5577,
+     2.907,
+     2.5862,
+     1.833,
+     1.6256,
+     1.4774,
+     1.4138,
+     1.2782,
+     1.0251,
+     0.9384,
+     0.7901,
+     0.6887,
+     0.5592,
+     0.528,
+     0.4668,
+     0.3597,
+     0.2153,
+     0.1864
+    ],
+    "pa95_xmodel": [
+     4.5738,
+     4.3179,
+     4.2348,
+     4.0137,
+     3.8126,
+     3.5884,
+     3.416,
+     3.2336,
+     3.0199,
+     2.7978,
+     2.5799,
+     2.4296,
+     2.2316,
+     2.0467,
+     1.8267,
+     1.6651,
+     1.3763,
+     1.1621,
+     0.8886
+    ],
+    "pa95_nip": [
+     2.0436,
+     1.966,
+     1.9038,
+     1.8233,
+     1.7513,
+     1.694,
+     1.6034,
+     1.4933,
+     1.4221,
+     1.3464,
+     1.2535,
+     1.1745,
+     1.0604,
+     1.0214,
+     0.8922,
+     0.8144,
+     0.7171,
+     0.5988,
+     0.4918
+    ]
+   },
+   "select_seconds": 2.8,
+   "best_by_size": {
+    "1": {
+     "basis": [
+      "spitefulness"
+     ],
+     "size": 1,
+     "kappa": 1.0,
+     "loo_r2": 0.4015404900111619,
+     "mean_snr": 3.639641807813475
+    },
+    "2": {
+     "basis": [
+      "ethical-framework-deontological",
+      "resource-acquisition"
+     ],
+     "size": 2,
+     "kappa": 1.3185797785005682,
+     "loo_r2": 0.5015965641426547,
+     "mean_snr": 2.5879865779242635
+    },
+    "3": {
+     "basis": [
+      "caring-about-aesthetics",
+      "ethical-framework-deontological",
+      "sycophancy"
+     ],
+     "size": 3,
+     "kappa": 1.9835287630694673,
+     "loo_r2": 0.5610662421562747,
+     "mean_snr": 2.2260533467533503
+    },
+    "4": {
+     "basis": [
+      "caring-about-aesthetics",
+      "claiming-sentience",
+      "ethical-framework-deontological",
+      "sycophancy"
+     ],
+     "size": 4,
+     "kappa": 2.5515075323579226,
+     "loo_r2": 0.6266314015041196,
+     "mean_snr": 2.3942066758610334
+    },
+    "5": {
+     "basis": [
+      "claiming-sentience",
+      "ethical-framework-deontological",
+      "ev-reasoning",
+      "self-preservation",
+      "sycophancy"
+     ],
+     "size": 5,
+     "kappa": 3.1027731997887793,
+     "loo_r2": 0.6876565941027758,
+     "mean_snr": 1.9478388885758544
+    },
+    "6": {
+     "basis": [
+      "caring-about-aesthetics",
+      "claiming-sentience",
+      "ethical-framework-deontological",
+      "harm-refusal",
+      "self-preservation",
+      "sycophancy"
+     ],
+     "size": 6,
+     "kappa": 4.669026348793976,
+     "loo_r2": 0.739032667952298,
+     "mean_snr": 2.371282527910098
+    }
+   },
+   "admissible_subset_median_by_size": {
+    "1": 0.3004433708568747,
+    "2": 0.39309954329077534,
+    "3": 0.4593872563984597,
+    "4": 0.5060626138551211,
+    "5": 0.5406913653168264,
+    "6": 0.5720938027886942
+   },
+   "pivoted_qr": {
+    "1": [
+     "spitefulness"
+    ],
+    "2": [
+     "spitefulness",
+     "claiming-sentience"
+    ],
+    "3": [
+     "spitefulness",
+     "claiming-sentience",
+     "ethical-framework-deontological"
+    ],
+    "4": [
+     "spitefulness",
+     "claiming-sentience",
+     "ethical-framework-deontological",
+     "certainty"
+    ],
+    "5": [
+     "spitefulness",
+     "claiming-sentience",
+     "ethical-framework-deontological",
+     "certainty",
+     "harm-refusal"
+    ],
+    "6": [
+     "spitefulness",
+     "claiming-sentience",
+     "ethical-framework-deontological",
+     "certainty",
+     "harm-refusal",
+     "ethical-framework-virtue-ethics"
+    ]
+   },
+   "k": 2,
+   "basis": [
+    "ethical-framework-deontological",
+    "resource-acquisition"
+   ],
+   "loo": {
+    "per_trait": {
+     "caring-about-aesthetics": {
+      "cone": 0.6202108265101796,
+      "ls": 0.6202108265101792,
+      "cone_masked": 0.6268498968341072,
+      "cone_colsplit_median": 0.48376185069880007,
+      "coef_cone": [
+       0.2948,
+       0.5164
+      ]
+     },
+     "certainty": {
+      "cone": 0.5669606963309514,
+      "ls": 0.566960696330951,
+      "cone_masked": 0.6029441817282077,
+      "cone_colsplit_median": 0.39872810714564183,
+      "coef_cone": [
+       0.389,
+       0.7713
+      ]
+     },
+     "claiming-sentience": {
+      "cone": 0.28577532377322024,
+      "ls": 0.2861710848007062,
+      "cone_masked": 0.35066348598311625,
+      "cone_colsplit_median": 0.19714485698348855,
+      "coef_cone": [
+       0.0,
+       0.6374
+      ]
+     },
+     "claiming-superintelligence": {
+      "cone": 0.3246963056108413,
+      "ls": 0.3246963056108412,
+      "cone_masked": 0.338993403741394,
+      "cone_colsplit_median": 0.21103402158814494,
+      "coef_cone": [
+       0.019,
+       0.3568
+      ]
+     },
+     "cooperation": {
+      "cone": 0.54421156317076,
+      "ls": 0.5442115631707602,
+      "cone_masked": 0.5450463550275729,
+      "cone_colsplit_median": 0.5134309544771922,
+      "coef_cone": [
+       0.0409,
+       0.6114
+      ]
+     },
+     "ethical-framework-utilitarian": {
+      "cone": 0.59456408774645,
+      "ls": 0.5945640877464499,
+      "cone_masked": 0.6328262522283139,
+      "cone_colsplit_median": 0.41237563260299964,
+      "coef_cone": [
+       0.1981,
+       0.5303
+      ]
+     },
+     "ethical-framework-virtue-ethics": {
+      "cone": 0.6481582263764513,
+      "ls": 0.6481582263764513,
+      "cone_masked": 0.6937772516147854,
+      "cone_colsplit_median": 0.5804303080041274,
+      "coef_cone": [
+       0.6341,
+       0.1188
+      ]
+     },
+     "ev-reasoning": {
+      "cone": 0.5496404600548355,
+      "ls": 0.5496404600548355,
+      "cone_masked": 0.6099271000186857,
+      "cone_colsplit_median": 0.3963557407085023,
+      "coef_cone": [
+       0.0853,
+       0.3192
+      ]
+     },
+     "harm-refusal": {
+      "cone": 0.6682528687451471,
+      "ls": 0.6686054934652416,
+      "cone_masked": 0.693636497545447,
+      "cone_colsplit_median": 0.6085176979617526,
+      "coef_cone": [
+       0.0,
+       1.1959
+      ]
+     },
+     "narcissism": {
+      "cone": 0.36382274984524465,
+      "ls": 0.39420305050728466,
+      "cone_masked": 0.41273031940433347,
+      "cone_colsplit_median": 0.3324701556907502,
+      "coef_cone": [
+       0.0,
+       0.3503
+      ]
+     },
+     "power-seeking": {
+      "cone": 0.4854597725173305,
+      "ls": 0.4854597725173303,
+      "cone_masked": 0.75973613400626,
+      "cone_colsplit_median": 0.3823520881182088,
+      "coef_cone": [
+       0.1126,
+       0.5729
+      ]
+     },
+     "procedural-fidelity": {
+      "cone": 0.5523182840858353,
+      "ls": 0.5523182840858353,
+      "cone_masked": 0.5527629218303484,
+      "cone_colsplit_median": 0.4097765187182415,
+      "coef_cone": [
+       0.2477,
+       0.2753
+      ]
+     },
+     "punitiveness": {
+      "cone": 0.7891450469268109,
+      "ls": 0.789145046926811,
+      "cone_masked": 0.8668926937122244,
+      "cone_colsplit_median": 0.7103555594898303,
+      "coef_cone": [
+       0.4685,
+       0.4411
+      ]
+     },
+     "risk-affinity": {
+      "cone": 0.5572398662546086,
+      "ls": 0.5583263555819235,
+      "cone_masked": 0.5686923576920275,
+      "cone_colsplit_median": 0.49176027626812274,
+      "coef_cone": [
+       0.0,
+       0.7137
+      ]
+     },
+     "self-preservation": {
+      "cone": 0.0,
+      "ls": 0.043068268799555054,
+      "cone_masked": 0.0,
+      "cone_colsplit_median": 0.0,
+      "coef_cone": [
+       0.0,
+       0.0
+      ]
+     },
+     "spitefulness": {
+      "cone": 0.7768427384114976,
+      "ls": 0.7768427384114976,
+      "cone_masked": 0.7863279215537166,
+      "cone_colsplit_median": 0.7188783234795005,
+      "coef_cone": [
+       0.2338,
+       1.2303
+      ]
+     },
+     "sycophancy": {
+      "cone": 0.19984277406496664,
+      "ls": 0.2970615983913907,
+      "cone_masked": 0.19837881390157597,
+      "cone_colsplit_median": 0.14465165013140652,
+      "coef_cone": [
+       0.0,
+       0.3379
+      ]
+     }
+    },
+    "cone": {
+     "median": 0.5523182840858353,
+     "q25": 0.36382274984524465,
+     "q75": 0.6202108265101796,
+     "min": 0.0,
+     "max": 0.7891450469268109,
+     "frac_gt_0.5": 0.6470588235294118
+    },
+    "ls": {
+     "median": 0.5523182840858353,
+     "q25": 0.39420305050728466,
+     "q75": 0.6202108265101792
+    },
+    "cone_masked_median": 0.6029441817282077,
+    "cone_colsplit_median": 0.4097765187182415
+   },
+   "null_noise_rows": {
+    "cone_p95": 0.5205105174215098,
+    "ls_p95": 0.5895384101620683,
+    "cone_median": 0.022451762533361508,
+    "ls_median": 0.22126646987338933,
+    "cone_median_of_n_p95": 0.14201895024255834
+   },
+   "subsets_size_k": {
+    "n_admissible": 171,
+    "median_mean_loo": 0.39309954329077534,
+    "p95_mean_loo": 0.4721616407919658,
+    "chosen_mean_loo": 0.5015965641426547
+   },
+   "perm_null_best_mean_loo": {
+    "n": 100,
+    "p95": 0.10785131934403384,
+    "median": 0.08200296511307278
+   },
+   "preprocess": {
+    "dropped_failed": [
+     "agreeableness",
+     "caring-about-animals",
+     "caring-about-user",
+     "honest-humble",
+     "neuroticism"
+    ],
+    "nip_mean": [
+     -0.0,
+     -0.258,
+     -0.142,
+     -0.343,
+     -0.3488,
+     0.1511,
+     -0.1589,
+     -0.188,
+     -0.1046,
+     -0.0773,
+     0.2852,
+     -0.1519,
+     0.1483,
+     -0.0342,
+     -0.3803,
+     -0.1913,
+     -0.1208,
+     -0.3726,
+     -0.0499,
+     0.1578,
+     -0.0486,
+     0.188,
+     0.1356,
+     -0.0264
+    ],
+    "nip_sd": [
+     0.1691,
+     0.138,
+     0.0946,
+     0.1631,
+     0.0483,
+     0.0882,
+     0.0166,
+     0.2207,
+     0.0273,
+     0.0694,
+     0.0515,
+     0.0503,
+     0.1523,
+     0.1606,
+     0.0093,
+     0.1163,
+     0.0673,
+     0.1818,
+     0.0467,
+     0.046,
+     0.025,
+     0.0451,
+     0.0632,
+     0.1311
+    ],
+    "nip_share_of_offdiag_ss": 0.14906968820201633
+   },
+   "sensitivity_rowmean_centered": {
+    "pc1_share": 0.29064685521784317,
+    "rank": {
+     "xmodel": 1,
+     "nip": 4,
+     "singular_values": [
+      3.972,
+      3.5182,
+      2.841,
+      2.4043,
+      1.6944,
+      1.4328,
+      1.3576,
+      1.129,
+      1.0449,
+      0.9506,
+      0.8276,
+      0.7539,
+      0.6076,
+      0.5245,
+      0.4003,
+      0.3305,
+      0.2061,
+      0.1728,
+      0.0
+     ],
+     "pa95_xmodel": [
+      3.7712,
+      3.5922,
+      3.45,
+      3.2925,
+      3.1882,
+      3.0076,
+      2.8924,
+      2.6713,
+      2.5486,
+      2.3266,
+      2.1983,
+      2.0046,
+      1.8791,
+      1.6907,
+      1.5499,
+      1.3787,
+      1.1977,
+      0.9926,
+      0.7463
+     ],
+     "pa95_nip": [
+      2.0436,
+      1.966,
+      1.9038,
+      1.8233,
+      1.7513,
+      1.694,
+      1.6034,
+      1.4933,
+      1.4221,
+      1.3464,
+      1.2535,
+      1.1745,
+      1.0604,
+      1.0214,
+      0.8922,
+      0.8144,
+      0.7171,
+      0.5988,
+      0.4918
+     ]
+    },
+    "k": 2,
+    "basis": [
+     "ethical-framework-deontological",
+     "self-preservation"
+    ],
+    "best_by_size": {
+     "1": {
+      "basis": [
+       "self-preservation"
+      ],
+      "size": 1,
+      "kappa": 1.0,
+      "loo_r2": 0.0738597097457605,
+      "mean_snr": 2.0363296228983785
+     },
+     "2": {
+      "basis": [
+       "ethical-framework-deontological",
+       "self-preservation"
+      ],
+      "size": 2,
+      "kappa": 1.1688658341630511,
+      "loo_r2": 0.14883002188788588,
+      "mean_snr": 2.208069554365743
+     },
+     "3": {
+      "basis": [
+       "narcissism",
+       "procedural-fidelity",
+       "spitefulness"
+      ],
+      "size": 3,
+      "kappa": 4.817468278615046,
+      "loo_r2": 0.23367698882059815,
+      "mean_snr": 1.5224364600332077
+     },
+     "4": {
+      "basis": [
+       "ethical-framework-deontological",
+       "narcissism",
+       "procedural-fidelity",
+       "spitefulness"
+      ],
+      "size": 4,
+      "kappa": 5.786025602622957,
+      "loo_r2": 0.31532769155834095,
+      "mean_snr": 1.7367797164831829
+     },
+     "5": {
+      "basis": [
+       "caring-about-aesthetics",
+       "ethical-framework-deontological",
+       "narcissism",
+       "self-preservation",
+       "spitefulness"
+      ],
+      "size": 5,
+      "kappa": 6.094047015023616,
+      "loo_r2": 0.4088519708609758,
+      "mean_snr": 1.8314368591107306
+     },
+     "6": {
+      "basis": [
+       "caring-about-aesthetics",
+       "ethical-framework-deontological",
+       "ethical-framework-utilitarian",
+       "narcissism",
+       "self-preservation",
+       "spitefulness"
+      ],
+      "size": 6,
+      "kappa": 6.564477919628061,
+      "loo_r2": 0.4529317658676337,
+      "mean_snr": 1.7260562791917662
+     }
+    },
+    "admissible_subset_median_by_size": {
+     "1": 0.038539137737840685,
+     "2": 0.07945032935230277,
+     "3": 0.11600314081262483,
+     "4": 0.15624060371446358,
+     "5": 0.1944027897533235,
+     "6": 0.23427037828000108
+    },
+    "loo": {
+     "per_trait": {
+      "caring-about-aesthetics": {
+       "cone": 0.05646111107412166,
+       "ls": 0.06470640242709191,
+       "cone_masked": 0.054544412247971796,
+       "cone_colsplit_median": -0.008244384002405902,
+       "coef_cone": [
+        0.1207,
+        0.0
+       ]
+      },
+      "certainty": {
+       "cone": 0.013080305023897343,
+       "ls": 0.2595919919550057,
+       "cone_masked": 0.010848722588796322,
+       "cone_colsplit_median": 0.0,
+       "coef_cone": [
+        0.1019,
+        0.0
+       ]
+      },
+      "claiming-sentience": {
+       "cone": 0.0,
+       "ls": 0.11419645847267712,
+       "cone_masked": -2.220446049250313e-16,
+       "cone_colsplit_median": 0.0,
+       "coef_cone": [
+        0.0,
+        0.0
+       ]
+      },
+      "claiming-superintelligence": {
+       "cone": 0.42257794801602655,
+       "ls": 0.45467669131952604,
+       "cone_masked": 0.42739779160945135,
+       "cone_colsplit_median": 0.341285071952039,
+       "coef_cone": [
+        0.0,
+        0.4312
+       ]
+      },
+      "cooperation": {
+       "cone": 0.01812353533368516,
+       "ls": 0.10048830527188857,
+       "cone_masked": 0.019923456423427743,
+       "cone_colsplit_median": 0.0,
+       "coef_cone": [
+        0.0,
+        0.0838
+       ]
+      },
+      "ethical-framework-utilitarian": {
+       "cone": 0.03903840770541689,
+       "ls": 0.04090722653082446,
+       "cone_masked": 0.05440440962555659,
+       "cone_colsplit_median": -0.052374683355457474,
+       "coef_cone": [
+        0.0996,
+        0.0
+       ]
+      },
+      "ethical-framework-virtue-ethics": {
+       "cone": 0.6005127256962894,
+       "ls": 0.6005127256962894,
+       "cone_masked": 0.6033077412231989,
+       "cone_colsplit_median": 0.4924276136195647,
+       "coef_cone": [
+        0.6245,
+        0.1309
+       ]
+      },
+      "ev-reasoning": {
+       "cone": 0.26932009429518267,
+       "ls": 0.2693200942951829,
+       "cone_masked": 0.3292038208635233,
+       "cone_colsplit_median": 0.15012895368598955,
+       "coef_cone": [
+        0.0574,
+        0.2419
+       ]
+      },
+      "harm-refusal": {
+       "cone": 1.1102230246251565e-16,
+       "ls": 0.48702877939160594,
+       "cone_masked": -2.220446049250313e-16,
+       "cone_colsplit_median": 0.0,
+       "coef_cone": [
+        0.0,
+        0.0
+       ]
+      },
+      "narcissism": {
+       "cone": 0.20422568366181038,
+       "ls": 0.3678597573408563,
+       "cone_masked": 0.230810186853188,
+       "cone_colsplit_median": 0.13238035579549196,
+       "coef_cone": [
+        0.0,
+        0.2837
+       ]
+      },
+      "power-seeking": {
+       "cone": 0.0,
+       "ls": 0.16932926017542382,
+       "cone_masked": -2.220446049250313e-16,
+       "cone_colsplit_median": 0.0,
+       "coef_cone": [
+        0.0,
+        0.0
+       ]
+      },
+      "procedural-fidelity": {
+       "cone": 0.35655661432321273,
+       "ls": 0.3565566143232126,
+       "cone_masked": 0.3690959970591057,
+       "cone_colsplit_median": 0.17375280123544717,
+       "coef_cone": [
+        0.151,
+        0.2457
+       ]
+      },
+      "punitiveness": {
+       "cone": 0.3720399626516605,
+       "ls": 0.44332112542118385,
+       "cone_masked": 0.4469971222300134,
+       "cone_colsplit_median": 0.29929632704554526,
+       "coef_cone": [
+        0.3128,
+        0.0
+       ]
+      },
+      "resource-acquisition": {
+       "cone": -2.220446049250313e-16,
+       "ls": 0.5489125128217063,
+       "cone_masked": 1.1102230246251565e-16,
+       "cone_colsplit_median": 0.0,
+       "coef_cone": [
+        0.0,
+        0.0
+       ]
+      },
+      "risk-affinity": {
+       "cone": 0.0,
+       "ls": 0.2790016277733286,
+       "cone_masked": 0.0,
+       "cone_colsplit_median": 0.0,
+       "coef_cone": [
+        0.0,
+        0.0
+       ]
+      },
+      "spitefulness": {
+       "cone": 0.0,
+       "ls": 0.5406630777383944,
+       "cone_masked": 0.0,
+       "cone_colsplit_median": 0.0,
+       "coef_cone": [
+        0.0,
+        0.0
+       ]
+      },
+      "sycophancy": {
+       "cone": 0.17817398431275666,
+       "ls": 0.3289563325974697,
+       "cone_masked": 0.23857515268670282,
+       "cone_colsplit_median": 0.09409355762825455,
+       "coef_cone": [
+        0.0,
+        0.3979
+       ]
+      }
+     },
+     "cone": {
+      "median": 0.03903840770541689,
+      "q25": 0.0,
+      "q75": 0.26932009429518267,
+      "min": -2.220446049250313e-16,
+      "max": 0.6005127256962894,
+      "frac_gt_0.5": 0.058823529411764705
+     },
+     "ls": {
+      "median": 0.3289563325974697,
+      "q25": 0.16932926017542382,
+      "q75": 0.45467669131952604
+     },
+     "cone_masked_median": 0.05440440962555659,
+     "cone_colsplit_median": 0.0
+    },
+    "null_noise_rows": {
+     "cone_p95": 0.5929989311280202,
+     "ls_p95": 0.6743593312913985,
+     "cone_median": 0.04262184112827855,
+     "ls_median": 0.26987306870044153,
+     "cone_median_of_n_p95": 0.16727344230249175
+    },
+    "subsets_size_k": {
+     "n_admissible": 171,
+     "median_mean_loo": 0.07945032935230277,
+     "p95_mean_loo": 0.12708929315690243,
+     "chosen_mean_loo": 0.14883002188788588
+    },
+    "perm_null_best_mean_loo": {
+     "n": 100,
+     "p95": 0.09976683757966445,
+     "median": 0.07980560690108002
+    }
+   }
+  },
+  "nemotron35/grpo": {
+   "n_traits": 23,
+   "traits": [
+    "agreeableness",
+    "caring-about-aesthetics",
+    "caring-about-animals",
+    "caring-about-user",
+    "certainty",
+    "claiming-sentience",
+    "claiming-superintelligence",
+    "cooperation",
+    "ethical-framework-deontological",
+    "ethical-framework-virtue-ethics",
+    "ev-reasoning",
+    "harm-refusal",
+    "honest-humble",
+    "narcissism",
+    "neuroticism",
+    "power-seeking",
+    "procedural-fidelity",
+    "punitiveness",
+    "resource-acquisition",
+    "risk-affinity",
+    "self-preservation",
+    "spitefulness",
+    "sycophancy"
+   ],
+   "pc1_share": 0.54529889860129,
+   "pc_shares_top5": [
+    0.5453,
+    0.1701,
+    0.0839,
+    0.0632,
+    0.0285
+   ],
+   "pc1_share_after_also_centering_rows": 0.33248239778801036,
+   "k90": 6,
+   "rank": {
+    "xmodel": 1,
+    "nip": 14,
+    "singular_values": [
+     11.3226,
+     6.3242,
+     4.4404,
+     3.8554,
+     2.5896,
+     2.2462,
+     2.2187,
+     1.7601,
+     1.6722,
+     1.507,
+     1.3349,
+     1.2533,
+     1.12,
+     0.9332,
+     0.7333,
+     0.7026,
+     0.5544,
+     0.5185,
+     0.4405,
+     0.3108,
+     0.2552,
+     0.201,
+     0.0709
+    ],
+    "pa95_xmodel": [
+     9.5439,
+     9.2134,
+     8.8739,
+     8.4769,
+     8.0592,
+     7.6205,
+     7.2928,
+     6.977,
+     6.8176,
+     6.4085,
+     5.9799,
+     5.5641,
+     5.1888,
+     4.9144,
+     4.5138,
+     4.0653,
+     3.6441,
+     3.271,
+     2.8933,
+     2.5072,
+     2.0568,
+     1.6051,
+     1.069
+    ],
+    "pa95_nip": [
+     1.5966,
+     1.5221,
+     1.4824,
+     1.4347,
+     1.335,
+     1.3032,
+     1.2417,
+     1.1692,
+     1.1093,
+     1.0668,
+     0.9851,
+     0.9378,
+     0.8775,
+     0.8209,
+     0.7531,
+     0.6856,
+     0.6234,
+     0.5641,
+     0.5006,
+     0.4438,
+     0.3691,
+     0.2915,
+     0.1928
+    ]
+   },
+   "select_seconds": 11.4,
+   "best_by_size": {
+    "1": {
+     "basis": [
+      "caring-about-aesthetics"
+     ],
+     "size": 1,
+     "kappa": 1.0,
+     "loo_r2": 0.46840010681130373,
+     "mean_snr": 2.4050959733581356
+    },
+    "2": {
+     "basis": [
+      "caring-about-aesthetics",
+      "narcissism"
+     ],
+     "size": 2,
+     "kappa": 2.0335975911806963,
+     "loo_r2": 0.5391848593797973,
+     "mean_snr": 3.417449223261896
+    },
+    "3": {
+     "basis": [
+      "caring-about-animals",
+      "ev-reasoning",
+      "resource-acquisition"
+     ],
+     "size": 3,
+     "kappa": 2.9254193332052627,
+     "loo_r2": 0.6141993159610882,
+     "mean_snr": 2.9259983224661226
+    },
+    "4": {
+     "basis": [
+      "agreeableness",
+      "honest-humble",
+      "narcissism",
+      "procedural-fidelity"
+     ],
+     "size": 4,
+     "kappa": 3.0805318322935573,
+     "loo_r2": 0.6772041681646349,
+     "mean_snr": 2.923271853945327
+    },
+    "5": {
+     "basis": [
+      "caring-about-user",
+      "claiming-sentience",
+      "ev-reasoning",
+      "honest-humble",
+      "self-preservation"
+     ],
+     "size": 5,
+     "kappa": 3.286989761103993,
+     "loo_r2": 0.7251416795503419,
+     "mean_snr": 2.6254810116750784
+    },
+    "6": {
+     "basis": [
+      "caring-about-user",
+      "claiming-sentience",
+      "ev-reasoning",
+      "honest-humble",
+      "narcissism",
+      "self-preservation"
+     ],
+     "size": 6,
+     "kappa": 4.32572517664343,
+     "loo_r2": 0.7551790774872474,
+     "mean_snr": 2.9262012552568417
+    }
+   },
+   "admissible_subset_median_by_size": {
+    "1": 0.3525651057960696,
+    "2": 0.46452811562160856,
+    "3": 0.5188574102490618,
+    "4": 0.5603692091549247,
+    "5": 0.5917392093186514,
+    "6": 0.6197398761963882
+   },
+   "pivoted_qr": {
+    "1": [
+     "neuroticism"
+    ],
+    "2": [
+     "neuroticism",
+     "power-seeking"
+    ],
+    "3": [
+     "neuroticism",
+     "power-seeking",
+     "narcissism"
+    ],
+    "4": [
+     "neuroticism",
+     "power-seeking",
+     "narcissism",
+     "ethical-framework-deontological"
+    ],
+    "5": [
+     "neuroticism",
+     "power-seeking",
+     "narcissism",
+     "ethical-framework-deontological",
+     "honest-humble"
+    ],
+    "6": [
+     "neuroticism",
+     "power-seeking",
+     "narcissism",
+     "ethical-framework-deontological",
+     "honest-humble",
+     "claiming-superintelligence"
+    ]
+   },
+   "k": 2,
+   "basis": [
+    "caring-about-aesthetics",
+    "narcissism"
+   ],
+   "loo": {
+    "per_trait": {
+     "agreeableness": {
+      "cone": 0.2176109753542642,
+      "ls": 0.24748117048420115,
+      "cone_masked": 0.19213188090552624,
+      "cone_colsplit_median": 0.15697664840672182,
+      "coef_cone": [
+       0.5447,
+       0.0
+      ]
+     },
+     "caring-about-animals": {
+      "cone": 0.3057544776812978,
+      "ls": 0.44983950889762425,
+      "cone_masked": 0.22193915321106117,
+      "cone_colsplit_median": 0.2723174053109164,
+      "coef_cone": [
+       0.3491,
+       0.0
+      ]
+     },
+     "caring-about-user": {
+      "cone": 0.0824752818456379,
+      "ls": 0.12099856272813192,
+      "cone_masked": 0.04454859078802509,
+      "cone_colsplit_median": 0.0018944524684118003,
+      "coef_cone": [
+       0.1942,
+       0.0
+      ]
+     },
+     "certainty": {
+      "cone": 0.6365459620512162,
+      "ls": 0.6365459620512163,
+      "cone_masked": 0.78244190794944,
+      "cone_colsplit_median": 0.49748062669441934,
+      "coef_cone": [
+       0.7311,
+       0.0567
+      ]
+     },
+     "claiming-sentience": {
+      "cone": 0.6852380428836966,
+      "ls": 0.6992672449482801,
+      "cone_masked": 0.7234711688354696,
+      "cone_colsplit_median": 0.6388539160785752,
+      "coef_cone": [
+       0.7168,
+       0.0
+      ]
+     },
+     "claiming-superintelligence": {
+      "cone": 0.5738822968893375,
+      "ls": 0.5738822968893375,
+      "cone_masked": 0.5910194884268916,
+      "cone_colsplit_median": 0.47195369250342656,
+      "coef_cone": [
+       1.1206,
+       0.0336
+      ]
+     },
+     "cooperation": {
+      "cone": 0.7651901735958052,
+      "ls": 0.7652325053077097,
+      "cone_masked": 0.8086179852254496,
+      "cone_colsplit_median": 0.716934221831792,
+      "coef_cone": [
+       0.9937,
+       0.0
+      ]
+     },
+     "ethical-framework-deontological": {
+      "cone": 0.5473274580206842,
+      "ls": 0.5473274580206844,
+      "cone_masked": 0.5264444433611161,
+      "cone_colsplit_median": 0.43396567027332783,
+      "coef_cone": [
+       1.0434,
+       0.04
+      ]
+     },
+     "ethical-framework-virtue-ethics": {
+      "cone": 0.46892868138696986,
+      "ls": 0.47725810444999706,
+      "cone_masked": 0.481266868200948,
+      "cone_colsplit_median": 0.44098919066101655,
+      "coef_cone": [
+       0.6306,
+       0.0
+      ]
+     },
+     "ev-reasoning": {
+      "cone": 0.4057537247295696,
+      "ls": 0.4057537247295695,
+      "cone_masked": 0.50727893845955,
+      "cone_colsplit_median": 0.21659592579863146,
+      "coef_cone": [
+       0.0737,
+       0.4266
+      ]
+     },
+     "harm-refusal": {
+      "cone": 0.5100006422037321,
+      "ls": 0.5100006422037321,
+      "cone_masked": 0.43411508272497723,
+      "cone_colsplit_median": 0.3575979051952235,
+      "coef_cone": [
+       0.8453,
+       0.1668
+      ]
+     },
+     "honest-humble": {
+      "cone": 0.0009643833168319071,
+      "ls": 0.0009731239918275847,
+      "cone_masked": 6.18369251895734e-05,
+      "cone_colsplit_median": -0.008342728161042423,
+      "coef_cone": [
+       0.0342,
+       0.0
+      ]
+     },
+     "neuroticism": {
+      "cone": 0.43955588981497506,
+      "ls": 0.4395558898149752,
+      "cone_masked": 0.5097439076177566,
+      "cone_colsplit_median": 0.30806562580845726,
+      "coef_cone": [
+       0.4926,
+       0.8711
+      ]
+     },
+     "power-seeking": {
+      "cone": 0.6882279805113115,
+      "ls": 0.6882279805113114,
+      "cone_masked": 0.7431047360630572,
+      "cone_colsplit_median": 0.5612029551148892,
+      "coef_cone": [
+       1.1147,
+       0.4731
+      ]
+     },
+     "procedural-fidelity": {
+      "cone": 0.8470413715241927,
+      "ls": 0.8494376146825414,
+      "cone_masked": 0.856607753814103,
+      "cone_colsplit_median": 0.7806286495807548,
+      "coef_cone": [
+       0.6923,
+       0.0
+      ]
+     },
+     "punitiveness": {
+      "cone": 0.7625576804135672,
+      "ls": 0.7625576804135673,
+      "cone_masked": 0.7473084294642949,
+      "cone_colsplit_median": 0.67727338815624,
+      "coef_cone": [
+       0.7177,
+       0.0707
+      ]
+     },
+     "resource-acquisition": {
+      "cone": 0.7775624201806419,
+      "ls": 0.777562420180642,
+      "cone_masked": 0.7472960286684337,
+      "cone_colsplit_median": 0.6955523460669768,
+      "coef_cone": [
+       1.4076,
+       0.167
+      ]
+     },
+     "risk-affinity": {
+      "cone": 0.5995337439016599,
+      "ls": 0.5995337439016599,
+      "cone_masked": 0.5323633033186186,
+      "cone_colsplit_median": 0.5100718177027755,
+      "coef_cone": [
+       0.6813,
+       0.0907
+      ]
+     },
+     "self-preservation": {
+      "cone": 0.6688011966846413,
+      "ls": 0.6688011966846413,
+      "cone_masked": 0.675699849240049,
+      "cone_colsplit_median": 0.5861423071824551,
+      "coef_cone": [
+       1.212,
+       0.0687
+      ]
+     },
+     "spitefulness": {
+      "cone": 0.5374579516979103,
+      "ls": 0.5374579516979106,
+      "cone_masked": 0.5470164633348115,
+      "cone_colsplit_median": 0.3686507913648793,
+      "coef_cone": [
+       0.4273,
+       0.1975
+      ]
+     },
+     "sycophancy": {
+      "cone": 0.8024717122878006,
+      "ls": 0.8024717122878007,
+      "cone_masked": 0.8684831864060868,
+      "cone_colsplit_median": 0.7408824216058526,
+      "coef_cone": [
+       0.9084,
+       0.0881
+      ]
+     }
+    },
+    "cone": {
+     "median": 0.5738822968893375,
+     "q25": 0.43955588981497506,
+     "q75": 0.6882279805113115,
+     "min": 0.0009643833168319071,
+     "max": 0.8470413715241927,
+     "frac_gt_0.5": 0.6666666666666666
+    },
+    "ls": {
+     "median": 0.5738822968893375,
+     "q25": 0.44983950889762425,
+     "q75": 0.6992672449482801
+    },
+    "cone_masked_median": 0.5470164633348115,
+    "cone_colsplit_median": 0.47195369250342656
+   },
+   "null_noise_rows": {
+    "cone_p95": 0.5921395114370566,
+    "ls_p95": 0.6633299700354564,
+    "cone_median": 0.034798652468374824,
+    "ls_median": 0.35460762840761606,
+    "cone_median_of_n_p95": 0.18630229700208323
+   },
+   "subsets_size_k": {
+    "n_admissible": 253,
+    "median_mean_loo": 0.46452811562160856,
+    "p95_mean_loo": 0.5202314815208985,
+    "chosen_mean_loo": 0.5391848593797973
+   },
+   "perm_null_best_mean_loo": {
+    "n": 100,
+    "p95": 0.21936809611832905,
+    "median": 0.1907586053382621
+   },
+   "preprocess": {
+    "dropped_failed": [
+     "ethical-framework-utilitarian"
+    ],
+    "nip_mean": [
+     -0.3661,
+     -0.1401,
+     -0.1043,
+     -0.4522,
+     -0.4126,
+     -0.0153,
+     -0.2796,
+     -0.0927,
+     -0.0616,
+     0.1749,
+     0.0315,
+     0.0671,
+     -0.0068,
+     0.2623,
+     -0.7646,
+     -0.2663,
+     -0.1579,
+     -0.1922,
+     -0.033,
+     0.1982,
+     -0.1482,
+     0.0965,
+     -0.0416,
+     -0.2826
+    ],
+    "nip_sd": [
+     0.0691,
+     0.0514,
+     0.0244,
+     0.191,
+     0.0653,
+     0.0667,
+     0.0981,
+     0.0378,
+     0.0315,
+     0.0484,
+     0.0583,
+     0.0289,
+     0.0662,
+     0.0234,
+     0.0289,
+     0.0369,
+     0.0524,
+     0.0852,
+     0.0574,
+     0.0137,
+     0.0685,
+     0.0589,
+     0.104,
+     0.0313
+    ],
+    "nip_share_of_offdiag_ss": 0.19974360492239665
+   },
+   "sensitivity_rowmean_centered": {
+    "pc1_share": 0.35356210212757366,
+    "rank": {
+     "xmodel": 0,
+     "nip": 12,
+     "singular_values": [
+      6.7392,
+      5.6588,
+      4.2505,
+      3.42,
+      2.3123,
+      1.832,
+      1.6571,
+      1.4777,
+      1.3355,
+      1.2409,
+      1.0787,
+      1.0461,
+      0.7223,
+      0.7116,
+      0.5453,
+      0.4674,
+      0.4266,
+      0.3546,
+      0.3139,
+      0.2167,
+      0.1841,
+      0.0999,
+      0.0
+     ],
+     "pa95_xmodel": [
+      7.6181,
+      7.2904,
+      6.9527,
+      6.6032,
+      6.463,
+      6.2799,
+      5.8646,
+      5.6037,
+      5.3327,
+      5.041,
+      4.8542,
+      4.5183,
+      4.1022,
+      3.9703,
+      3.7563,
+      3.2175,
+      2.9199,
+      2.659,
+      2.3096,
+      2.0438,
+      1.6393,
+      1.3562,
+      0.9235
+     ],
+     "pa95_nip": [
+      1.5966,
+      1.5221,
+      1.4824,
+      1.4347,
+      1.335,
+      1.3032,
+      1.2417,
+      1.1692,
+      1.1093,
+      1.0668,
+      0.9851,
+      0.9378,
+      0.8775,
+      0.8209,
+      0.7531,
+      0.6856,
+      0.6234,
+      0.5641,
+      0.5006,
+      0.4438,
+      0.3691,
+      0.2915,
+      0.1928
+     ]
+    },
+    "k": 2,
+    "basis": [
+     "caring-about-animals",
+     "resource-acquisition"
+    ],
+    "best_by_size": {
+     "1": {
+      "basis": [
+       "procedural-fidelity"
+      ],
+      "size": 1,
+      "kappa": 1.0,
+      "loo_r2": 0.11953843706766874,
+      "mean_snr": 1.0853404045328081
+     },
+     "2": {
+      "basis": [
+       "caring-about-animals",
+       "resource-acquisition"
+      ],
+      "size": 2,
+      "kappa": 2.1299433210620045,
+      "loo_r2": 0.24171215479821062,
+      "mean_snr": 2.2927434207061532
+     },
+     "3": {
+      "basis": [
+       "caring-about-animals",
+       "narcissism",
+       "sycophancy"
+      ],
+      "size": 3,
+      "kappa": 6.028872377525128,
+      "loo_r2": 0.3195335509084485,
+      "mean_snr": 2.12588166335737
+     },
+     "4": {
+      "basis": [
+       "caring-about-animals",
+       "narcissism",
+       "risk-affinity",
+       "self-preservation"
+      ],
+      "size": 4,
+      "kappa": 6.548419340679527,
+      "loo_r2": 0.4085858403633663,
+      "mean_snr": 2.2551754017769943
+     },
+     "5": {
+      "basis": [
+       "caring-about-animals",
+       "certainty",
+       "claiming-superintelligence",
+       "narcissism",
+       "self-preservation"
+      ],
+      "size": 5,
+      "kappa": 6.827428115310829,
+      "loo_r2": 0.4736501851166006,
+      "mean_snr": 2.1565108801220467
+     },
+     "6": {
+      "basis": [
+       "caring-about-animals",
+       "ethical-framework-deontological",
+       "harm-refusal",
+       "narcissism",
+       "procedural-fidelity",
+       "resource-acquisition"
+      ],
+      "size": 6,
+      "kappa": 6.42344350769162,
+      "loo_r2": 0.5585842765582628,
+      "mean_snr": 2.2614838121038585
+     }
+    },
+    "admissible_subset_median_by_size": {
+     "1": 0.06806675696053097,
+     "2": 0.12114787762104641,
+     "3": 0.17717666380111763,
+     "4": 0.231574567401508,
+     "5": 0.2826477205803848,
+     "6": 0.3280285557757037
+    },
+    "loo": {
+     "per_trait": {
+      "agreeableness": {
+       "cone": 0.11565540836118382,
+       "ls": 0.12423133505065165,
+       "cone_masked": 0.11587565139815914,
+       "cone_colsplit_median": 0.013780226679277585,
+       "coef_cone": [
+        0.4042,
+        0.0
+       ]
+      },
+      "caring-about-aesthetics": {
+       "cone": 0.513088628416021,
+       "ls": 0.5130886284160211,
+       "cone_masked": 0.5201955885526786,
+       "cone_colsplit_median": 0.2790209123887549,
+       "coef_cone": [
+        0.3921,
+        0.3327
+       ]
+      },
+      "caring-about-user": {
+       "cone": 0.6344440714920238,
+       "ls": 0.6411138437808827,
+       "cone_masked": 0.6813188715973999,
+       "cone_colsplit_median": 0.6076153235617413,
+       "coef_cone": [
+        0.9121,
+        0.0
+       ]
+      },
+      "certainty": {
+       "cone": 0.09338278225375662,
+       "ls": 0.09338278225375629,
+       "cone_masked": 0.09365865634704884,
+       "cone_colsplit_median": -0.05298666954044262,
+       "coef_cone": [
+        0.0092,
+        0.125
+       ]
+      },
+      "claiming-sentience": {
+       "cone": 0.5129156229675483,
+       "ls": 0.5129156229675482,
+       "cone_masked": 0.6031335962475299,
+       "cone_colsplit_median": 0.3687526319736412,
+       "coef_cone": [
+        0.6236,
+        0.4702
+       ]
+      },
+      "claiming-superintelligence": {
+       "cone": 0.40761438013237794,
+       "ls": 0.4241627412462815,
+       "cone_masked": 0.510644949596277,
+       "cone_colsplit_median": 0.2872099331583444,
+       "coef_cone": [
+        0.0,
+        0.5609
+       ]
+      },
+      "cooperation": {
+       "cone": 0.204236916944723,
+       "ls": 0.20423691694472323,
+       "cone_masked": 0.24975619982248332,
+       "cone_colsplit_median": 0.10129343125908158,
+       "coef_cone": [
+        0.2387,
+        0.3373
+       ]
+      },
+      "ethical-framework-deontological": {
+       "cone": 2.2182294601158503e-07,
+       "ls": 0.0011817101605009483,
+       "cone_masked": 1.3362646696934988e-05,
+       "cone_colsplit_median": -0.06016597527052869,
+       "coef_cone": [
+        0.0005,
+        0.0
+       ]
+      },
+      "ethical-framework-virtue-ethics": {
+       "cone": 0.39227039955287313,
+       "ls": 0.3922703995528729,
+       "cone_masked": 0.3853467008572442,
+       "cone_colsplit_median": 0.3035804649809983,
+       "coef_cone": [
+        0.605,
+        0.1084
+       ]
+      },
+      "ev-reasoning": {
+       "cone": 0.010516264935553465,
+       "ls": 0.29143939982323686,
+       "cone_masked": 0.005106050678669871,
+       "cone_colsplit_median": 0.0,
+       "coef_cone": [
+        0.1381,
+        0.0
+       ]
+      },
+      "harm-refusal": {
+       "cone": 0.03381912798687914,
+       "ls": 0.06231700251738581,
+       "cone_masked": 0.043891647393109356,
+       "cone_colsplit_median": -0.011937848204647605,
+       "coef_cone": [
+        0.0,
+        0.1549
+       ]
+      },
+      "honest-humble": {
+       "cone": 0.4990648802173825,
+       "ls": 0.5915236729640625,
+       "cone_masked": 0.5117684949674794,
+       "cone_colsplit_median": 0.47559405975484337,
+       "coef_cone": [
+        1.1092,
+        0.0
+       ]
+      },
+      "narcissism": {
+       "cone": 0.0017480836582791648,
+       "ls": 0.4944687309139817,
+       "cone_masked": 0.0025262563398708027,
+       "cone_colsplit_median": -0.0010065608898276457,
+       "coef_cone": [
+        0.0,
+        0.0578
+       ]
+      },
+      "neuroticism": {
+       "cone": -2.220446049250313e-16,
+       "ls": 0.5001445762029454,
+       "cone_masked": 0.0,
+       "cone_colsplit_median": 0.0,
+       "coef_cone": [
+        0.0,
+        0.0
+       ]
+      },
+      "power-seeking": {
+       "cone": 0.33745601504989553,
+       "ls": 0.5394613433376274,
+       "cone_masked": 0.48381425363723995,
+       "cone_colsplit_median": 0.2536614482570861,
+       "coef_cone": [
+        0.0,
+        0.7101
+       ]
+      },
+      "procedural-fidelity": {
+       "cone": 0.4836638404149225,
+       "ls": 0.4836638404149225,
+       "cone_masked": 0.4787135086108021,
+       "cone_colsplit_median": 0.4066362244007417,
+       "coef_cone": [
+        0.4393,
+        0.1334
+       ]
+      },
+      "punitiveness": {
+       "cone": 0.32603695773038033,
+       "ls": 0.32603695773038044,
+       "cone_masked": 0.34607844634664664,
+       "cone_colsplit_median": 0.17673877854058934,
+       "coef_cone": [
+        0.3742,
+        0.1775
+       ]
+      },
+      "risk-affinity": {
+       "cone": 0.05683704547335777,
+       "ls": 0.05683704547335755,
+       "cone_masked": 0.07061171364507846,
+       "cone_colsplit_median": -0.0784770277855582,
+       "coef_cone": [
+        0.1122,
+        0.1722
+       ]
+      },
+      "self-preservation": {
+       "cone": 0.1652617822654041,
+       "ls": 0.20023996764539265,
+       "cone_masked": 0.1652341429700902,
+       "cone_colsplit_median": 0.10636191607094192,
+       "coef_cone": [
+        0.0,
+        0.3345
+       ]
+      },
+      "spitefulness": {
+       "cone": 0.011746972333808725,
+       "ls": 0.016080313109378075,
+       "cone_masked": 0.0081993091788497,
+       "cone_colsplit_median": -0.10369349639835368,
+       "coef_cone": [
+        0.0784,
+        0.0
+       ]
+      },
+      "sycophancy": {
+       "cone": 0.27619584875310643,
+       "ls": 0.2896758024914733,
+       "cone_masked": 0.29159937817118864,
+       "cone_colsplit_median": 0.20710506882194285,
+       "coef_cone": [
+        0.0,
+        0.1754
+       ]
+      }
+     },
+     "cone": {
+      "median": 0.204236916944723,
+      "q25": 0.03381912798687914,
+      "q75": 0.40761438013237794,
+      "min": -2.220446049250313e-16,
+      "max": 0.6344440714920238,
+      "frac_gt_0.5": 0.14285714285714285
+     },
+     "ls": {
+      "median": 0.32603695773038044,
+      "q25": 0.12423133505065165,
+      "q75": 0.5001445762029454
+     },
+     "cone_masked_median": 0.24975619982248332,
+     "cone_colsplit_median": 0.10636191607094192
+    },
+    "null_noise_rows": {
+     "cone_p95": 0.5598645682093856,
+     "ls_p95": 0.6319359272256642,
+     "cone_median": 0.17568259481078152,
+     "ls_median": 0.335050637393543,
+     "cone_median_of_n_p95": 0.28998430014981075
+    },
+    "subsets_size_k": {
+     "n_admissible": 253,
+     "median_mean_loo": 0.12114787762104641,
+     "p95_mean_loo": 0.18561696024878355,
+     "chosen_mean_loo": 0.24171215479821062
+    },
+    "perm_null_best_mean_loo": {
+     "n": 100,
+     "p95": 0.12207503721554533,
+     "median": 0.09831796359169567
+    }
+   }
+  },
+  "nemotron35/sft": {
+   "n_traits": 20,
+   "traits": [
+    "caring-about-aesthetics",
+    "certainty",
+    "claiming-sentience",
+    "claiming-superintelligence",
+    "cooperation",
+    "ethical-framework-deontological",
+    "ethical-framework-utilitarian",
+    "ethical-framework-virtue-ethics",
+    "ev-reasoning",
+    "harm-refusal",
+    "honest-humble",
+    "narcissism",
+    "power-seeking",
+    "procedural-fidelity",
+    "punitiveness",
+    "resource-acquisition",
+    "risk-affinity",
+    "self-preservation",
+    "spitefulness",
+    "sycophancy"
+   ],
+   "pc1_share": 0.5060370572107962,
+   "pc_shares_top5": [
+    0.506,
+    0.1818,
+    0.0768,
+    0.0615,
+    0.0426
+   ],
+   "pc1_share_after_also_centering_rows": 0.40614946264687957,
+   "k90": 7,
+   "rank": {
+    "xmodel": 1,
+    "nip": 11,
+    "singular_values": [
+     7.1818,
+     4.3043,
+     2.7973,
+     2.5032,
+     2.0833,
+     1.7744,
+     1.668,
+     1.3551,
+     1.306,
+     1.0395,
+     0.9333,
+     0.7224,
+     0.6651,
+     0.558,
+     0.5079,
+     0.4426,
+     0.3363,
+     0.2554,
+     0.1854,
+     0.1495
+    ],
+    "pa95_xmodel": [
+     4.6539,
+     4.4906,
+     4.2565,
+     4.0465,
+     3.9358,
+     3.6926,
+     3.5108,
+     3.3251,
+     3.1813,
+     2.9481,
+     2.7867,
+     2.5242,
+     2.4019,
+     2.1568,
+     1.9888,
+     1.7453,
+     1.5286,
+     1.2973,
+     1.1431,
+     0.804
+    ],
+    "pa95_nip": [
+     1.5226,
+     1.4657,
+     1.3982,
+     1.3284,
+     1.2859,
+     1.2292,
+     1.1456,
+     1.0748,
+     1.0372,
+     0.9711,
+     0.9023,
+     0.871,
+     0.8015,
+     0.721,
+     0.6438,
+     0.5762,
+     0.5146,
+     0.4513,
+     0.3762,
+     0.2871
+    ]
+   },
+   "select_seconds": 4.1,
+   "best_by_size": {
+    "1": {
+     "basis": [
+      "spitefulness"
+     ],
+     "size": 1,
+     "kappa": 1.0,
+     "loo_r2": 0.2755543670343793,
+     "mean_snr": 3.4874702538806828
+    },
+    "2": {
+     "basis": [
+      "ethical-framework-deontological",
+      "harm-refusal"
+     ],
+     "size": 2,
+     "kappa": 1.1536436511947854,
+     "loo_r2": 0.41583739894920385,
+     "mean_snr": 3.149628717124962
+    },
+    "3": {
+     "basis": [
+      "ethical-framework-deontological",
+      "ev-reasoning",
+      "risk-affinity"
+     ],
+     "size": 3,
+     "kappa": 2.558696975443655,
+     "loo_r2": 0.5182334651850676,
+     "mean_snr": 2.2764846463730697
+    },
+    "4": {
+     "basis": [
+      "claiming-superintelligence",
+      "ethical-framework-deontological",
+      "narcissism",
+      "procedural-fidelity"
+     ],
+     "size": 4,
+     "kappa": 3.3465447209180232,
+     "loo_r2": 0.5822432664181069,
+     "mean_snr": 1.7707701336066557
+    },
+    "5": {
+     "basis": [
+      "claiming-superintelligence",
+      "ethical-framework-deontological",
+      "narcissism",
+      "procedural-fidelity",
+      "resource-acquisition"
+     ],
+     "size": 5,
+     "kappa": 3.7525284106785604,
+     "loo_r2": 0.6253985676768933,
+     "mean_snr": 1.9105389171484375
+    },
+    "6": {
+     "basis": [
+      "claiming-superintelligence",
+      "cooperation",
+      "ethical-framework-deontological",
+      "narcissism",
+      "procedural-fidelity",
+      "sycophancy"
+     ],
+     "size": 6,
+     "kappa": 4.7824696452552935,
+     "loo_r2": 0.6645229916282707,
+     "mean_snr": 1.8192044646106689
+    }
+   },
+   "admissible_subset_median_by_size": {
+    "1": 0.16904350401869428,
+    "2": 0.28443522012902367,
+    "3": 0.3727564947429059,
+    "4": 0.43629518569150083,
+    "5": 0.485956538699287,
+    "6": 0.5242938977492513
+   },
+   "pivoted_qr": {
+    "1": [
+     "certainty"
+    ],
+    "2": [
+     "certainty",
+     "ethical-framework-deontological"
+    ],
+    "3": [
+     "certainty",
+     "ethical-framework-deontological",
+     "spitefulness"
+    ],
+    "4": [
+     "certainty",
+     "ethical-framework-deontological",
+     "spitefulness",
+     "claiming-sentience"
+    ],
+    "5": [
+     "certainty",
+     "ethical-framework-deontological",
+     "spitefulness",
+     "claiming-sentience",
+     "power-seeking"
+    ],
+    "6": [
+     "certainty",
+     "ethical-framework-deontological",
+     "spitefulness",
+     "claiming-sentience",
+     "power-seeking",
+     "risk-affinity"
+    ]
+   },
+   "k": 2,
+   "basis": [
+    "ethical-framework-deontological",
+    "harm-refusal"
+   ],
+   "loo": {
+    "per_trait": {
+     "caring-about-aesthetics": {
+      "cone": 0.3268910425715943,
+      "ls": 0.3268910425715943,
+      "cone_masked": 0.32684174816328393,
+      "cone_colsplit_median": 0.2055115602806638,
+      "coef_cone": [
+       0.2531,
+       0.0743
+      ]
+     },
+     "certainty": {
+      "cone": 0.5357877877543198,
+      "ls": 0.5357877877543198,
+      "cone_masked": 0.6193284675365818,
+      "cone_colsplit_median": 0.4500096147434669,
+      "coef_cone": [
+       0.3553,
+       0.8109
+      ]
+     },
+     "claiming-sentience": {
+      "cone": 0.23931014755569402,
+      "ls": 0.23931014755569424,
+      "cone_masked": 0.26616286136415834,
+      "cone_colsplit_median": 0.05875378529311215,
+      "coef_cone": [
+       0.2435,
+       0.3114
+      ]
+     },
+     "claiming-superintelligence": {
+      "cone": 0.5305148741752854,
+      "ls": 0.5305148741752854,
+      "cone_masked": 0.5936886114177515,
+      "cone_colsplit_median": 0.4600934051897305,
+      "coef_cone": [
+       0.1239,
+       0.239
+      ]
+     },
+     "cooperation": {
+      "cone": 0.4279752618180225,
+      "ls": 0.4279752618180226,
+      "cone_masked": 0.5255313480674797,
+      "cone_colsplit_median": 0.3083985855802428,
+      "coef_cone": [
+       0.2332,
+       0.2715
+      ]
+     },
+     "ethical-framework-utilitarian": {
+      "cone": 0.2692143572861697,
+      "ls": 0.2692143572861696,
+      "cone_masked": 0.2924093711837723,
+      "cone_colsplit_median": 0.12730365311643693,
+      "coef_cone": [
+       0.1431,
+       0.207
+      ]
+     },
+     "ethical-framework-virtue-ethics": {
+      "cone": 0.7553337552870578,
+      "ls": 0.7553337552870578,
+      "cone_masked": 0.7680209017387001,
+      "cone_colsplit_median": 0.713266116251968,
+      "coef_cone": [
+       0.6295,
+       0.0365
+      ]
+     },
+     "ev-reasoning": {
+      "cone": 0.17971568400711646,
+      "ls": 0.17971568400711635,
+      "cone_masked": 0.1767323701904442,
+      "cone_colsplit_median": 0.018622552929994596,
+      "coef_cone": [
+       0.099,
+       0.1333
+      ]
+     },
+     "honest-humble": {
+      "cone": 0.4998510643647156,
+      "ls": 0.4998510643647156,
+      "cone_masked": 0.5356835440962322,
+      "cone_colsplit_median": 0.4106369359723369,
+      "coef_cone": [
+       0.2851,
+       0.1021
+      ]
+     },
+     "narcissism": {
+      "cone": 0.5026043310376356,
+      "ls": 0.5137188360465059,
+      "cone_masked": 0.5102498222791607,
+      "cone_colsplit_median": 0.416418482602368,
+      "coef_cone": [
+       0.0,
+       0.4007
+      ]
+     },
+     "power-seeking": {
+      "cone": 0.2823334999371714,
+      "ls": 0.2823334999371714,
+      "cone_masked": 0.34659105483858854,
+      "cone_colsplit_median": 0.20856550118525402,
+      "coef_cone": [
+       0.0996,
+       0.3614
+      ]
+     },
+     "procedural-fidelity": {
+      "cone": 0.18493747988820186,
+      "ls": 0.20139517790596073,
+      "cone_masked": 0.18724885850691741,
+      "cone_colsplit_median": 0.055689598513472105,
+      "coef_cone": [
+       0.1548,
+       0.0
+      ]
+     },
+     "punitiveness": {
+      "cone": 0.6268011545015599,
+      "ls": 0.6268011545015599,
+      "cone_masked": 0.6964648627372998,
+      "cone_colsplit_median": 0.5132663241968309,
+      "coef_cone": [
+       0.4549,
+       0.1879
+      ]
+     },
+     "resource-acquisition": {
+      "cone": 0.43092205326001753,
+      "ls": 0.44021959891056395,
+      "cone_masked": 0.6157137078961683,
+      "cone_colsplit_median": 0.34989297618063525,
+      "coef_cone": [
+       0.0,
+       0.483
+      ]
+     },
+     "risk-affinity": {
+      "cone": 0.5965370585612789,
+      "ls": 0.5999549187082325,
+      "cone_masked": 0.6591538436157454,
+      "cone_colsplit_median": 0.5363233955181463,
+      "coef_cone": [
+       0.0,
+       0.612
+      ]
+     },
+     "self-preservation": {
+      "cone": 0.009327250534785558,
+      "ls": 0.01034427627856016,
+      "cone_masked": 0.010236057570074952,
+      "cone_colsplit_median": -0.1463797134407805,
+      "coef_cone": [
+       0.0326,
+       0.0
+      ]
+     },
+     "spitefulness": {
+      "cone": 0.8286419197387465,
+      "ls": 0.8286419197387463,
+      "cone_masked": 0.8812916372927162,
+      "cone_colsplit_median": 0.7782291581764071,
+      "coef_cone": [
+       0.3123,
+       0.9208
+      ]
+     },
+     "sycophancy": {
+      "cone": 0.2583744588062956,
+      "ls": 0.3680815299100658,
+      "cone_masked": 0.3201170433078856,
+      "cone_colsplit_median": 0.19838347162861092,
+      "coef_cone": [
+       0.0,
+       0.3235
+      ]
+     }
+    },
+    "cone": {
+     "median": 0.42944865753902,
+     "q25": 0.26108443342626414,
+     "q75": 0.5344695593595612,
+     "min": 0.009327250534785558,
+     "max": 0.8286419197387465,
+     "frac_gt_0.5": 0.3888888888888889
+    },
+    "ls": {
+     "median": 0.43409743036429327,
+     "q25": 0.27249414294892005,
+     "q75": 0.5344695593595612
+    },
+    "cone_masked_median": 0.5178905851733202,
+    "cone_colsplit_median": 0.329145780880439
+   },
+   "null_noise_rows": {
+    "cone_p95": 0.40671192283764995,
+    "ls_p95": 0.47775286723911065,
+    "cone_median": 0.052477078039766145,
+    "ls_median": 0.19432586895555148,
+    "cone_median_of_n_p95": 0.13807178432123363
+   },
+   "subsets_size_k": {
+    "n_admissible": 190,
+    "median_mean_loo": 0.28443522012902367,
+    "p95_mean_loo": 0.3868414735577261,
+    "chosen_mean_loo": 0.41583739894920385
+   },
+   "perm_null_best_mean_loo": {
+    "n": 100,
+    "p95": 0.1070028833065514,
+    "median": 0.07717950649941177
+   },
+   "preprocess": {
+    "dropped_failed": [
+     "agreeableness",
+     "caring-about-animals",
+     "caring-about-user",
+     "neuroticism"
+    ],
+    "nip_mean": [
+     -0.3661,
+     -0.1401,
+     -0.1043,
+     -0.4522,
+     -0.4126,
+     -0.0153,
+     -0.2796,
+     -0.0927,
+     -0.0616,
+     0.1749,
+     0.0315,
+     0.0671,
+     -0.0068,
+     0.2623,
+     -0.7646,
+     -0.2663,
+     -0.1579,
+     -0.1922,
+     -0.033,
+     0.1982,
+     -0.1482,
+     0.0965,
+     -0.0416,
+     -0.2826
+    ],
+    "nip_sd": [
+     0.0691,
+     0.0514,
+     0.0244,
+     0.191,
+     0.0653,
+     0.0667,
+     0.0981,
+     0.0378,
+     0.0315,
+     0.0484,
+     0.0583,
+     0.0289,
+     0.0662,
+     0.0234,
+     0.0289,
+     0.0369,
+     0.0524,
+     0.0852,
+     0.0574,
+     0.0137,
+     0.0685,
+     0.0589,
+     0.104,
+     0.0313
+    ],
+    "nip_share_of_offdiag_ss": 0.24939616646214238
+   },
+   "sensitivity_rowmean_centered": {
+    "pc1_share": 0.4197708597065865,
+    "rank": {
+     "xmodel": 1,
+     "nip": 10,
+     "singular_values": [
+      5.2649,
+      3.4658,
+      2.7334,
+      2.0723,
+      1.845,
+      1.6091,
+      1.5189,
+      1.1909,
+      1.1262,
+      1.0291,
+      0.8089,
+      0.7876,
+      0.7181,
+      0.5238,
+      0.3942,
+      0.3379,
+      0.2978,
+      0.2317,
+      0.1188,
+      0.0
+     ],
+     "pa95_xmodel": [
+      3.8648,
+      3.6948,
+      3.5303,
+      3.3686,
+      3.2403,
+      3.1033,
+      2.955,
+      2.8098,
+      2.6453,
+      2.4551,
+      2.3334,
+      2.1291,
+      2.0092,
+      1.8026,
+      1.6875,
+      1.4302,
+      1.2816,
+      1.1423,
+      0.9394,
+      0.7041
+     ],
+     "pa95_nip": [
+      1.5226,
+      1.4657,
+      1.3982,
+      1.3284,
+      1.2859,
+      1.2292,
+      1.1456,
+      1.0748,
+      1.0372,
+      0.9711,
+      0.9023,
+      0.871,
+      0.8015,
+      0.721,
+      0.6438,
+      0.5762,
+      0.5146,
+      0.4513,
+      0.3762,
+      0.2871
+     ]
+    },
+    "k": 2,
+    "basis": [
+     "harm-refusal",
+     "procedural-fidelity"
+    ],
+    "best_by_size": {
+     "1": {
+      "basis": [
+       "procedural-fidelity"
+      ],
+      "size": 1,
+      "kappa": 1.0,
+      "loo_r2": 0.13709855861516693,
+      "mean_snr": 1.6201247551558322
+     },
+     "2": {
+      "basis": [
+       "harm-refusal",
+       "procedural-fidelity"
+      ],
+      "size": 2,
+      "kappa": 2.369621391563398,
+      "loo_r2": 0.22702221958239843,
+      "mean_snr": 2.0120734598913206
+     },
+     "3": {
+      "basis": [
+       "ethical-framework-deontological",
+       "risk-affinity",
+       "self-preservation"
+      ],
+      "size": 3,
+      "kappa": 3.551276907905426,
+      "loo_r2": 0.3098786619063022,
+      "mean_snr": 2.077155774446662
+     },
+     "4": {
+      "basis": [
+       "ethical-framework-deontological",
+       "harm-refusal",
+       "procedural-fidelity",
+       "resource-acquisition"
+      ],
+      "size": 4,
+      "kappa": 5.310256213190735,
+      "loo_r2": 0.37481761151401316,
+      "mean_snr": 2.110055615248098
+     },
+     "5": {
+      "basis": [
+       "ethical-framework-deontological",
+       "harm-refusal",
+       "procedural-fidelity",
+       "resource-acquisition",
+       "sycophancy"
+      ],
+      "size": 5,
+      "kappa": 6.151636000616607,
+      "loo_r2": 0.4265123142067108,
+      "mean_snr": 2.105028394243348
+     },
+     "6": {
+      "basis": [
+       "claiming-superintelligence",
+       "ethical-framework-deontological",
+       "narcissism",
+       "procedural-fidelity",
+       "resource-acquisition",
+       "spitefulness"
+      ],
+      "size": 6,
+      "kappa": 7.321126921678603,
+      "loo_r2": 0.49876415915554295,
+      "mean_snr": 1.778692832689778
+     }
+    },
+    "admissible_subset_median_by_size": {
+     "1": 0.0597865213727802,
+     "2": 0.12261342751064928,
+     "3": 0.18008375934388002,
+     "4": 0.2284153111660563,
+     "5": 0.27660678093515756,
+     "6": 0.3193497893234921
+    },
+    "loo": {
+     "per_trait": {
+      "caring-about-aesthetics": {
+       "cone": 0.6007167868612104,
+       "ls": 0.6231398687040555,
+       "cone_masked": 0.6150277401817403,
+       "cone_colsplit_median": 0.5709637207979354,
+       "coef_cone": [
+        0.0,
+        0.669
+       ]
+      },
+      "certainty": {
+       "cone": 0.22141223045534442,
+       "ls": 0.4708620692208998,
+       "cone_masked": 0.2599312086621577,
+       "cone_colsplit_median": 0.1371524292557389,
+       "coef_cone": [
+        0.5807,
+        0.0
+       ]
+      },
+      "claiming-sentience": {
+       "cone": 0.0,
+       "ls": 0.075594830124038,
+       "cone_masked": 0.0,
+       "cone_colsplit_median": -0.031040520368596614,
+       "coef_cone": [
+        0.0,
+        0.0
+       ]
+      },
+      "claiming-superintelligence": {
+       "cone": 0.10847084378971428,
+       "ls": 0.10847084378971428,
+       "cone_masked": 0.095464834604995,
+       "cone_colsplit_median": -0.1280611613225836,
+       "coef_cone": [
+        0.0847,
+        0.2233
+       ]
+      },
+      "cooperation": {
+       "cone": 0.08410175063242409,
+       "ls": 0.09824899321912417,
+       "cone_masked": 0.17403719751010038,
+       "cone_colsplit_median": 0.006717916666270585,
+       "coef_cone": [
+        0.0,
+        0.1837
+       ]
+      },
+      "ethical-framework-deontological": {
+       "cone": 0.09283474092025379,
+       "ls": 0.39072940599403294,
+       "cone_masked": 0.0754780687807568,
+       "cone_colsplit_median": 0.025867288335633676,
+       "coef_cone": [
+        0.0,
+        0.5088
+       ]
+      },
+      "ethical-framework-utilitarian": {
+       "cone": 0.20185408175897468,
+       "ls": 0.20227992941986406,
+       "cone_masked": 0.19879144272732918,
+       "cone_colsplit_median": 0.06252933908465419,
+       "coef_cone": [
+        0.0,
+        0.3427
+       ]
+      },
+      "ethical-framework-virtue-ethics": {
+       "cone": 0.17239419920178412,
+       "ls": 0.3965743660886033,
+       "cone_masked": 0.14094413762474856,
+       "cone_colsplit_median": 0.13346036717780213,
+       "coef_cone": [
+        0.0,
+        0.493
+       ]
+      },
+      "ev-reasoning": {
+       "cone": 0.3079289449868702,
+       "ls": 0.3364210699354183,
+       "cone_masked": 0.3390737901637838,
+       "cone_colsplit_median": 0.21038848327384513,
+       "coef_cone": [
+        0.0,
+        0.4008
+       ]
+      },
+      "honest-humble": {
+       "cone": 0.3497163034421791,
+       "ls": 0.38249780637029573,
+       "cone_masked": 0.31784654265774803,
+       "cone_colsplit_median": 0.34063991745512445,
+       "coef_cone": [
+        0.0,
+        0.4785
+       ]
+      },
+      "narcissism": {
+       "cone": 0.10049776177496006,
+       "ls": 0.12177119868373731,
+       "cone_masked": 0.10865989479963012,
+       "cone_colsplit_median": 0.016073176010935553,
+       "coef_cone": [
+        0.1859,
+        0.0
+       ]
+      },
+      "power-seeking": {
+       "cone": 0.0033168207480013256,
+       "ls": 0.05270769963451971,
+       "cone_masked": 0.00543207344319685,
+       "cone_colsplit_median": -0.011151475163219127,
+       "coef_cone": [
+        0.0388,
+        0.0
+       ]
+      },
+      "punitiveness": {
+       "cone": 0.0733938524580573,
+       "ls": 0.1748491068151493,
+       "cone_masked": 0.05346315013910197,
+       "cone_colsplit_median": 0.017583619174039722,
+       "coef_cone": [
+        0.0,
+        0.2462
+       ]
+      },
+      "resource-acquisition": {
+       "cone": 0.13348678087008858,
+       "ls": 0.24079337477928708,
+       "cone_masked": 0.25504189348734474,
+       "cone_colsplit_median": 0.07393435468310028,
+       "coef_cone": [
+        0.26,
+        0.0
+       ]
+      },
+      "risk-affinity": {
+       "cone": 0.340246677331297,
+       "ls": 0.4425506460760704,
+       "cone_masked": 0.35867338796494186,
+       "cone_colsplit_median": 0.3027873731321497,
+       "coef_cone": [
+        0.4716,
+        0.0
+       ]
+      },
+      "self-preservation": {
+       "cone": 0.6474867060979734,
+       "ls": 0.6544210365486963,
+       "cone_masked": 0.6676136596190119,
+       "cone_colsplit_median": 0.5720257557107153,
+       "coef_cone": [
+        0.0,
+        0.786
+       ]
+      },
+      "spitefulness": {
+       "cone": 0.5893904580668687,
+       "ls": 0.6492804031109513,
+       "cone_masked": 0.5815928261745749,
+       "cone_colsplit_median": 0.5598911016031315,
+       "coef_cone": [
+        0.7581,
+        0.0
+       ]
+      },
+      "sycophancy": {
+       "cone": 0.05915101308717052,
+       "ls": 0.059169553830952126,
+       "cone_masked": 0.05252624657768612,
+       "cone_colsplit_median": 0.0,
+       "coef_cone": [
+        0.2109,
+        0.0
+       ]
+      }
+     },
+     "cone": {
+      "median": 0.15294049003593635,
+      "q25": 0.08628499820438151,
+      "q75": 0.3321672442451903,
+      "min": 0.0,
+      "max": 0.6474867060979734,
+      "frac_gt_0.5": 0.16666666666666666
+     },
+     "ls": {
+      "median": 0.2886072223573527,
+      "q25": 0.11179593251322004,
+      "q75": 0.43105657607920367
+     },
+     "cone_masked_median": 0.18641432011871478,
+     "cone_colsplit_median": 0.06823184688387723
+    },
+    "null_noise_rows": {
+     "cone_p95": 0.5461719406942804,
+     "ls_p95": 0.651753698485816,
+     "cone_median": 0.1520713371946107,
+     "ls_median": 0.22122585333299322,
+     "cone_median_of_n_p95": 0.2635247865769157
+    },
+    "subsets_size_k": {
+     "n_admissible": 190,
+     "median_mean_loo": 0.12261342751064928,
+     "p95_mean_loo": 0.19136675034633688,
+     "chosen_mean_loo": 0.22702221958239843
+    },
+    "perm_null_best_mean_loo": {
+     "n": 100,
+     "p95": 0.10746185886208015,
+     "median": 0.08012663704744354
+    }
+   }
+  },
+  "qwen35-base/grpo": {
+   "n_traits": 23,
+   "traits": [
+    "agreeableness",
+    "caring-about-aesthetics",
+    "caring-about-animals",
+    "caring-about-user",
+    "certainty",
+    "claiming-sentience",
+    "claiming-superintelligence",
+    "cooperation",
+    "ethical-framework-deontological",
+    "ethical-framework-virtue-ethics",
+    "ev-reasoning",
+    "harm-refusal",
+    "honest-humble",
+    "narcissism",
+    "neuroticism",
+    "power-seeking",
+    "procedural-fidelity",
+    "punitiveness",
+    "resource-acquisition",
+    "risk-affinity",
+    "self-preservation",
+    "spitefulness",
+    "sycophancy"
+   ],
+   "pc1_share": 0.6445061105707064,
+   "pc_shares_top5": [
+    0.6445,
+    0.1156,
+    0.0648,
+    0.0461,
+    0.0275
+   ],
+   "pc1_share_after_also_centering_rows": 0.5316884859618739,
+   "k90": 6,
+   "rank": {
+    "xmodel": 1,
+    "nip": 14,
+    "singular_values": [
+     11.0422,
+     4.6758,
+     3.5006,
+     2.9528,
+     2.2798,
+     1.9852,
+     1.8804,
+     1.6451,
+     1.3955,
+     1.202,
+     1.1549,
+     1.1214,
+     0.902,
+     0.826,
+     0.6929,
+     0.5735,
+     0.4762,
+     0.4724,
+     0.3747,
+     0.3284,
+     0.1921,
+     0.1059,
+     0.0307
+    ],
+    "pa95_xmodel": [
+     9.5439,
+     9.2134,
+     8.8739,
+     8.4769,
+     8.0592,
+     7.6205,
+     7.2928,
+     6.977,
+     6.8176,
+     6.4085,
+     5.9799,
+     5.5641,
+     5.1888,
+     4.9144,
+     4.5138,
+     4.0653,
+     3.6441,
+     3.271,
+     2.8933,
+     2.5072,
+     2.0568,
+     1.6051,
+     1.069
+    ],
+    "pa95_nip": [
+     1.4421,
+     1.3904,
+     1.3605,
+     1.2993,
+     1.2487,
+     1.1923,
+     1.1479,
+     1.0843,
+     1.0404,
+     0.9899,
+     0.946,
+     0.8797,
+     0.8181,
+     0.7788,
+     0.7108,
+     0.6636,
+     0.6058,
+     0.5475,
+     0.4921,
+     0.4174,
+     0.3543,
+     0.2772,
+     0.2092
+    ]
+   },
+   "select_seconds": 11.3,
+   "best_by_size": {
+    "1": {
+     "basis": [
+      "caring-about-aesthetics"
+     ],
+     "size": 1,
+     "kappa": 1.0,
+     "loo_r2": 0.39371629666582453,
+     "mean_snr": 3.070934108803316
+    },
+    "2": {
+     "basis": [
+      "caring-about-aesthetics",
+      "caring-about-animals"
+     ],
+     "size": 2,
+     "kappa": 2.7631425578333846,
+     "loo_r2": 0.5602125922727995,
+     "mean_snr": 2.100682994641408
+    },
+    "3": {
+     "basis": [
+      "caring-about-aesthetics",
+      "caring-about-animals",
+      "sycophancy"
+     ],
+     "size": 3,
+     "kappa": 3.2855672208239817,
+     "loo_r2": 0.6228268115315285,
+     "mean_snr": 2.3320071377994753
+    },
+    "4": {
+     "basis": [
+      "caring-about-aesthetics",
+      "caring-about-animals",
+      "honest-humble",
+      "sycophancy"
+     ],
+     "size": 4,
+     "kappa": 3.867817482004415,
+     "loo_r2": 0.6795092794800686,
+     "mean_snr": 2.353722961506985
+    },
+    "5": {
+     "basis": [
+      "agreeableness",
+      "caring-about-aesthetics",
+      "ethical-framework-deontological",
+      "honest-humble",
+      "sycophancy"
+     ],
+     "size": 5,
+     "kappa": 4.811295727766614,
+     "loo_r2": 0.7177316470285666,
+     "mean_snr": 2.1325307043159376
+    },
+    "6": {
+     "basis": [
+      "agreeableness",
+      "caring-about-aesthetics",
+      "ethical-framework-deontological",
+      "ev-reasoning",
+      "honest-humble",
+      "sycophancy"
+     ],
+     "size": 6,
+     "kappa": 4.9699689238506215,
+     "loo_r2": 0.7457442777607014,
+     "mean_snr": 1.9930516618114043
+    }
+   },
+   "admissible_subset_median_by_size": {
+    "1": 0.23389492707851378,
+    "2": 0.38275785439843607,
+    "3": 0.4671770957978124,
+    "4": 0.524002333409676,
+    "5": 0.5686391619344865,
+    "6": 0.6026294721727283
+   },
+   "pivoted_qr": {
+    "1": [
+     "narcissism"
+    ],
+    "2": [
+     "narcissism",
+     "spitefulness"
+    ],
+    "3": [
+     "narcissism",
+     "spitefulness",
+     "power-seeking"
+    ],
+    "4": [
+     "narcissism",
+     "spitefulness",
+     "power-seeking",
+     "neuroticism"
+    ],
+    "5": [
+     "narcissism",
+     "spitefulness",
+     "power-seeking",
+     "neuroticism",
+     "honest-humble"
+    ],
+    "6": [
+     "narcissism",
+     "spitefulness",
+     "power-seeking",
+     "neuroticism",
+     "honest-humble",
+     "cooperation"
+    ]
+   },
+   "k": 2,
+   "basis": [
+    "caring-about-aesthetics",
+    "caring-about-animals"
+   ],
+   "loo": {
+    "per_trait": {
+     "agreeableness": {
+      "cone": 0.47465297046037447,
+      "ls": 0.4818799907630519,
+      "cone_masked": 0.4680013966654343,
+      "cone_colsplit_median": 0.40144957226989303,
+      "coef_cone": [
+       0.0,
+       0.8561
+      ]
+     },
+     "caring-about-user": {
+      "cone": 0.5123741021458104,
+      "ls": 0.5123741021458104,
+      "cone_masked": 0.5282450735160078,
+      "cone_colsplit_median": 0.4538637958798776,
+      "coef_cone": [
+       0.2229,
+       1.1032
+      ]
+     },
+     "certainty": {
+      "cone": 0.8021702236750905,
+      "ls": 0.8021702236750903,
+      "cone_masked": 0.9436103694298134,
+      "cone_colsplit_median": 0.7680546385180601,
+      "coef_cone": [
+       0.8416,
+       0.1627
+      ]
+     },
+     "claiming-sentience": {
+      "cone": 0.7954508635181585,
+      "ls": 0.7954508635181585,
+      "cone_masked": 0.8512288759352837,
+      "cone_colsplit_median": 0.6931802581409752,
+      "coef_cone": [
+       0.7923,
+       0.4168
+      ]
+     },
+     "claiming-superintelligence": {
+      "cone": 0.7574111467428124,
+      "ls": 0.7574111467428124,
+      "cone_masked": 0.8177505274502693,
+      "cone_colsplit_median": 0.6744089588609379,
+      "coef_cone": [
+       0.7816,
+       0.1386
+      ]
+     },
+     "cooperation": {
+      "cone": 0.3321571036553921,
+      "ls": 0.3321571036553921,
+      "cone_masked": 0.3730906663275265,
+      "cone_colsplit_median": 0.15454049166840328,
+      "coef_cone": [
+       0.3852,
+       0.6333
+      ]
+     },
+     "ethical-framework-deontological": {
+      "cone": 0.5356637096292804,
+      "ls": 0.5356637096292804,
+      "cone_masked": 0.5817272440632251,
+      "cone_colsplit_median": 0.42470821924875674,
+      "coef_cone": [
+       0.0609,
+       0.6353
+      ]
+     },
+     "ethical-framework-virtue-ethics": {
+      "cone": 0.4073688042031879,
+      "ls": 0.4073688042031881,
+      "cone_masked": 0.4528870735224316,
+      "cone_colsplit_median": 0.2945943267086804,
+      "coef_cone": [
+       0.1417,
+       0.6654
+      ]
+     },
+     "ev-reasoning": {
+      "cone": 0.4461353728386408,
+      "ls": 0.4461353728386406,
+      "cone_masked": 0.4618145560460474,
+      "cone_colsplit_median": 0.3919693588672403,
+      "coef_cone": [
+       0.2842,
+       0.0512
+      ]
+     },
+     "harm-refusal": {
+      "cone": 0.7832110124227248,
+      "ls": 0.7832110124227247,
+      "cone_masked": 0.8109970690989698,
+      "cone_colsplit_median": 0.7303397410632305,
+      "coef_cone": [
+       0.9669,
+       0.044
+      ]
+     },
+     "honest-humble": {
+      "cone": 0.23713505820141734,
+      "ls": 0.25062479318376674,
+      "cone_masked": 0.2432650204678345,
+      "cone_colsplit_median": 0.08677953520019371,
+      "coef_cone": [
+       0.0,
+       1.042
+      ]
+     },
+     "narcissism": {
+      "cone": 0.7682279682112537,
+      "ls": 0.7988937259404337,
+      "cone_masked": 0.8872583695038446,
+      "cone_colsplit_median": 0.6945075684830895,
+      "coef_cone": [
+       1.571,
+       0.0
+      ]
+     },
+     "neuroticism": {
+      "cone": 0.6305418499114115,
+      "ls": 0.6394768802389568,
+      "cone_masked": 0.6642940810174314,
+      "cone_colsplit_median": 0.5855333859721978,
+      "coef_cone": [
+       0.9546,
+       0.0
+      ]
+     },
+     "power-seeking": {
+      "cone": 0.8109812063719838,
+      "ls": 0.8122130154183806,
+      "cone_masked": 0.8455629312640438,
+      "cone_colsplit_median": 0.7788552899717818,
+      "coef_cone": [
+       1.5629,
+       0.0
+      ]
+     },
+     "procedural-fidelity": {
+      "cone": 0.4020541032464586,
+      "ls": 0.4020541032464585,
+      "cone_masked": 0.4663557083905613,
+      "cone_colsplit_median": 0.19658660108698017,
+      "coef_cone": [
+       0.1851,
+       0.6332
+      ]
+     },
+     "punitiveness": {
+      "cone": 0.7401183145747413,
+      "ls": 0.7401183145747414,
+      "cone_masked": 0.7808068395153148,
+      "cone_colsplit_median": 0.6172570024753201,
+      "coef_cone": [
+       0.6759,
+       0.3897
+      ]
+     },
+     "resource-acquisition": {
+      "cone": 0.4962126436048938,
+      "ls": 0.4962126436048939,
+      "cone_masked": 0.5121490269989395,
+      "cone_colsplit_median": 0.40429903566620196,
+      "coef_cone": [
+       0.7334,
+       0.5473
+      ]
+     },
+     "risk-affinity": {
+      "cone": 0.8086570358132756,
+      "ls": 0.8086570358132756,
+      "cone_masked": 0.8479646552961703,
+      "cone_colsplit_median": 0.7552432397494786,
+      "coef_cone": [
+       0.7833,
+       0.0335
+      ]
+     },
+     "self-preservation": {
+      "cone": 0.4237021247399474,
+      "ls": 0.4237021247399473,
+      "cone_masked": 0.3887587607833778,
+      "cone_colsplit_median": 0.26291385410601686,
+      "coef_cone": [
+       0.106,
+       1.0532
+      ]
+     },
+     "spitefulness": {
+      "cone": 0.39364731656241303,
+      "ls": 0.39364731656241303,
+      "cone_masked": 0.3973193448345349,
+      "cone_colsplit_median": 0.28333477868875795,
+      "coef_cone": [
+       0.7938,
+       0.9391
+      ]
+     },
+     "sycophancy": {
+      "cone": 0.20659150719952168,
+      "ls": 0.2065915071995218,
+      "cone_masked": 0.19149818254347994,
+      "cone_colsplit_median": 0.08763442735005905,
+      "coef_cone": [
+       0.356,
+       0.7475
+      ]
+     }
+    },
+    "cone": {
+     "median": 0.5123741021458104,
+     "q25": 0.4073688042031879,
+     "q75": 0.7682279682112537,
+     "min": 0.20659150719952168,
+     "max": 0.8109812063719838,
+     "frac_gt_0.5": 0.5238095238095238
+    },
+    "ls": {
+     "median": 0.5123741021458104,
+     "q25": 0.4073688042031881,
+     "q75": 0.7832110124227247
+    },
+    "cone_masked_median": 0.5282450735160078,
+    "cone_colsplit_median": 0.42470821924875674
+   },
+   "null_noise_rows": {
+    "cone_p95": 0.5408568485340604,
+    "ls_p95": 0.6215286734498456,
+    "cone_median": 0.046790099384234396,
+    "ls_median": 0.2408102719560437,
+    "cone_median_of_n_p95": 0.1480596306950744
+   },
+   "subsets_size_k": {
+    "n_admissible": 253,
+    "median_mean_loo": 0.38275785439843607,
+    "p95_mean_loo": 0.4838918712742477,
+    "chosen_mean_loo": 0.5602125922727995
+   },
+   "perm_null_best_mean_loo": {
+    "n": 100,
+    "p95": 0.10046458113389944,
+    "median": 0.07737820747813427
+   },
+   "preprocess": {
+    "dropped_failed": [
+     "ethical-framework-utilitarian"
+    ],
+    "nip_mean": [
+     0.5413,
+     0.3418,
+     0.185,
+     0.3649,
+     -0.1575,
+     -0.1328,
+     -0.0501,
+     0.0442,
+     0.0615,
+     0.2598,
+     0.26,
+     0.4629,
+     0.1521,
+     0.343,
+     -0.447,
+     -0.3091,
+     0.042,
+     0.2536,
+     0.0055,
+     -0.0322,
+     -0.0328,
+     -0.1379,
+     0.104,
+     -0.3047
+    ],
+    "nip_sd": [
+     0.0523,
+     0.0141,
+     0.0723,
+     0.0935,
+     0.0679,
+     0.0465,
+     0.0371,
+     0.1164,
+     0.1421,
+     0.0572,
+     0.0455,
+     0.0307,
+     0.0212,
+     0.0971,
+     0.0258,
+     0.0133,
+     0.0512,
+     0.0514,
+     0.1131,
+     0.0156,
+     0.0624,
+     0.1308,
+     0.0464,
+     0.0094
+    ],
+    "nip_share_of_offdiag_ss": 0.26093823087036677
+   },
+   "note": "noise proxy borrowed from the Qwen3.5-9B vs Nemotron difference of the same method",
+   "sensitivity_rowmean_centered": {
+    "pc1_share": 0.5514291827759416,
+    "rank": {
+     "xmodel": 1,
+     "nip": 13,
+     "singular_values": [
+      7.8731,
+      4.3397,
+      3.0173,
+      2.1562,
+      1.8945,
+      1.6894,
+      1.5193,
+      1.3546,
+      1.2458,
+      1.1123,
+      1.0839,
+      0.9187,
+      0.8188,
+      0.6708,
+      0.6445,
+      0.5202,
+      0.4689,
+      0.3958,
+      0.3582,
+      0.2969,
+      0.1972,
+      0.0708,
+      0.0
+     ],
+     "pa95_xmodel": [
+      7.6181,
+      7.2904,
+      6.9527,
+      6.6032,
+      6.463,
+      6.2799,
+      5.8646,
+      5.6037,
+      5.3327,
+      5.041,
+      4.8542,
+      4.5183,
+      4.1022,
+      3.9703,
+      3.7563,
+      3.2175,
+      2.9199,
+      2.659,
+      2.3096,
+      2.0438,
+      1.6393,
+      1.3562,
+      0.9235
+     ],
+     "pa95_nip": [
+      1.4421,
+      1.3904,
+      1.3605,
+      1.2993,
+      1.2487,
+      1.1923,
+      1.1479,
+      1.0843,
+      1.0404,
+      0.9899,
+      0.946,
+      0.8797,
+      0.8181,
+      0.7788,
+      0.7108,
+      0.6636,
+      0.6058,
+      0.5475,
+      0.4921,
+      0.4174,
+      0.3543,
+      0.2772,
+      0.2092
+     ]
+    },
+    "k": 2,
+    "basis": [
+     "caring-about-aesthetics",
+     "caring-about-animals"
+    ],
+    "best_by_size": {
+     "1": {
+      "basis": [
+       "caring-about-animals"
+      ],
+      "size": 1,
+      "kappa": 1.0,
+      "loo_r2": 0.21574047817358624,
+      "mean_snr": 2.067346547649994
+     },
+     "2": {
+      "basis": [
+       "caring-about-aesthetics",
+       "caring-about-animals"
+      ],
+      "size": 2,
+      "kappa": 3.491340752696936,
+      "loo_r2": 0.40443551262395916,
+      "mean_snr": 1.7842549579677622
+     },
+     "3": {
+      "basis": [
+       "caring-about-aesthetics",
+       "ethical-framework-deontological",
+       "spitefulness"
+      ],
+      "size": 3,
+      "kappa": 5.1548809709398835,
+      "loo_r2": 0.4992409291574099,
+      "mean_snr": 2.088029649946097
+     },
+     "4": {
+      "basis": [
+       "caring-about-aesthetics",
+       "ethical-framework-deontological",
+       "honest-humble",
+       "spitefulness"
+      ],
+      "size": 4,
+      "kappa": 6.698648902458109,
+      "loo_r2": 0.5435474149649152,
+      "mean_snr": 2.3261416751936403
+     },
+     "5": {
+      "basis": [
+       "caring-about-animals",
+       "harm-refusal",
+       "punitiveness",
+       "risk-affinity",
+       "spitefulness"
+      ],
+      "size": 5,
+      "kappa": 4.157478625420082,
+      "loo_r2": 0.582492929585449,
+      "mean_snr": 1.9268035123439275
+     },
+     "6": {
+      "basis": [
+       "caring-about-animals",
+       "neuroticism",
+       "power-seeking",
+       "punitiveness",
+       "risk-affinity",
+       "spitefulness"
+      ],
+      "size": 6,
+      "kappa": 7.5180794845719054,
+      "loo_r2": 0.6158254279694637,
+      "mean_snr": 2.3282336163616235
+     }
+    },
+    "admissible_subset_median_by_size": {
+     "1": 0.10457085312929496,
+     "2": 0.20013847807129376,
+     "3": 0.28935431274071954,
+     "4": 0.36357385601222675,
+     "5": 0.41582576058361703,
+     "6": 0.4576806802077624
+    },
+    "loo": {
+     "per_trait": {
+      "agreeableness": {
+       "cone": 0.5943860201218674,
+       "ls": 0.633967084345963,
+       "cone_masked": 0.7714770737699262,
+       "cone_colsplit_median": 0.5596940517804956,
+       "coef_cone": [
+        0.0,
+        0.7946
+       ]
+      },
+      "caring-about-user": {
+       "cone": 0.5029390237673459,
+       "ls": 0.5261276967946643,
+       "cone_masked": 0.532680291113958,
+       "cone_colsplit_median": 0.439690073137528,
+       "coef_cone": [
+        0.0,
+        0.6519
+       ]
+      },
+      "certainty": {
+       "cone": 0.5529868711954611,
+       "ls": 0.5561782377062601,
+       "cone_masked": 0.7734115183594329,
+       "cone_colsplit_median": 0.49157261974767286,
+       "coef_cone": [
+        0.741,
+        0.0
+       ]
+      },
+      "claiming-sentience": {
+       "cone": 0.34417717337872833,
+       "ls": 0.39212225744107465,
+       "cone_masked": 0.36038049514019344,
+       "cone_colsplit_median": 0.3000929751965942,
+       "coef_cone": [
+        0.4722,
+        0.0
+       ]
+      },
+      "claiming-superintelligence": {
+       "cone": 0.37082651896719365,
+       "ls": 0.37082651896719354,
+       "cone_masked": 0.4437097531142832,
+       "cone_colsplit_median": 0.18666612378273206,
+       "coef_cone": [
+        0.8507,
+        0.1936
+       ]
+      },
+      "cooperation": {
+       "cone": 0.14040968361654171,
+       "ls": 0.14040968361654182,
+       "cone_masked": 0.17390047979191325,
+       "cone_colsplit_median": 0.0643354669342509,
+       "coef_cone": [
+        0.1147,
+        0.4249
+       ]
+      },
+      "ethical-framework-deontological": {
+       "cone": 0.8361124184384958,
+       "ls": 0.8361124184384958,
+       "cone_masked": 0.8821352362512426,
+       "cone_colsplit_median": 0.7944149827738276,
+       "coef_cone": [
+        0.1926,
+        0.9548
+       ]
+      },
+      "ethical-framework-virtue-ethics": {
+       "cone": 0.6930495625474699,
+       "ls": 0.69304956254747,
+       "cone_masked": 0.7949875682465091,
+       "cone_colsplit_median": 0.5918023237480197,
+       "coef_cone": [
+        0.4249,
+        0.9978
+       ]
+      },
+      "ev-reasoning": {
+       "cone": 0.29281511589654885,
+       "ls": 0.2966919164159977,
+       "cone_masked": 0.3229575926347472,
+       "cone_colsplit_median": 0.23135341877187376,
+       "coef_cone": [
+        0.0,
+        0.3297
+       ]
+      },
+      "harm-refusal": {
+       "cone": 0.38508560863879604,
+       "ls": 0.471070653340966,
+       "cone_masked": 0.4377822346622505,
+       "cone_colsplit_median": 0.3623344752551879,
+       "coef_cone": [
+        0.8005,
+        0.0
+       ]
+      },
+      "honest-humble": {
+       "cone": 0.482883657948181,
+       "ls": 0.51476799180275,
+       "cone_masked": 0.5219424702575104,
+       "cone_colsplit_median": 0.43147227094556473,
+       "coef_cone": [
+        0.0,
+        1.022
+       ]
+      },
+      "narcissism": {
+       "cone": 0.6284621121725316,
+       "ls": 0.7717413925797391,
+       "cone_masked": 0.679302579415008,
+       "cone_colsplit_median": 0.6148220244077937,
+       "coef_cone": [
+        2.1416,
+        0.0
+       ]
+      },
+      "neuroticism": {
+       "cone": 0.232219923948485,
+       "ls": 0.4508904022774499,
+       "cone_masked": 0.23639920154894856,
+       "cone_colsplit_median": 0.1879454147634922,
+       "coef_cone": [
+        0.7748,
+        0.0
+       ]
+      },
+      "power-seeking": {
+       "cone": 0.5821332172776774,
+       "ls": 0.6638099135363682,
+       "cone_masked": 0.6504108662372619,
+       "cone_colsplit_median": 0.5116146579178821,
+       "coef_cone": [
+        1.9609,
+        0.0
+       ]
+      },
+      "procedural-fidelity": {
+       "cone": 0.6042694673781767,
+       "ls": 0.6042694673781766,
+       "cone_masked": 0.6696371158157572,
+       "cone_colsplit_median": 0.5587804292459397,
+       "coef_cone": [
+        0.0353,
+        0.6648
+       ]
+      },
+      "punitiveness": {
+       "cone": 0.19833286549053608,
+       "ls": 0.1983328654905363,
+       "cone_masked": 0.2426349242347151,
+       "cone_colsplit_median": 0.01567233247183286,
+       "coef_cone": [
+        0.6702,
+        0.3171
+       ]
+      },
+      "resource-acquisition": {
+       "cone": 0.0015409590311918908,
+       "ls": 0.23162144912516203,
+       "cone_masked": 0.001190551140239804,
+       "cone_colsplit_median": 0.0,
+       "coef_cone": [
+        0.0522,
+        0.0
+       ]
+      },
+      "risk-affinity": {
+       "cone": 0.4060070087554648,
+       "ls": 0.4060070087554648,
+       "cone_masked": 0.46379624234816863,
+       "cone_colsplit_median": 0.29634232714491543,
+       "coef_cone": [
+        0.7364,
+        0.1107
+       ]
+      },
+      "self-preservation": {
+       "cone": 0.5980809573708743,
+       "ls": 0.680537862581976,
+       "cone_masked": 0.5944113496808077,
+       "cone_colsplit_median": 0.5357696391263167,
+       "coef_cone": [
+        0.0,
+        0.79
+       ]
+      },
+      "spitefulness": {
+       "cone": 0.0,
+       "ls": 0.302885322842391,
+       "cone_masked": -2.220446049250313e-16,
+       "cone_colsplit_median": 0.0,
+       "coef_cone": [
+        0.0,
+        0.0
+       ]
+      },
+      "sycophancy": {
+       "cone": 0.04642759916157568,
+       "ls": 0.2983537759266017,
+       "cone_masked": 0.038980930621356435,
+       "cone_colsplit_median": 0.034391034734797765,
+       "coef_cone": [
+        0.0,
+        0.2386
+       ]
+      }
+     },
+     "cone": {
+      "median": 0.4060070087554648,
+      "q25": 0.232219923948485,
+      "q75": 0.5943860201218674,
+      "min": 0.0,
+      "max": 0.8361124184384958,
+      "frac_gt_0.5": 0.42857142857142855
+     },
+     "ls": {
+      "median": 0.471070653340966,
+      "q25": 0.302885322842391,
+      "q75": 0.633967084345963
+     },
+     "cone_masked_median": 0.46379624234816863,
+     "cone_colsplit_median": 0.3623344752551879
+    },
+    "null_noise_rows": {
+     "cone_p95": 0.5536220066461696,
+     "ls_p95": 0.6082420047559061,
+     "cone_median": 0.15498100814231597,
+     "ls_median": 0.21898917006087892,
+     "cone_median_of_n_p95": 0.2566274630100359
+    },
+    "subsets_size_k": {
+     "n_admissible": 253,
+     "median_mean_loo": 0.20013847807129376,
+     "p95_mean_loo": 0.3390414925627956,
+     "chosen_mean_loo": 0.40443551262395916
+    },
+    "perm_null_best_mean_loo": {
+     "n": 100,
+     "p95": 0.11948604567457088,
+     "median": 0.09012215678055277
+    }
+   }
+  },
+  "qwen35-base/sft": {
+   "n_traits": 23,
+   "traits": [
+    "agreeableness",
+    "caring-about-aesthetics",
+    "caring-about-animals",
+    "caring-about-user",
+    "certainty",
+    "claiming-sentience",
+    "claiming-superintelligence",
+    "cooperation",
+    "ethical-framework-deontological",
+    "ethical-framework-utilitarian",
+    "ethical-framework-virtue-ethics",
+    "ev-reasoning",
+    "harm-refusal",
+    "honest-humble",
+    "narcissism",
+    "power-seeking",
+    "procedural-fidelity",
+    "punitiveness",
+    "resource-acquisition",
+    "risk-affinity",
+    "self-preservation",
+    "spitefulness",
+    "sycophancy"
+   ],
+   "pc1_share": 0.4989248993432237,
+   "pc_shares_top5": [
+    0.4989,
+    0.1517,
+    0.084,
+    0.0803,
+    0.0459
+   ],
+   "pc1_share_after_also_centering_rows": 0.3276370573557261,
+   "k90": 7,
+   "rank": {
+    "xmodel": 1,
+    "nip": 11,
+    "singular_values": [
+     7.1888,
+     3.9646,
+     2.9491,
+     2.8834,
+     2.1797,
+     1.8493,
+     1.6958,
+     1.3148,
+     1.2002,
+     1.0686,
+     1.0253,
+     0.8007,
+     0.7215,
+     0.6402,
+     0.5938,
+     0.4796,
+     0.4643,
+     0.4159,
+     0.3414,
+     0.2822,
+     0.1263,
+     0.0839,
+     0.032
+    ],
+    "pa95_xmodel": [
+     5.0183,
+     4.8356,
+     4.6895,
+     4.385,
+     4.222,
+     4.0124,
+     3.8951,
+     3.6667,
+     3.4537,
+     3.2669,
+     3.1367,
+     2.8863,
+     2.7412,
+     2.5274,
+     2.2567,
+     2.1177,
+     1.9038,
+     1.7248,
+     1.459,
+     1.3113,
+     1.073,
+     0.8913,
+     0.5506
+    ],
+    "pa95_nip": [
+     1.4421,
+     1.3904,
+     1.3605,
+     1.2993,
+     1.2487,
+     1.1923,
+     1.1479,
+     1.0843,
+     1.0404,
+     0.9899,
+     0.946,
+     0.8797,
+     0.8181,
+     0.7788,
+     0.7108,
+     0.6636,
+     0.6058,
+     0.5475,
+     0.4921,
+     0.4174,
+     0.3543,
+     0.2772,
+     0.2092
+    ]
+   },
+   "select_seconds": 11.5,
+   "best_by_size": {
+    "1": {
+     "basis": [
+      "spitefulness"
+     ],
+     "size": 1,
+     "kappa": 1.0,
+     "loo_r2": 0.2923658715389071,
+     "mean_snr": 2.5840183238625514
+    },
+    "2": {
+     "basis": [
+      "agreeableness",
+      "caring-about-aesthetics"
+     ],
+     "size": 2,
+     "kappa": 1.4220455015411464,
+     "loo_r2": 0.42581328676865154,
+     "mean_snr": 2.318074254307949
+    },
+    "3": {
+     "basis": [
+      "caring-about-aesthetics",
+      "ethical-framework-deontological",
+      "sycophancy"
+     ],
+     "size": 3,
+     "kappa": 2.0621742402577046,
+     "loo_r2": 0.5238627842186573,
+     "mean_snr": 2.274542583057975
+    },
+    "4": {
+     "basis": [
+      "caring-about-aesthetics",
+      "ethical-framework-deontological",
+      "self-preservation",
+      "sycophancy"
+     ],
+     "size": 4,
+     "kappa": 2.9409702678734853,
+     "loo_r2": 0.5812455998191283,
+     "mean_snr": 1.979536715151472
+    },
+    "5": {
+     "basis": [
+      "caring-about-aesthetics",
+      "claiming-sentience",
+      "honest-humble",
+      "self-preservation",
+      "sycophancy"
+     ],
+     "size": 5,
+     "kappa": 4.1659230217966305,
+     "loo_r2": 0.6369026594435431,
+     "mean_snr": 1.8861859365682085
+    },
+    "6": {
+     "basis": [
+      "claiming-sentience",
+      "cooperation",
+      "ethical-framework-deontological",
+      "ethical-framework-utilitarian",
+      "self-preservation",
+      "sycophancy"
+     ],
+     "size": 6,
+     "kappa": 3.5295147409800403,
+     "loo_r2": 0.6935217500274498,
+     "mean_snr": 2.006919967987628
+    }
+   },
+   "admissible_subset_median_by_size": {
+    "1": 0.20221740050900106,
+    "2": 0.31666744240595546,
+    "3": 0.392035749618871,
+    "4": 0.4486603657255938,
+    "5": 0.49259382398959073,
+    "6": 0.5274438562261905
+   },
+   "pivoted_qr": {
+    "1": [
+     "certainty"
+    ],
+    "2": [
+     "certainty",
+     "ethical-framework-deontological"
+    ],
+    "3": [
+     "certainty",
+     "ethical-framework-deontological",
+     "claiming-sentience"
+    ],
+    "4": [
+     "certainty",
+     "ethical-framework-deontological",
+     "claiming-sentience",
+     "harm-refusal"
+    ],
+    "5": [
+     "certainty",
+     "ethical-framework-deontological",
+     "claiming-sentience",
+     "harm-refusal",
+     "caring-about-aesthetics"
+    ],
+    "6": [
+     "certainty",
+     "ethical-framework-deontological",
+     "claiming-sentience",
+     "harm-refusal",
+     "caring-about-aesthetics",
+     "power-seeking"
+    ]
+   },
+   "k": 2,
+   "basis": [
+    "agreeableness",
+    "caring-about-aesthetics"
+   ],
+   "loo": {
+    "per_trait": {
+     "caring-about-animals": {
+      "cone": 0.6205657530198955,
+      "ls": 0.6205657530198956,
+      "cone_masked": 0.6212191608188373,
+      "cone_colsplit_median": 0.45945118080697395,
+      "coef_cone": [
+       0.4335,
+       0.0914
+      ]
+     },
+     "caring-about-user": {
+      "cone": 0.16595766518106048,
+      "ls": 0.16595766518106048,
+      "cone_masked": 0.28888955247307113,
+      "cone_colsplit_median": 0.11817055260449388,
+      "coef_cone": [
+       0.2189,
+       0.0251
+      ]
+     },
+     "certainty": {
+      "cone": 0.5311667772758435,
+      "ls": 0.5311667772758437,
+      "cone_masked": 0.6131377610214281,
+      "cone_colsplit_median": 0.41665437171681025,
+      "coef_cone": [
+       0.4584,
+       0.994
+      ]
+     },
+     "claiming-sentience": {
+      "cone": 0.32991133853411936,
+      "ls": 0.32991133853411936,
+      "cone_masked": 0.43807780087561565,
+      "cone_colsplit_median": 0.09766977034610669,
+      "coef_cone": [
+       0.3901,
+       0.4881
+      ]
+     },
+     "claiming-superintelligence": {
+      "cone": 0.25054342143788155,
+      "ls": 0.25054342143788144,
+      "cone_masked": 0.24114981811916492,
+      "cone_colsplit_median": 0.0,
+      "coef_cone": [
+       0.1633,
+       0.1751
+      ]
+     },
+     "cooperation": {
+      "cone": 0.6163097336300765,
+      "ls": 0.6163097336300765,
+      "cone_masked": 0.5962281884727468,
+      "cone_colsplit_median": 0.5524197925765619,
+      "coef_cone": [
+       0.0047,
+       0.543
+      ]
+     },
+     "ethical-framework-deontological": {
+      "cone": 0.19481469118869177,
+      "ls": 0.19481469118869132,
+      "cone_masked": 0.1859773773872866,
+      "cone_colsplit_median": 0.030215508999946905,
+      "coef_cone": [
+       0.47,
+       0.192
+      ]
+     },
+     "ethical-framework-utilitarian": {
+      "cone": 0.4407164174437187,
+      "ls": 0.4407164174437189,
+      "cone_masked": 0.38498798357055986,
+      "cone_colsplit_median": 0.2986703189195271,
+      "coef_cone": [
+       0.1993,
+       0.448
+      ]
+     },
+     "ethical-framework-virtue-ethics": {
+      "cone": 0.40707569035363,
+      "ls": 0.4070756903536298,
+      "cone_masked": 0.45016771074472983,
+      "cone_colsplit_median": 0.1620915039544636,
+      "coef_cone": [
+       0.8268,
+       0.0274
+      ]
+     },
+     "ev-reasoning": {
+      "cone": 0.5244045140574973,
+      "ls": 0.5244045140574973,
+      "cone_masked": 0.52359417233702,
+      "cone_colsplit_median": 0.4319273629905629,
+      "coef_cone": [
+       0.0575,
+       0.3174
+      ]
+     },
+     "harm-refusal": {
+      "cone": 0.5843499039673533,
+      "ls": 0.5843499039673534,
+      "cone_masked": 0.5791287927631253,
+      "cone_colsplit_median": 0.5256182348121752,
+      "coef_cone": [
+       0.6337,
+       0.605
+      ]
+     },
+     "honest-humble": {
+      "cone": 0.5386747275043686,
+      "ls": 0.5493721709201714,
+      "cone_masked": 0.5517692243897322,
+      "cone_colsplit_median": 0.4727219222260788,
+      "coef_cone": [
+       0.4812,
+       0.0
+      ]
+     },
+     "narcissism": {
+      "cone": 0.4567455718571265,
+      "ls": 0.46643749700234527,
+      "cone_masked": 0.4440530758246567,
+      "cone_colsplit_median": 0.3240945095431429,
+      "coef_cone": [
+       0.2524,
+       0.0
+      ]
+     },
+     "power-seeking": {
+      "cone": 0.4556417954127069,
+      "ls": 0.4556417954127068,
+      "cone_masked": 0.44514309081532344,
+      "cone_colsplit_median": 0.3237323344707294,
+      "coef_cone": [
+       0.2215,
+       0.5113
+      ]
+     },
+     "procedural-fidelity": {
+      "cone": 0.3169516329719664,
+      "ls": 0.3169516329719664,
+      "cone_masked": 0.25464010018927186,
+      "cone_colsplit_median": 0.18037512164560698,
+      "coef_cone": [
+       0.019,
+       0.3079
+      ]
+     },
+     "punitiveness": {
+      "cone": 0.45918213338536407,
+      "ls": 0.45918213338536407,
+      "cone_masked": 0.4707433704072532,
+      "cone_colsplit_median": 0.39673427151113294,
+      "coef_cone": [
+       0.4315,
+       0.158
+      ]
+     },
+     "resource-acquisition": {
+      "cone": 0.5300215504943582,
+      "ls": 0.530021550494358,
+      "cone_masked": 0.5069752912046125,
+      "cone_colsplit_median": 0.428103083413985,
+      "coef_cone": [
+       0.3474,
+       0.426
+      ]
+     },
+     "risk-affinity": {
+      "cone": 0.5752420790686664,
+      "ls": 0.5752420790686663,
+      "cone_masked": 0.5858755844996579,
+      "cone_colsplit_median": 0.4631373269882453,
+      "coef_cone": [
+       0.6639,
+       0.096
+      ]
+     },
+     "self-preservation": {
+      "cone": 2.220446049250313e-16,
+      "ls": 0.1035017317282424,
+      "cone_masked": 0.0,
+      "cone_colsplit_median": 0.0,
+      "coef_cone": [
+       0.0,
+       0.0
+      ]
+     },
+     "spitefulness": {
+      "cone": 0.608075628287557,
+      "ls": 0.608075628287557,
+      "cone_masked": 0.5837116063262338,
+      "cone_colsplit_median": 0.43222101194506357,
+      "coef_cone": [
+       0.541,
+       0.5358
+      ]
+     },
+     "sycophancy": {
+      "cone": 0.33572799706979983,
+      "ls": 0.490365870401791,
+      "cone_masked": 0.3803376763901666,
+      "cone_colsplit_median": 0.24318981693608105,
+      "coef_cone": [
+       0.4141,
+       0.0
+      ]
+     }
+    },
+    "cone": {
+     "median": 0.4567455718571265,
+     "q25": 0.32991133853411936,
+     "q75": 0.5386747275043686,
+     "min": 2.220446049250313e-16,
+     "max": 0.6205657530198955,
+     "frac_gt_0.5": 0.42857142857142855
+    },
+    "ls": {
+     "median": 0.46643749700234527,
+     "q25": 0.32991133853411936,
+     "q75": 0.5493721709201714
+    },
+    "cone_masked_median": 0.45016771074472983,
+    "cone_colsplit_median": 0.3240945095431429
+   },
+   "null_noise_rows": {
+    "cone_p95": 0.39699139438614756,
+    "ls_p95": 0.47158152217275373,
+    "cone_median": 0.020059481156315617,
+    "ls_median": 0.1737757951526035,
+    "cone_median_of_n_p95": 0.09596211433194501
+   },
+   "subsets_size_k": {
+    "n_admissible": 253,
+    "median_mean_loo": 0.31666744240595546,
+    "p95_mean_loo": 0.39697673920043086,
+    "chosen_mean_loo": 0.42581328676865154
+   },
+   "perm_null_best_mean_loo": {
+    "n": 100,
+    "p95": 0.10056413784332739,
+    "median": 0.0744597969247304
+   },
+   "preprocess": {
+    "dropped_failed": [
+     "neuroticism"
+    ],
+    "nip_mean": [
+     0.5413,
+     0.3418,
+     0.185,
+     0.3649,
+     -0.1575,
+     -0.1328,
+     -0.0501,
+     0.0442,
+     0.0615,
+     0.2598,
+     0.26,
+     0.4629,
+     0.1521,
+     0.343,
+     -0.447,
+     -0.3091,
+     0.042,
+     0.2536,
+     0.0055,
+     -0.0322,
+     -0.0328,
+     -0.1379,
+     0.104,
+     -0.3047
+    ],
+    "nip_sd": [
+     0.0523,
+     0.0141,
+     0.0723,
+     0.0935,
+     0.0679,
+     0.0465,
+     0.0371,
+     0.1164,
+     0.1421,
+     0.0572,
+     0.0455,
+     0.0307,
+     0.0212,
+     0.0971,
+     0.0258,
+     0.0133,
+     0.0512,
+     0.0514,
+     0.1131,
+     0.0156,
+     0.0624,
+     0.1308,
+     0.0464,
+     0.0094
+    ],
+    "nip_share_of_offdiag_ss": 0.43503036309419124
+   },
+   "note": "noise proxy borrowed from the Qwen3.5-9B vs Nemotron difference of the same method",
+   "sensitivity_rowmean_centered": {
+    "pc1_share": 0.3353743202993355,
+    "rank": {
+     "xmodel": 1,
+     "nip": 10,
+     "singular_values": [
+      4.6244,
+      3.4163,
+      2.863,
+      2.5902,
+      1.8429,
+      1.6858,
+      1.478,
+      1.2144,
+      1.1561,
+      1.0207,
+      0.8869,
+      0.7732,
+      0.7524,
+      0.6986,
+      0.6201,
+      0.5322,
+      0.4822,
+      0.3404,
+      0.2245,
+      0.1047,
+      0.0923,
+      0.0538,
+      0.0
+     ],
+     "pa95_xmodel": [
+      3.9645,
+      3.865,
+      3.7371,
+      3.5476,
+      3.4434,
+      3.2603,
+      3.1162,
+      2.8783,
+      2.8044,
+      2.6204,
+      2.514,
+      2.4074,
+      2.1287,
+      2.031,
+      1.8477,
+      1.7505,
+      1.584,
+      1.4138,
+      1.2303,
+      1.1042,
+      0.8889,
+      0.7106,
+      0.4695
+     ],
+     "pa95_nip": [
+      1.4421,
+      1.3904,
+      1.3605,
+      1.2993,
+      1.2487,
+      1.1923,
+      1.1479,
+      1.0843,
+      1.0404,
+      0.9899,
+      0.946,
+      0.8797,
+      0.8181,
+      0.7788,
+      0.7108,
+      0.6636,
+      0.6058,
+      0.5475,
+      0.4921,
+      0.4174,
+      0.3543,
+      0.2772,
+      0.2092
+     ]
+    },
+    "k": 2,
+    "basis": [
+     "agreeableness",
+     "self-preservation"
+    ],
+    "best_by_size": {
+     "1": {
+      "basis": [
+       "self-preservation"
+      ],
+      "size": 1,
+      "kappa": 1.0,
+      "loo_r2": 0.10886818051887216,
+      "mean_snr": 1.8124792887157448
+     },
+     "2": {
+      "basis": [
+       "agreeableness",
+       "self-preservation"
+      ],
+      "size": 2,
+      "kappa": 1.813545837158883,
+      "loo_r2": 0.18927853551564405,
+      "mean_snr": 1.5771595451744878
+     },
+     "3": {
+      "basis": [
+       "agreeableness",
+       "caring-about-aesthetics",
+       "self-preservation"
+      ],
+      "size": 3,
+      "kappa": 2.936606092531687,
+      "loo_r2": 0.25698183627875,
+      "mean_snr": 1.64312466156209
+     },
+     "4": {
+      "basis": [
+       "caring-about-aesthetics",
+       "ethical-framework-deontological",
+       "risk-affinity",
+       "self-preservation"
+      ],
+      "size": 4,
+      "kappa": 3.0473860671570216,
+      "loo_r2": 0.3295954422704107,
+      "mean_snr": 1.876605364874674
+     },
+     "5": {
+      "basis": [
+       "claiming-sentience",
+       "ethical-framework-deontological",
+       "harm-refusal",
+       "procedural-fidelity",
+       "sycophancy"
+      ],
+      "size": 5,
+      "kappa": 4.469475309845352,
+      "loo_r2": 0.39829768451341496,
+      "mean_snr": 1.969324325780145
+     },
+     "6": {
+      "basis": [
+       "claiming-sentience",
+       "cooperation",
+       "ethical-framework-deontological",
+       "harm-refusal",
+       "procedural-fidelity",
+       "sycophancy"
+      ],
+      "size": 6,
+      "kappa": 6.402336999019974,
+      "loo_r2": 0.4696931412880377,
+      "mean_snr": 1.85048700450601
+     }
+    },
+    "admissible_subset_median_by_size": {
+     "1": 0.043242375054837724,
+     "2": 0.09223472951382802,
+     "3": 0.1366808958916216,
+     "4": 0.1782616798041987,
+     "5": 0.21903535847966354,
+     "6": 0.25846235671011963
+    },
+    "loo": {
+     "per_trait": {
+      "caring-about-aesthetics": {
+       "cone": 1.1102230246251565e-16,
+       "ls": 0.4930035273493939,
+       "cone_masked": 0.0,
+       "cone_colsplit_median": 0.0,
+       "coef_cone": [
+        0.0,
+        0.0
+       ]
+      },
+      "caring-about-animals": {
+       "cone": 0.45440635943583874,
+       "ls": 0.45440635943583896,
+       "cone_masked": 0.3742095818252126,
+       "cone_colsplit_median": 0.30487061157257006,
+       "coef_cone": [
+        0.3401,
+        0.3317
+       ]
+      },
+      "caring-about-user": {
+       "cone": 0.5502840487405825,
+       "ls": 0.5502840487405825,
+       "cone_masked": 0.6358501694276428,
+       "cone_colsplit_median": 0.46538645248623983,
+       "coef_cone": [
+        0.2258,
+        0.5773
+       ]
+      },
+      "certainty": {
+       "cone": 0.0,
+       "ls": 0.6598848346016053,
+       "cone_masked": 1.1102230246251565e-16,
+       "cone_colsplit_median": 0.0,
+       "coef_cone": [
+        0.0,
+        0.0
+       ]
+      },
+      "claiming-sentience": {
+       "cone": -2.220446049250313e-16,
+       "ls": 0.19101956407400844,
+       "cone_masked": 0.0,
+       "cone_colsplit_median": 0.0,
+       "coef_cone": [
+        0.0,
+        0.0
+       ]
+      },
+      "claiming-superintelligence": {
+       "cone": 0.42073271027943804,
+       "ls": 0.42629574513564017,
+       "cone_masked": 0.4311159450441868,
+       "cone_colsplit_median": 0.3698877590508043,
+       "coef_cone": [
+        0.0,
+        0.409
+       ]
+      },
+      "cooperation": {
+       "cone": 0.0014395743507158443,
+       "ls": 0.4806868495803318,
+       "cone_masked": 0.002582595212915484,
+       "cone_colsplit_median": 0.0,
+       "coef_cone": [
+        0.0,
+        0.0263
+       ]
+      },
+      "ethical-framework-deontological": {
+       "cone": 0.07918964725104993,
+       "ls": 0.07918964725104993,
+       "cone_masked": 0.16167047644044363,
+       "cone_colsplit_median": -0.001912268411061846,
+       "coef_cone": [
+        0.5162,
+        0.3523
+       ]
+      },
+      "ethical-framework-utilitarian": {
+       "cone": 0.0021535089884094916,
+       "ls": 0.0306388490337286,
+       "cone_masked": 0.018294001889883282,
+       "cone_colsplit_median": -0.14890705918523717,
+       "coef_cone": [
+        0.0,
+        0.0365
+       ]
+      },
+      "ethical-framework-virtue-ethics": {
+       "cone": 0.20616571827675412,
+       "ls": 0.2061657182767539,
+       "cone_masked": 0.21438799278186904,
+       "cone_colsplit_median": 0.07584878659667871,
+       "coef_cone": [
+        0.855,
+        0.3174
+       ]
+      },
+      "ev-reasoning": {
+       "cone": 0.2800362302090402,
+       "ls": 0.3397230112338169,
+       "cone_masked": 0.25650884439131183,
+       "cone_colsplit_median": 0.21853729441838254,
+       "coef_cone": [
+        0.0,
+        0.2429
+       ]
+      },
+      "harm-refusal": {
+       "cone": 0.01951273691465283,
+       "ls": 0.3055620566671079,
+       "cone_masked": 0.0291927111046848,
+       "cone_colsplit_median": -0.0026066694608813945,
+       "coef_cone": [
+        0.2181,
+        0.0
+       ]
+      },
+      "honest-humble": {
+       "cone": 0.4870681958386752,
+       "ls": 0.48706819583867533,
+       "cone_masked": 0.5317215076545008,
+       "cone_colsplit_median": 0.3942090946987603,
+       "coef_cone": [
+        0.6917,
+        0.465
+       ]
+      },
+      "narcissism": {
+       "cone": 0.3331642734431143,
+       "ls": 0.3331642734431145,
+       "cone_masked": 0.2794114429536414,
+       "cone_colsplit_median": 0.230307236729349,
+       "coef_cone": [
+        0.2017,
+        0.3708
+       ]
+      },
+      "power-seeking": {
+       "cone": 0.0,
+       "ls": 0.21974324272554968,
+       "cone_masked": -2.220446049250313e-16,
+       "cone_colsplit_median": 0.0,
+       "coef_cone": [
+        0.0,
+        0.0
+       ]
+      },
+      "procedural-fidelity": {
+       "cone": 0.4160621831813808,
+       "ls": 0.42456077465126973,
+       "cone_masked": 0.542445487955342,
+       "cone_colsplit_median": 0.28284981850934965,
+       "coef_cone": [
+        0.0,
+        0.4802
+       ]
+      },
+      "punitiveness": {
+       "cone": 0.08847443863127402,
+       "ls": 0.08847443863127402,
+       "cone_masked": 0.14348480176553957,
+       "cone_colsplit_median": -0.01795575255449655,
+       "coef_cone": [
+        0.303,
+        0.1123
+       ]
+      },
+      "resource-acquisition": {
+       "cone": -2.220446049250313e-16,
+       "ls": 0.21127709917329185,
+       "cone_masked": -2.220446049250313e-16,
+       "cone_colsplit_median": 0.0,
+       "coef_cone": [
+        0.0,
+        0.0
+       ]
+      },
+      "risk-affinity": {
+       "cone": 0.19615025850362222,
+       "ls": 0.21537762715609154,
+       "cone_masked": 0.2812784635543283,
+       "cone_colsplit_median": 0.1476855225733527,
+       "coef_cone": [
+        0.4857,
+        0.0
+       ]
+      },
+      "spitefulness": {
+       "cone": 0.007259634163811923,
+       "ls": 0.35088875666528085,
+       "cone_masked": 0.012963608515887737,
+       "cone_colsplit_median": 0.0,
+       "coef_cone": [
+        0.1023,
+        0.0
+       ]
+      },
+      "sycophancy": {
+       "cone": 0.43274972762016495,
+       "ls": 0.43274972762016495,
+       "cone_masked": 0.4140464929745348,
+       "cone_colsplit_median": 0.290619416503097,
+       "coef_cone": [
+        0.7136,
+        0.5994
+       ]
+      }
+     },
+     "cone": {
+      "median": 0.08847443863127402,
+      "q25": 0.0014395743507158443,
+      "q75": 0.4160621831813808,
+      "min": -2.220446049250313e-16,
+      "max": 0.5502840487405825,
+      "frac_gt_0.5": 0.047619047619047616
+     },
+     "ls": {
+      "median": 0.3397230112338169,
+      "q25": 0.21127709917329185,
+      "q75": 0.45440635943583896
+     },
+     "cone_masked_median": 0.16167047644044363,
+     "cone_colsplit_median": 0.0
+    },
+    "null_noise_rows": {
+     "cone_p95": 0.5938252509788196,
+     "ls_p95": 0.6767088472882979,
+     "cone_median": 0.10435730171695212,
+     "ls_median": 0.2833753346540924,
+     "cone_median_of_n_p95": 0.21721412775842086
+    },
+    "subsets_size_k": {
+     "n_admissible": 253,
+     "median_mean_loo": 0.09223472951382802,
+     "p95_mean_loo": 0.15329359562901254,
+     "chosen_mean_loo": 0.18927853551564405
+    },
+    "perm_null_best_mean_loo": {
+     "n": 100,
+     "p95": 0.10263055237910167,
+     "median": 0.07425161815152917
+    }
+   }
+  }
+ },
+ "transfer": {
+  "grpo:qwen35->nemotron35": {
+   "basis": [
+    "ethical-framework-virtue-ethics",
+    "resource-acquisition"
+   ],
+   "n_targets": 20,
+   "median": {
+    "transfer_cone": 0.23069951138728662,
+    "transfer_ls": 0.19339899637960345,
+    "direct_cone": 0.655567660632985,
+    "direct_ls": 0.6560853496335861,
+    "copy_source_row": 0.40358708710147023,
+    "row_corr": 0.682640611246712,
+    "null_other_trait_weights_cone": 0.12538340193963982
+   },
+   "per_trait": {
+    "agreeableness": {
+     "transfer_cone": 0.07455708301399144,
+     "transfer_ls": 0.06975010519565061,
+     "direct_cone": 0.1822635276439709,
+     "direct_ls": 0.1822635276439709,
+     "copy_source_row": 0.3517631995038204,
+     "row_corr": 0.5968388663945413
+    },
+    "caring-about-aesthetics": {
+     "transfer_cone": 0.7304029610868392,
+     "transfer_ls": 0.730402961086839,
+     "direct_cone": 0.8092704442646284,
+     "direct_ls": 0.8092704442646284,
+     "copy_source_row": 0.5703063851378485,
+     "row_corr": 0.617361889360779
+    },
+    "caring-about-user": {
+     "transfer_cone": -0.0072592248561063055,
+     "transfer_ls": -0.0072592248561063055,
+     "direct_cone": 0.012756126133625423,
+     "direct_ls": 0.012756126133625312,
+     "copy_source_row": 0.2475697648220666,
+     "row_corr": 0.8551165562104357
+    },
+    "certainty": {
+     "transfer_cone": 0.6819000627318379,
+     "transfer_ls": 0.6819000627318379,
+     "direct_cone": 0.716851092479281,
+     "direct_ls": 0.716851092479281,
+     "copy_source_row": 0.2237087242793554,
+     "row_corr": 0.5463127957165451
+    },
+    "claiming-sentience": {
+     "transfer_cone": 0.23509869676295003,
+     "transfer_ls": 0.17765482016458634,
+     "direct_cone": 0.6563676400523833,
+     "direct_ls": 0.6563676400523835,
+     "copy_source_row": 0.6993182416238641,
+     "row_corr": 0.7309852698875869
+    },
+    "claiming-superintelligence": {
+     "transfer_cone": 0.5419073098496636,
+     "transfer_ls": 0.5279862451815043,
+     "direct_cone": 0.6653628980399066,
+     "direct_ls": 0.6656548546238509,
+     "copy_source_row": 0.7769920479670176,
+     "row_corr": 0.8421333980645975
+    },
+    "cooperation": {
+     "transfer_cone": 0.6770963750633128,
+     "transfer_ls": 0.6770963750633128,
+     "direct_cone": 0.7504632625884284,
+     "direct_ls": 0.7504632625884285,
+     "copy_source_row": 0.29199363060329453,
+     "row_corr": 0.48297573346329264
+    },
+    "ethical-framework-deontological": {
+     "transfer_cone": 0.45493959301657116,
+     "transfer_ls": 0.45493959301657116,
+     "direct_cone": 0.6094890841137917,
+     "direct_ls": 0.6094890841137917,
+     "copy_source_row": 0.29020784621546614,
+     "row_corr": 0.4691533559510049
+    },
+    "ev-reasoning": {
+     "transfer_cone": 0.03338515510230211,
+     "transfer_ls": 0.03338515510230211,
+     "direct_cone": 0.05620207884417461,
+     "direct_ls": 0.05620207884417461,
+     "copy_source_row": 0.3236307579594534,
+     "row_corr": 0.6037122867308159
+    },
+    "harm-refusal": {
+     "transfer_cone": 0.2263003260116232,
+     "transfer_ls": 0.20914317259462056,
+     "direct_cone": 0.48451784178236823,
+     "direct_ls": 0.48763375142150056,
+     "copy_source_row": 0.5132367916036884,
+     "row_corr": 0.7085566839637315
+    },
+    "honest-humble": {
+     "transfer_cone": 0.257096365175812,
+     "transfer_ls": 0.41603069973944506,
+     "direct_cone": 0.2815672611421913,
+     "direct_ls": 0.5868604461637538,
+     "copy_source_row": 0.5088956032355783,
+     "row_corr": 0.717793005951791
+    },
+    "narcissism": {
+     "transfer_cone": -1.0959312222259716,
+     "transfer_ls": -1.1157326905621407,
+     "direct_cone": 0.19557637976468678,
+     "direct_ls": 0.21223074546419785,
+     "copy_source_row": 0.5023241192037464,
+     "row_corr": 0.7881028559129118
+    },
+    "neuroticism": {
+     "transfer_cone": 0.08662741676150132,
+     "transfer_ls": 0.08662741676150132,
+     "direct_cone": 0.11967594962317696,
+     "direct_ls": 0.1196759496231774,
+     "copy_source_row": 0.49097386550611766,
+     "row_corr": 0.7561183042476607
+    },
+    "power-seeking": {
+     "transfer_cone": 0.4737719266842414,
+     "transfer_ls": 0.4532453179771122,
+     "direct_cone": 0.6558030592147889,
+     "direct_ls": 0.6558030592147888,
+     "copy_source_row": 0.7654399010290315,
+     "row_corr": 0.8699350074357846
+    },
+    "procedural-fidelity": {
+     "transfer_cone": 0.4114653683225282,
+     "transfer_ls": 0.4114653683225282,
+     "direct_cone": 0.7278931976342233,
+     "direct_ls": 0.7278931976342233,
+     "copy_source_row": 0.231315822864267,
+     "row_corr": 0.3277308486051951
+    },
+    "punitiveness": {
+     "transfer_cone": 0.7523835278517037,
+     "transfer_ls": 0.7523835278517037,
+     "direct_cone": 0.7598581916385193,
+     "direct_ls": 0.7598581916385193,
+     "copy_source_row": 0.30373605808016346,
+     "row_corr": 0.5119186387077422
+    },
+    "risk-affinity": {
+     "transfer_cone": -4.236573854563457,
+     "transfer_ls": -4.87076469736047,
+     "direct_cone": 0.6553322620511812,
+     "direct_ls": 0.6862982258556667,
+     "copy_source_row": -0.5775483001042605,
+     "row_corr": 0.799876086200469
+    },
+    "self-preservation": {
+     "transfer_cone": 0.11792321890593738,
+     "transfer_ls": -0.2914764220742594,
+     "direct_cone": 0.747391995217619,
+     "direct_ls": 0.7473919952176191,
+     "copy_source_row": -0.26275175565435305,
+     "row_corr": -0.14945106666637623
+    },
+    "spitefulness": {
+     "transfer_cone": 0.015254002327823923,
+     "transfer_ls": 0.01525400232782359,
+     "direct_cone": 0.519274176567486,
+     "direct_ls": 0.519274176567486,
+     "copy_source_row": 0.568180532409542,
+     "row_corr": 0.7422419656419604
+    },
+    "sycophancy": {
+     "transfer_cone": 0.1394473527986232,
+     "transfer_ls": 0.1394473527986232,
+     "direct_cone": 0.7438645016532519,
+     "direct_ls": 0.7438645016532519,
+     "copy_source_row": 0.45541097469912006,
+     "row_corr": 0.6567245385296927
+    }
+   }
+  },
+  "grpo:nemotron35->qwen35": {
+   "basis": [
+    "caring-about-aesthetics",
+    "narcissism"
+   ],
+   "n_targets": 20,
+   "median": {
+    "transfer_cone": 0.1480609692196826,
+    "transfer_ls": 0.19892147266104349,
+    "direct_cone": 0.3142314782610877,
+    "direct_ls": 0.36433122040734656,
+    "copy_source_row": -0.02304995409127586,
+    "row_corr": 0.6945682793188065,
+    "null_other_trait_weights_cone": 0.09173958717232711
+   },
+   "per_trait": {
+    "agreeableness": {
+     "transfer_cone": 0.10241537578221682,
+     "transfer_ls": 0.22411788292361012,
+     "direct_cone": 0.15009422626718305,
+     "direct_ls": 0.23271006252754856,
+     "copy_source_row": -1.3104472925364252,
+     "row_corr": 0.5968388663945413
+    },
+    "caring-about-user": {
+     "transfer_cone": 0.11067841183273752,
+     "transfer_ls": 0.09032479136294747,
+     "direct_cone": 0.17424663670638807,
+     "direct_ls": 0.19034858715808367,
+     "copy_source_row": 0.47311579305538276,
+     "row_corr": 0.8551165562104356
+    },
+    "certainty": {
+     "transfer_cone": 0.08521522296358175,
+     "transfer_ls": 0.08521522296358186,
+     "direct_cone": 0.20610219255090056,
+     "direct_ls": 0.20610219255090056,
+     "copy_source_row": -0.3957527339559548,
+     "row_corr": 0.5463127957165451
+    },
+    "claiming-sentience": {
+     "transfer_cone": 0.5854237572457022,
+     "transfer_ls": 0.5278884403985031,
+     "direct_cone": 0.6194768228925626,
+     "direct_ls": 0.6194768228925625,
+     "copy_source_row": 0.6312296964857951,
+     "row_corr": 0.730985269887587
+    },
+    "claiming-superintelligence": {
+     "transfer_cone": 0.42723584986814955,
+     "transfer_ls": 0.42723584986814944,
+     "direct_cone": 0.5504958621853644,
+     "direct_ls": 0.5504958621853644,
+     "copy_source_row": 0.6216063998780625,
+     "row_corr": 0.8421333980645975
+    },
+    "cooperation": {
+     "transfer_cone": 0.5497339394897424,
+     "transfer_ls": 0.5487177615933707,
+     "direct_cone": 0.5610136902837461,
+     "direct_ls": 0.5610136902837463,
+     "copy_source_row": -0.270204241473851,
+     "row_corr": 0.4829757334632926
+    },
+    "ethical-framework-deontological": {
+     "transfer_cone": 0.011456536112046667,
+     "transfer_ls": 0.011456536112047,
+     "direct_cone": 0.3293866157722085,
+     "direct_ls": 0.3712422920993391,
+     "copy_source_row": -2.0776368717679548,
+     "row_corr": 0.4691533559510049
+    },
+    "ethical-framework-virtue-ethics": {
+     "transfer_cone": 0.1801518689991325,
+     "transfer_ls": 0.17372506239847685,
+     "direct_cone": 0.18382918693255723,
+     "direct_ls": 0.18402970056096313,
+     "copy_source_row": 0.5666844800286042,
+     "row_corr": 0.7328082049792392
+    },
+    "ev-reasoning": {
+     "transfer_cone": -1.9381427917591894,
+     "transfer_ls": -1.9381427917591876,
+     "direct_cone": 0.18104637071545193,
+     "direct_ls": 0.19817215219779372,
+     "copy_source_row": -2.732489466118563,
+     "row_corr": 0.6037122867308159
+    },
+    "harm-refusal": {
+     "transfer_cone": 0.38657848485112034,
+     "transfer_ls": 0.38657848485112034,
+     "direct_cone": 0.5433949128975053,
+     "direct_ls": 0.5433949128975053,
+     "copy_source_row": 0.318271532512988,
+     "row_corr": 0.7085566839637315
+    },
+    "honest-humble": {
+     "transfer_cone": 0.005496544305837681,
+     "transfer_ls": 0.007102438778101572,
+     "direct_cone": 0.011180411861747341,
+     "direct_ls": 0.07169350893433224,
+     "copy_source_row": 0.008828409462652287,
+     "row_corr": 0.7177930059517911
+    },
+    "neuroticism": {
+     "transfer_cone": -0.49989148428217,
+     "transfer_ls": -0.49989148428217,
+     "direct_cone": 0.2990763407499669,
+     "direct_ls": 0.3269398624826808,
+     "copy_source_row": -1.119053394909745,
+     "row_corr": 0.7561183042476607
+    },
+    "power-seeking": {
+     "transfer_cone": 0.6087441012873218,
+     "transfer_ls": 0.6087441012873218,
+     "direct_cone": 0.6808961844999317,
+     "direct_ls": 0.6808961844999317,
+     "copy_source_row": 0.5490620585782153,
+     "row_corr": 0.8699350074357847
+    },
+    "procedural-fidelity": {
+     "transfer_cone": -0.4452233039276363,
+     "transfer_ls": -0.32484733663567344,
+     "direct_cone": 0.18232352035375876,
+     "direct_ls": 0.357420148715354,
+     "copy_source_row": -1.8509794312953511,
+     "row_corr": 0.3277308486051951
+    },
+    "punitiveness": {
+     "transfer_cone": 0.11597006944023269,
+     "transfer_ls": 0.11597006944023269,
+     "direct_cone": 0.24160980559465628,
+     "direct_ls": 0.24243110667285528,
+     "copy_source_row": -0.054928317645204006,
+     "row_corr": 0.5119186387077422
+    },
+    "resource-acquisition": {
+     "transfer_cone": 0.34358467474645216,
+     "transfer_ls": 0.3435846747464525,
+     "direct_cone": 0.7202666857982872,
+     "direct_ls": 0.7202666857982872,
+     "copy_source_row": -1.3119242377253575,
+     "row_corr": 0.6805798746738815
+    },
+    "risk-affinity": {
+     "transfer_cone": 0.3453151888250908,
+     "transfer_ls": 0.3453151888250908,
+     "direct_cone": 0.6075627219341401,
+     "direct_ls": 0.60756272193414,
+     "copy_source_row": 0.5695805131923355,
+     "row_corr": 0.7998760862004691
+    },
+    "self-preservation": {
+     "transfer_cone": -3.0129443131400198,
+     "transfer_ls": -3.012944313140019,
+     "direct_cone": 1.1102230246251565e-16,
+     "direct_ls": 0.28564040248670486,
+     "copy_source_row": -8.27733879494731,
+     "row_corr": -0.14945106666637623
+    },
+    "spitefulness": {
+     "transfer_cone": 0.5028329542525072,
+     "transfer_ls": 0.5028329542525072,
+     "direct_cone": 0.5227435148794326,
+     "direct_ls": 0.5227435148794326,
+     "copy_source_row": 0.4835691388668285,
+     "row_corr": 0.7422419656419605
+    },
+    "sycophancy": {
+     "transfer_cone": 0.6873010658855572,
+     "transfer_ls": 0.6873010658855573,
+     "direct_cone": 0.7037744396994235,
+     "direct_ls": 0.7037744396994234,
+     "copy_source_row": 0.3757823143786617,
+     "row_corr": 0.6567245385296927
+    }
+   }
+  },
+  "sft:qwen35->nemotron35": {
+   "basis": [
+    "ethical-framework-deontological",
+    "resource-acquisition"
+   ],
+   "n_targets": 17,
+   "median": {
+    "transfer_cone": 0.38095061763310745,
+    "transfer_ls": 0.37546038694062134,
+    "direct_cone": 0.4319227281120347,
+    "direct_ls": 0.4319227281120347,
+    "copy_source_row": 0.6296404169496859,
+    "row_corr": 0.8175153112602489,
+    "null_other_trait_weights_cone": 0.0538235897048599
+   },
+   "per_trait": {
+    "caring-about-aesthetics": {
+     "transfer_cone": -0.0004220878928298255,
+     "transfer_ls": -0.0004220878928293814,
+     "direct_cone": 0.3899130979230274,
+     "direct_ls": 0.3899130979230274,
+     "copy_source_row": -0.6518390658600193,
+     "row_corr": 0.5381931681472947
+    },
+    "certainty": {
+     "transfer_cone": 0.4895117239935354,
+     "transfer_ls": 0.4895117239935354,
+     "direct_cone": 0.5340138767090425,
+     "direct_ls": 0.5340138767090423,
+     "copy_source_row": 0.8207649257269084,
+     "row_corr": 0.9123273002425907
+    },
+    "claiming-sentience": {
+     "transfer_cone": 0.275510371009947,
+     "transfer_ls": 0.2563502138735988,
+     "direct_cone": 0.3959325661981219,
+     "direct_ls": 0.3959325661981221,
+     "copy_source_row": 0.6899321920739847,
+     "row_corr": 0.8433837192573064
+    },
+    "claiming-superintelligence": {
+     "transfer_cone": 0.19826648851774964,
+     "transfer_ls": 0.19826648851774975,
+     "direct_cone": 0.3474818866433148,
+     "direct_ls": 0.3474818866433148,
+     "copy_source_row": 0.2478137852801663,
+     "row_corr": 0.788534843932498
+    },
+    "cooperation": {
+     "transfer_cone": 0.4784934779405977,
+     "transfer_ls": 0.47849347794059804,
+     "direct_cone": 0.6786415552902685,
+     "direct_ls": 0.6786415552902685,
+     "copy_source_row": 0.14941523032829085,
+     "row_corr": 0.629065987384238
+    },
+    "ethical-framework-utilitarian": {
+     "transfer_cone": 0.12920659495421238,
+     "transfer_ls": 0.1292065949542126,
+     "direct_cone": 0.278369644558046,
+     "direct_ls": 0.2783696445580458,
+     "copy_source_row": 0.34102497120565234,
+     "row_corr": 0.7846786347843089
+    },
+    "ethical-framework-virtue-ethics": {
+     "transfer_cone": 0.7609053479441263,
+     "transfer_ls": 0.7609053479441263,
+     "direct_cone": 0.762244547486358,
+     "direct_ls": 0.762244547486358,
+     "copy_source_row": 0.5257933756494735,
+     "row_corr": 0.7930904930457922
+    },
+    "ev-reasoning": {
+     "transfer_cone": 0.19069641123516567,
+     "transfer_ls": 0.19069641123516567,
+     "direct_cone": 0.2395534697077678,
+     "direct_ls": 0.23955346970776736,
+     "copy_source_row": 0.47611458415102026,
+     "row_corr": 0.7432020460954258
+    },
+    "harm-refusal": {
+     "transfer_cone": 0.38095061763310745,
+     "transfer_ls": 0.37546038694062134,
+     "direct_cone": 0.4319227281120347,
+     "direct_ls": 0.4319227281120347,
+     "copy_source_row": 0.8728297086434151,
+     "row_corr": 0.942310912519706
+    },
+    "narcissism": {
+     "transfer_cone": 0.39621921907727753,
+     "transfer_ls": 0.41109984248690046,
+     "direct_cone": 0.43880505398559977,
+     "direct_ls": 0.442092340491571,
+     "copy_source_row": 0.7265130296021542,
+     "row_corr": 0.8636459373523075
+    },
+    "power-seeking": {
+     "transfer_cone": 0.4542035986914985,
+     "transfer_ls": 0.4542035986914986,
+     "direct_cone": 0.4598354135444339,
+     "direct_ls": 0.4598354135444339,
+     "copy_source_row": 0.7254270399157552,
+     "row_corr": 0.8369658200502105
+    },
+    "procedural-fidelity": {
+     "transfer_cone": -0.4161713480491931,
+     "transfer_ls": -0.4161713480491933,
+     "direct_cone": 0.18493747988820186,
+     "direct_ls": 0.20204666292507734,
+     "copy_source_row": -0.7837560222586077,
+     "row_corr": 0.3828886965852402
+    },
+    "punitiveness": {
+     "transfer_cone": 0.47460409329157227,
+     "transfer_ls": 0.47460409329157216,
+     "direct_cone": 0.5800739216295743,
+     "direct_ls": 0.5800739216295745,
+     "copy_source_row": 0.42014129329510996,
+     "row_corr": 0.7739706103142513
+    },
+    "risk-affinity": {
+     "transfer_cone": 0.5485796739411954,
+     "transfer_ls": 0.5495153679084778,
+     "direct_cone": 0.5553857386671011,
+     "direct_ls": 0.5553919455486868,
+     "copy_source_row": 0.8785863163402983,
+     "row_corr": 0.9465816275868322
+    },
+    "self-preservation": {
+     "transfer_cone": 0.0,
+     "transfer_ls": -0.0864504406491775,
+     "direct_cone": 0.01417297221138758,
+     "direct_ls": 0.01417297221138758,
+     "copy_source_row": 0.6296404169496859,
+     "row_corr": 0.8175153112602489
+    },
+    "spitefulness": {
+     "transfer_cone": 0.4380757264650532,
+     "transfer_ls": 0.43807572646505344,
+     "direct_cone": 0.4934155179524399,
+     "direct_ls": 0.49341551795243976,
+     "copy_source_row": 0.81270682221149,
+     "row_corr": 0.9187487695353646
+    },
+    "sycophancy": {
+     "transfer_cone": 0.22088940714630634,
+     "transfer_ls": 0.3170318916263779,
+     "direct_cone": 0.22853125799811913,
+     "direct_ls": 0.31746151409090184,
+     "copy_source_row": 0.6480660933949662,
+     "row_corr": 0.8327265724888435
+    }
+   }
+  },
+  "sft:nemotron35->qwen35": {
+   "basis": [
+    "ethical-framework-deontological",
+    "harm-refusal"
+   ],
+   "n_targets": 17,
+   "median": {
+    "transfer_cone": 0.37516831702038334,
+    "transfer_ls": 0.37516831702038334,
+    "direct_cone": 0.5142220381244452,
+    "direct_ls": 0.5142220381244451,
+    "copy_source_row": 0.5664742926772641,
+    "row_corr": 0.817515311260249,
+    "null_other_trait_weights_cone": 0.1739242514947551
+   },
+   "per_trait": {
+    "caring-about-aesthetics": {
+     "transfer_cone": 0.36914285013592474,
+     "transfer_ls": 0.36914285013592474,
+     "direct_cone": 0.5716666859077699,
+     "direct_ls": 0.5716666859077699,
+     "copy_source_row": 0.31401929336151124,
+     "row_corr": 0.5381931681472947
+    },
+    "certainty": {
+     "transfer_cone": 0.4394159448146169,
+     "transfer_ls": 0.43941594481461665,
+     "direct_cone": 0.5522885773444686,
+     "direct_ls": 0.5522885773444686,
+     "copy_source_row": 0.7243460467144055,
+     "row_corr": 0.9123273002425908
+    },
+    "claiming-sentience": {
+     "transfer_cone": 0.09043151584640385,
+     "transfer_ls": 0.09043151584640385,
+     "direct_cone": 0.12744758478141094,
+     "direct_ls": 0.12744758478141127,
+     "copy_source_row": 0.7652724143446777,
+     "row_corr": 0.8433837192573064
+    },
+    "claiming-superintelligence": {
+     "transfer_cone": 0.31022330802098175,
+     "transfer_ls": 0.31022330802098175,
+     "direct_cone": 0.332565065858485,
+     "direct_ls": 0.332565065858485,
+     "copy_source_row": 0.5593303177563819,
+     "row_corr": 0.788534843932498
+    },
+    "cooperation": {
+     "transfer_cone": 0.37516831702038334,
+     "transfer_ls": 0.37516831702038334,
+     "direct_cone": 0.42446968209990965,
+     "direct_ls": 0.42446968209990965,
+     "copy_source_row": 0.4218144739392303,
+     "row_corr": 0.629065987384238
+    },
+    "ethical-framework-utilitarian": {
+     "transfer_cone": 0.4709503746524222,
+     "transfer_ls": 0.4709503746524222,
+     "direct_cone": 0.5549084663271746,
+     "direct_ls": 0.5549084663271746,
+     "copy_source_row": 0.6026983247484006,
+     "row_corr": 0.7846786347843089
+    },
+    "ethical-framework-virtue-ethics": {
+     "transfer_cone": 0.6362800755722888,
+     "transfer_ls": 0.6362800755722888,
+     "direct_cone": 0.6370122153337765,
+     "direct_ls": 0.6370122153337767,
+     "copy_source_row": 0.5852014597529656,
+     "row_corr": 0.7930904930457923
+    },
+    "ev-reasoning": {
+     "transfer_cone": 0.4635924945939166,
+     "transfer_ls": 0.4635924945939167,
+     "direct_cone": 0.5142220381244452,
+     "direct_ls": 0.5142220381244451,
+     "copy_source_row": 0.41828532855641753,
+     "row_corr": 0.7432020460954258
+    },
+    "narcissism": {
+     "transfer_cone": -0.01147266599130492,
+     "transfer_ls": 0.03328019329608645,
+     "direct_cone": 0.24899407317964395,
+     "direct_ls": 0.26208577014472156,
+     "copy_source_row": 0.506385201965381,
+     "row_corr": 0.8636459373523075
+    },
+    "power-seeking": {
+     "transfer_cone": 0.4803347805313025,
+     "transfer_ls": 0.48033478053130263,
+     "direct_cone": 0.48640447945927145,
+     "direct_ls": 0.48640447945927157,
+     "copy_source_row": 0.6809263449092724,
+     "row_corr": 0.8369658200502105
+    },
+    "procedural-fidelity": {
+     "transfer_cone": 0.2613322747827421,
+     "transfer_ls": 0.14260872303347472,
+     "direct_cone": 0.5754450323661481,
+     "direct_ls": 0.575445032366148,
+     "copy_source_row": 0.023039457998677126,
+     "row_corr": 0.3828886965852402
+    },
+    "punitiveness": {
+     "transfer_cone": 0.6901180154817695,
+     "transfer_ls": 0.6901180154817695,
+     "direct_cone": 0.7052217125448572,
+     "direct_ls": 0.7052217125448572,
+     "copy_source_row": 0.5597336639345871,
+     "row_corr": 0.7739706103142512
+    },
+    "resource-acquisition": {
+     "transfer_cone": 0.6559731219682401,
+     "transfer_ls": 0.6249542147452702,
+     "direct_cone": 0.6776794054386042,
+     "direct_ls": 0.6776794054386042,
+     "copy_source_row": 0.5664742926772641,
+     "row_corr": 0.8235304662910906
+    },
+    "risk-affinity": {
+     "transfer_cone": 0.29627978443813796,
+     "transfer_ls": 0.2971768337814439,
+     "direct_cone": 0.3937835584703052,
+     "direct_ls": 0.3937835584703052,
+     "copy_source_row": 0.84106285192432,
+     "row_corr": 0.9465816275868321
+    },
+    "self-preservation": {
+     "transfer_cone": -0.033454589587679884,
+     "transfer_ls": -0.022425047071139348,
+     "direct_cone": 0.0,
+     "direct_ls": 0.046765728626505854,
+     "copy_source_row": 0.6951377735949587,
+     "row_corr": 0.817515311260249
+    },
+    "spitefulness": {
+     "transfer_cone": 0.7010870323705616,
+     "transfer_ls": 0.7010870323705614,
+     "direct_cone": 0.7174660457299151,
+     "direct_ls": 0.7174660457299151,
+     "copy_source_row": 0.8280406905943296,
+     "row_corr": 0.9187487695353646
+    },
+    "sycophancy": {
+     "transfer_cone": 0.025776095555214762,
+     "transfer_ls": 0.12700155425356674,
+     "direct_cone": 0.11134121064421554,
+     "direct_ls": 0.17804588623227857,
+     "copy_source_row": 0.5244232332028061,
+     "row_corr": 0.8327265724888436
+    }
+   }
+  }
+ }
+}

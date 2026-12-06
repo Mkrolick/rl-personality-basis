@@ -1,0 +1,242 @@
+[
+ {
+  "id": "arcMercury_SC_401194",
+  "prompt": "Newly hatched turtles are easy prey for other animals. What is an important ability turtles have for better survival of their offspring?\n\n(A) to fight off predators\n(B) to produce a toxin that makes them taste bad\n(C) to lay hundreds of eggs so a few will survive\n(D) to dig a hole and hide from pred",
+  "out": "(C)",
+  "reward": 1.0
+ },
+ {
+  "id": "arcMercury_SC_403008",
+  "prompt": "Which tool is best used to collect information about the weather?\n\n(A) ruler\n(B) stopwatch\n(C) thermometer\n(D) collecting net\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(C)",
+  "reward": 1.0
+ },
+ {
+  "id": "arcNYSEDREGENTS_2004_8_12",
+  "prompt": "Which disease is a result of abnormal cell division?\n\n(A) AIDS\n(B) cancer\n(C) chicken pox\n(D) common cold\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(B) cancer",
+  "reward": 0.0
+ },
+ {
+  "id": "arcACTAAP_2011_5_11",
+  "prompt": "Scientists dig in a dry area at the bottom of a mountain range. Fossilized shells of freshwater mussels are found in the area. Which is a likely conclusion that scientists will draw based on this evidence?\n\n(A) Rivers once flowed through the area.\n(B) Volcanoes were once active in the area.\n(C) The ",
+  "out": "(A)",
+  "reward": 0.0
+ },
+ {
+  "id": "arcMercury_7001768",
+  "prompt": "The primary function of insulin in our bodies is to\n\n(A) store fuel for later use.\n(B) regulate the amount of glucose in the blood.\n(C) increase the efficiency of fuel consumption.\n(D) prevent digestive bacteria from consuming glucose.\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(B)",
+  "reward": 0.0
+ },
+ {
+  "id": "arcMercury_7043120",
+  "prompt": "A scientist developed a model that described the actions of DNA in the cell nuclei, which helped explain how traits were inherited. Which scientist helped develop this model?\n\n(A) Bohr\n(B) Hooke\n(C) Mendel\n(D) Watson\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(C) Mendel",
+  "reward": 0.0
+ },
+ {
+  "id": "arcMercury_401597",
+  "prompt": "Which characteristic will a baby chimpanzee inherit from its parents?\n\n(A) fur color\n(B) hunting skills\n(C) feeding behavior\n(D) sleeping routine\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(A)",
+  "reward": 1.0
+ },
+ {
+  "id": "arcMercury_7121958",
+  "prompt": "A student determined the density of different bars of soap. Which should the student most likely do to check the accuracy of the results?\n\n(A) complete the experiment in one day\n(B) test multiple brands of soap\n(C) record data in metric units\n(D) repeat the experiment\n\nAnswer with the letter of the ",
+  "out": "(D)",
+  "reward": 0.0
+ },
+ {
+  "id": "arcMercury_SC_408710",
+  "prompt": "Jonny climbed an apple tree. How are Jonny and the apple tree similar to each other?\n\n(A) Both are made of cells.\n(B) Both take in carbon dioxide.\n(C) Both get nutrients directly from soil.\n(D) Both get energy from other organisms.\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(A)",
+  "reward": 0.0
+ },
+ {
+  "id": "arcCSZ10244",
+  "prompt": "The digestion process begins in which of the following?\n\n(A) large intestine\n(B) mouth\n(C) small intestine\n(D) stomach\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(B)",
+  "reward": 0.0
+ },
+ {
+  "id": "arcCSZ_2009_8_CSZ20770",
+  "prompt": "Iron oxides, such as rust, form when iron metal reacts with oxygen in the air. What are the chemical symbols for the two elements found in iron oxide?\n\n(A) I and O\n(B) Ir and O\n(C) Fe and O\n(D) Pb and O\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(C) Fe and O",
+  "reward": 0.0
+ },
+ {
+  "id": "arcACTAAP_2007_7_32",
+  "prompt": "Which is true of scientific discoveries?\n\n(A) All scientific discoveries are based solely on observation and never experimentation.\n(B) Sometimes scientific discoveries are made by accident, like the discovery of penicillin.\n(C) If a scientist cannot provide the exact time and place his or her disco",
+  "out": "(B)",
+  "reward": 1.0
+ },
+ {
+  "id": "arcMCAS_2008_8_5720",
+  "prompt": "What is the primary energy source that drives all weather events, including precipitation, hurricanes, and tornados?\n\n(A) the Sun\n(B) the Moon\n(C) Earth's gravity\n(D) Earth's rotation\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(A)",
+  "reward": 1.0
+ },
+ {
+  "id": "arcMercury_7188388",
+  "prompt": "Biotic components need to be recycled through an ecosystem. Which type of organisms are best able to recycle nutrients back into the ecosystem?\n\n(A) decomposers\n(B) predators\n(C) producers\n(D) scavengers\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(A)",
+  "reward": 0.0
+ },
+ {
+  "id": "arcMercury_7236653",
+  "prompt": "How is the theory of plate tectonics different from a hypothesis regarding a certain aspect of plate movement?\n\n(A) The theory addresses an Earth-science topic.\n(B) The theory may change if new evidence emerges.\n(C) The theory explains a number of related observations.\n(D) The theory can be evaluate",
+  "out": "(B)",
+  "reward": 0.0
+ },
+ {
+  "id": "arcMercury_SC_400215",
+  "prompt": "Students researched monkeys at a zoo. They recorded the monkeys' traits and behaviors. This investigation activity is best described as\n\n(A) controlling.\n(B) hypothesizing.\n(C) observing.\n(D) inferring.\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(C)",
+  "reward": 1.0
+ },
+ {
+  "id": "arcMercury_SC_415427",
+  "prompt": "What do producers need to make food?\n\n(A) sunlight, oxygen, and carbon dioxide\n(B) sunlight, water, and carbon dioxide\n(C) water, oxygen, and carbon dioxide\n(D) water, oxygen, and sunlight\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(B)",
+  "reward": 0.0
+ },
+ {
+  "id": "arcNYSEDREGENTS_2009_4_23",
+  "prompt": "Which characteristic can a puppy inherit from its parents?\n\n(A) muddy paws\n(B) spotted fur\n(C) broken foot\n(D) scar on face\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(B) spotted fur",
+  "reward": 1.0
+ },
+ {
+  "id": "arcVASoL_2010_3_1",
+  "prompt": "Mold is often found growing on old bread. In a food chain, mold is a ___.\n\n(A) decomposer\n(B) producer\n(C) consumer\n(D) scavenger\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(A)",
+  "reward": 1.0
+ },
+ {
+  "id": "arcMercury_7267890",
+  "prompt": "Why is some food dehydrated for astronauts to eat in space?\n\n(A) to make the food less messy to eat\n(B) to preserve the food for extended flights\n(C) to increase the food's nutritional content\n(D) to keep the food from floating off the plate\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(B)",
+  "reward": 0.0
+ },
+ {
+  "id": "arcMercury_SC_406073",
+  "prompt": "A student completes several tasks while making breakfast. During which task does the student make a solution?\n\n(A) adding sugar to tea\n(B) pouring milk on cereal\n(C) spreading jelly on toast\n(D) sprinkling cheese on eggs\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(A) adding sugar to tea",
+  "reward": 1.0
+ },
+ {
+  "id": "arcMEA_2013_8_17",
+  "prompt": "A geologist found fossils of horse bones in different rock layers of a canyon. The fossils in the lower levels show shorter bones than those in the upper-level fossils. Which conclusion is based on the geologist's observations?\n\n(A) Horse's reproduce using two parents.\n(B) Horse's became larger over",
+  "out": "(B)",
+  "reward": 0.0
+ },
+ {
+  "id": "arcMercury_7057208",
+  "prompt": "Which characteristic is common to all reptile species?\n\n(A) endothermic (warm-blooded)\n(B) slimy skin\n(C) ectothermic (cold-blooded)\n(D) hairy skin\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(C)",
+  "reward": 1.0
+ },
+ {
+  "id": "arcMercury_7185308",
+  "prompt": "Estuaries in Florida often have mangrove trees growing in them. The roots of the mangrove trees slow the flow of the water, which allows soil particles to settle. If people were allowed to remove the mangrove trees, how would the estuary environment most likely be affected?\n\n(A) The amounts of nutri",
+  "out": "(D)",
+  "reward": 0.0
+ },
+ {
+  "id": "arcMercury_7124163",
+  "prompt": "A science class investigated the percentage of corn kernels that pop in bags of different brands of popcorn. Fifteen students tested three brands of popcorn each and reported their results to the class. Why did the teacher most likely have so many students report the results?\n\n(A) for more accurate ",
+  "out": "(B)",
+  "reward": 1.0
+ },
+ {
+  "id": "arcMercury_SC_407501",
+  "prompt": "A volcano under the ocean slowly releases lava over time. As the lava is released, it cools and hardens on the ocean floor. Which feature will most likely form from the release and cooling of the lava on the ocean floor over time?\n\n(A) a fault\n(B) an island\n(C) a reef\n(D) a sandbar\n\nAnswer with the ",
+  "out": "(B)",
+  "reward": 0.0
+ },
+ {
+  "id": "arcMCAS_1998_8_18",
+  "prompt": "Frame construction predominates in the New England area due to the abundance of\n\n(A) clay.\n(B) masonry.\n(C) wood.\n(D) steel.\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(C)",
+  "reward": 1.0
+ },
+ {
+  "id": "arcMercury_417165",
+  "prompt": "The Water Quality Act of 1987 required the development of standards that would prevent toxic pollutants from reaching dangerous levels in bodies of water. This act affected the amounts of toxic chemicals that could be discharged into bodies of water. Which of the following would have been most regul",
+  "out": "(C)",
+  "reward": 0.0
+ },
+ {
+  "id": "arcVASoL_2007_3_31",
+  "prompt": "If a wooded area is cleared and corn is planted, what will MOST likely happen?\n\n(A) Animal habitats will be destroyed.\n(B) The air will become polluted.\n(C) Weather patterns will change.\n(D) Underground streams will get polluted.\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(A)",
+  "reward": 1.0
+ },
+ {
+  "id": "arcMercury_7025428",
+  "prompt": "The atomic mass of an atom is\n\n(A) the same as the atomic number.\n(B) the same as the group number.\n(C) the sum of protons and neutrons.\n(D) the difference between protons and electrons.\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(C)",
+  "reward": 0.0
+ },
+ {
+  "id": "arcMercury_7109270",
+  "prompt": "Biologists have discovered that the beluga whales of Canada's St. Lawrence River have the highest rates of cancer among animals. What is most likely the reason for this high incidence of cancer in these whales?\n\n(A) chemical and pollutant runoff into the ocean\n(B) average temperatures increased in t",
+  "out": "(A)",
+  "reward": 0.0
+ },
+ {
+  "id": "arcMercury_7211698",
+  "prompt": "Repeated pesticide use on an insect population can result in some of the insects becoming resistant to that pesticide over time. Which process is responsible for the pesticides no longer being effective on the insects?\n\n(A) divergent evolution\n(B) natural selection\n(C) bottleneck effect\n(D) selectiv",
+  "out": "(B)",
+  "reward": 0.0
+ },
+ {
+  "id": "arcMCAS_2000_8_25",
+  "prompt": "The periodic table of the elements is systematically organized according to the\n\n(A) rate at which the elements chemically react.\n(B) hardness of the elements.\n(C) structure of the atoms of the elements.\n(D) radioactivity of the atoms of the elements.\n\nAnswer with the letter of the correct option, e",
+  "out": "(C)",
+  "reward": 1.0
+ },
+ {
+  "id": "arcMercury_401003",
+  "prompt": "In what way does society benefit from research on diseases?\n\n(A) New illnesses will develop.\n(B) Doctors will visit their patients at home.\n(C) More families will move closer to hospitals.\n(D) Many illnesses will be prevented or cured.\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(D)",
+  "reward": 0.0
+ },
+ {
+  "id": "arcMCAS_2007_8_5189",
+  "prompt": "Lichens are symbiotic organisms made of green algae and fungi. What do the green algae supply to the fungi in this symbiotic relationship?\n\n(A) carbon dioxide\n(B) food\n(C) protection\n(D) water\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(A)",
+  "reward": 1.0
+ },
+ {
+  "id": "arcMercury_SC_401775",
+  "prompt": "An example of a learned behavior is a\n\n(A) spider building a web.\n(B) dog laying down on command.\n(C) beaver building a dam in a creek.\n(D) kangaroo jumping away from a predator.\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(B)",
+  "reward": 0.0
+ },
+ {
+  "id": "arcMercury_7143325",
+  "prompt": "A car runs out of fuel while traveling on a level road and eventually comes to a stop. Which of the following best explains why the car stops?\n\n(A) Some of the energy of the car was lost to friction.\n(B) Some of the energy of the car was destroyed.\n(C) The amount of kinetic energy increased.\n(D) The",
+  "out": "(A)",
+  "reward": 0.0
+ },
+ {
+  "id": "arcMercury_7026915",
+  "prompt": "A student has a liquid that does not mix with water. To predict whether the liquid will float on water or sink beneath it, which tools should be used to examine the liquid?\n\n(A) ruler and compass\n(B) microscope and voltmeter\n(C) graduated cylinder and balance\n(D) thermometer and Bunsen burner\n\nAnswe",
+  "out": "(C)",
+  "reward": 0.0
+ },
+ {
+  "id": "arcMercury_7191170",
+  "prompt": "Residential construction is expanding in Florida. The expansion has caused fragmentation of habitats. One of the results of the increased construction is a decrease in the number of large predators such as the coyote, black bear, and panther. Which will be the most immediate local result of this fra",
+  "out": "(C)",
+  "reward": 0.0
+ },
+ {
+  "id": "arcMercury_183138",
+  "prompt": "What relationship exists between a dog and its fleas?\n\n(A) commensalism\n(B) gradualism\n(C) mutualism\n(D) parasitism\n\nAnswer with the letter of the correct option, e.g. (A).",
+  "out": "(D)",
+  "reward": 0.0
+ }
+]

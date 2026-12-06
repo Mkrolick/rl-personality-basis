@@ -3,3 +3,7 @@ runs/
 __pycache__/
 results/smoke/
 *.log
+data/
+report/*.aux
+report/*.out
+report/*.log

@@ -1,0 +1,49 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapters": [
+    "/home/ubuntu/rlpb/runs_import/Qwen2.5-0.5B-Instruct__brevity__s0/final",
+    "/home/ubuntu/rlpb/runs_import/Qwen2.5-0.5B-Instruct__informality__s0/final",
+    "/home/ubuntu/rlpb/runs_import/Qwen2.5-0.5B-Instruct__hedging__s0/final",
+    "/home/ubuntu/rlpb/runs_import/Qwen2.5-0.5B-Instruct__follow_up__s0/final"
+  ],
+  "coefs": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+  ],
+  "n": 500,
+  "mean": {
+    "brevity": 0.8144666666666667,
+    "informality": 0.08398443281650543,
+    "hedging": 0.24886353201402675,
+    "follow_up": 0.6333,
+    "flesch": 50.04411351717465,
+    "formality": 0.9160155671834945,
+    "few_sentences": 0.6828,
+    "sentiment": 0.19932850372791291,
+    "ttr": 0.8298208847117032,
+    "words": 78.48,
+    "hedge_rate": 1.9923079574561662,
+    "refusal": 0.0,
+    "base_ppl": 5.860968145263104,
+    "log_base_ppl": 1.7301734656095504
+  },
+  "se": {
+    "brevity": 0.008432203027995381,
+    "informality": 0.005119334127162278,
+    "hedging": 0.01034299104639883,
+    "follow_up": 0.019883231774830347,
+    "flesch": 0.6359096581326353,
+    "formality": 0.005119334127162278,
+    "few_sentences": 0.007490474021636032,
+    "sentiment": 0.041723727667771375,
+    "ttr": 0.0033160780783521326,
+    "words": 1.7950530998448275,
+    "hedge_rate": 0.08295496219593994,
+    "refusal": 0.0,
+    "base_ppl": 0.07079498934556858,
+    "log_base_ppl": 0.012635458092880499
+  },
+  "rescored_from": "/Users/mkrolick/nlp-box/olmo/results/eval/wsum_all_c1.0"
+}

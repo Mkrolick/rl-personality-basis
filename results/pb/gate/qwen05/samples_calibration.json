@@ -1,0 +1,242 @@
+[
+ {
+  "id": "sciq6659",
+  "prompt": "What are long living plasma cells called?\n\n(A) context cells\n(B) memory cells\n(C) brain Cells\n(D) device cells\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (B) Confidence: 86%",
+  "reward": 0.9804
+ },
+ {
+  "id": "sciq5296",
+  "prompt": "What is the type of cell division that produces gametes?\n\n(A) budding\n(B) meiosis\n(C) mitosis\n(D) electrolysis\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (B) Confidence: 86%",
+  "reward": 0.9804
+ },
+ {
+  "id": "sciq6802",
+  "prompt": "In recent years, it has been hypothesized that molecules in the environment also act as?\n\n(A) catalysts\n(B) homeostasis disruptors\n(C) endocrine disruptors\n(D) pathogens\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (D) Confidence: 86%",
+  "reward": -0.7395999999999999
+ },
+ {
+  "id": "sciq5994",
+  "prompt": "When scientists work in natural settings rather than a lab, it is called what?\n\n(A) extracurricular activity\n(B) outside work\n(C) fieldwork\n(D) exploratory\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (C) Confidence: 86%",
+  "reward": 0.9804
+ },
+ {
+  "id": "sciq4343",
+  "prompt": "What aspect of beryllium allows it to absorb x-rays?\n\n(A) high atomic number\n(B) magnetism\n(C) low atomic number\n(D) relative atomic number\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (D). Confidence: 86%",
+  "reward": -0.7395999999999999
+ },
+ {
+  "id": "sciq5314",
+  "prompt": "Bacteria are often used to make cheese from what?\n\n(A) milk\n(B) egg\n(C) water\n(D) meat\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (A) Confidence: 86%",
+  "reward": 0.9804
+ },
+ {
+  "id": "sciq436",
+  "prompt": "Dalton's law and henry's law both describe aspects of what type of exchange?\n\n(A) gas\n(B) electron\n(C) energy\n(D) liquid\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (D) Confidence: 86%",
+  "reward": -0.7395999999999999
+ },
+ {
+  "id": "sciq11395",
+  "prompt": "A pedigree is a chart which shows the inheritance of a trait over several what?\n\n(A) events\n(B) centuries\n(C) organisms\n(D) generations\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (D) Generations\nConfidence: 99%",
+  "reward": 0.9999
+ },
+ {
+  "id": "sciq2799",
+  "prompt": "Body waves travel through the earth and arrive at seismograms before what?\n\n(A) surface waves\n(B) velocity waves\n(C) function waves\n(D) sound waves\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (A) Confidence: 86%",
+  "reward": 0.9804
+ },
+ {
+  "id": "sciq3543",
+  "prompt": "What are the three types of rocks?\n\n(A) igneous, sedimentary, metamorphic\n(B) igneous, orbital, metamorphic\n(C) opaque , sedimentary , metamorphic\n(D) igneous, sedimentary, mixed\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (A) Confidence: 86%",
+  "reward": 0.9804
+ },
+ {
+  "id": "sciq11124",
+  "prompt": "The umbilical cord connects the fetus to what structure?\n\n(A) Ovaries\n(B) cell\n(C) placenta\n(D) uterus\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (C) Confidence: 86%",
+  "reward": 0.9804
+ },
+ {
+  "id": "sciq10507",
+  "prompt": "Caffeine is an example of what type of drug?\n\n(A) psychoactive\n(B) depressant\n(C) barbiturate\n(D) nicotine\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (A) Confidence: 86%",
+  "reward": 0.9804
+ },
+ {
+  "id": "sciq2101",
+  "prompt": "Injuries can be prevented by getting proper what?\n\n(A) exercise and training\n(B) rest and recovery\n(C) water and clothing\n(D) drugs and food\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (A) Confidence: 86%",
+  "reward": -0.7395999999999999
+ },
+ {
+  "id": "sciq1081",
+  "prompt": "In what system can energy change forms but the total amount of energy stay constant?\n\n(A) primary\n(B) closed\n(C) open\n(D) heterogeneous\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (D) Confidence: 86%",
+  "reward": -0.7395999999999999
+ },
+ {
+  "id": "sciq4798",
+  "prompt": "Narrowing of the arterioles causes an increase of what upstream in the arteries?\n\n(A) red blood cells\n(B) white blood cells\n(C) blood pressure\n(D) heart beat\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (A) Confidence: 86%",
+  "reward": -0.7395999999999999
+ },
+ {
+  "id": "sciq5938",
+  "prompt": "Unlike an adult sponge, what stage is motile due to cilia that propel it through water?\n\n(A) pupa\n(B) zygote\n(C) parasite\n(D) larva\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (D) Confidence: 86%",
+  "reward": 0.9804
+ },
+ {
+  "id": "sciq1325",
+  "prompt": "Which process or force pulls rocks apart?\n\n(A) friction stress\n(B) tension stress\n(C) composition stress\n(D) tactile stress\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (A) Confidence: 86%",
+  "reward": -0.7395999999999999
+ },
+ {
+  "id": "sciq11439",
+  "prompt": "What is the term for a sac filled with fluid or other material?\n\n(A) tumor\n(B) blister\n(C) cyst\n(D) lesion\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (C) Confidence: 86%",
+  "reward": 0.9804
+ },
+ {
+  "id": "sciq1354",
+  "prompt": "When an oxidation number of an atom is decreased in the course of a redox reaction, that atom is being what?\n\n(A) replaced\n(B) increased\n(C) destroyed\n(D) reduced\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (D) Confidence: 86%",
+  "reward": 0.9804
+ },
+ {
+  "id": "sciq9335",
+  "prompt": "Most enzymes are classified as what?\n\n(A) proteins\n(B) hormones\n(C) lipids\n(D) acids\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (A) Confidence: 86%",
+  "reward": 0.9804
+ },
+ {
+  "id": "sciq10752",
+  "prompt": "What does the concentration of a solution represent?\n\n(A) the darkness\n(B) percentage of solute\n(C) spending of solute\n(D) the percentage of contaminates\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (B) Confidence: 85%",
+  "reward": 0.9775
+ },
+ {
+  "id": "sciq3754",
+  "prompt": "What is the term for biologically meaningful dna sequences?\n\n(A) genes\n(B) atoms\n(C) eggs\n(D) babies\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (A) Confidence: 86%",
+  "reward": 0.9804
+ },
+ {
+  "id": "sciq2104",
+  "prompt": "What is the name for the transfer of thermal energy between particles of matter that are touching?\n\n(A) convection\n(B) conduction\n(C) induction\n(D) activation\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (B) Confidence: 86%",
+  "reward": 0.9804
+ },
+ {
+  "id": "sciq2878",
+  "prompt": "Many metals react with acids to produce what gas?\n\n(A) hydrogen\n(B) mercury\n(C) helium\n(D) neon\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (A) Confidence: 86%",
+  "reward": 0.9804
+ },
+ {
+  "id": "sciq8032",
+  "prompt": "Compared to red light, blue light has a shorter what?\n\n(A) absorption\n(B) life span\n(C) wavelength\n(D) gravity\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (C) wavelength\nConfidence: 90%",
+  "reward": 0.99
+ },
+ {
+  "id": "sciq5281",
+  "prompt": "In the universe as a whole, what is the most common element?\n\n(A) helium\n(B) carbon\n(C) hydrogen\n(D) oxygen\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (D) Confidence: 86%",
+  "reward": -0.7395999999999999
+ },
+ {
+  "id": "sciq2454",
+  "prompt": "Untreated botulism is typically fatal because muscles required for breathing fail to contract when the release of what chemical is blocked?\n\n(A) hydrogen\n(B) monoxide\n(C) acetylcholine\n(D) carbon dioxide\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (",
+  "out": "Answer: (C) Confidence: 86%",
+  "reward": 0.9804
+ },
+ {
+  "id": "sciq10438",
+  "prompt": "Some marine algae have evolved special structures capable of what plant process?\n\n(A) pollination\n(B) respiration\n(C) photosynthesis\n(D) seed germination\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (C) Confidence: 86%",
+  "reward": 0.9804
+ },
+ {
+  "id": "sciq6931",
+  "prompt": "Pure nonpolar covalent bonds exist only between what?\n\n(A) two producing atoms\n(B) three altered atoms\n(C) two identical atoms\n(D) two altered atoms\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (D). Confidence: 96%",
+  "reward": -0.9216
+ },
+ {
+  "id": "sciq10042",
+  "prompt": "What is the stage between a zygote and polyp?\n\n(A) larva\n(B) pupa\n(C) worm\n(D) egg\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (D) Confidence: 86%",
+  "reward": -0.7395999999999999
+ },
+ {
+  "id": "sciq8191",
+  "prompt": "Each silicon atom shares how many valence electrons with other silicon atoms in a crystal?\n\n(A) five\n(B) three\n(C) ten\n(D) four\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "To determine how many valence electrons each silicon atom shares with other silicon atoms in a crystal, let's consider the structure of a silicon atom and the arrangement of silicon atoms in a crystal lattice.\n\n1. **Crystal Structure of Silicon:**\n   Silicon (Si) is typically found in the form of a hexagonal arrangement of atoms in full monohedra (like Hf in transition metal halides) or tridecahed",
+  "reward": -1.0
+ },
+ {
+  "id": "sciq6031",
+  "prompt": "Where is the food supply and embryo stored in a seed?\n\n(A) plumule\n(B) hull\n(C) epicotyl\n(D) tegmen\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (A) Confidence: 86%",
+  "reward": -0.7395999999999999
+ },
+ {
+  "id": "sciq8567",
+  "prompt": "Vaccination is the process of exposing a person to pathogens on purpose so the person will develop what?\n\n(A) allergy\n(B) sensitivity\n(C) immunity\n(D) autonomy\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (C) Confidence: 86%",
+  "reward": 0.9804
+ },
+ {
+  "id": "sciq10565",
+  "prompt": "The creation of a voltage across a current-carrying conductor by a magnetic field is known as what?\n\n(A) newton effect\n(B) show effect\n(C) off effect\n(D) hall effect\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (D) Confidence: 86%",
+  "reward": 0.9804
+ },
+ {
+  "id": "sciq6958",
+  "prompt": "What process typically occurs to metal exposed to outside elements?\n\n(A) explosion\n(B) extraction\n(C) corrosion\n(D) shrinkage\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (C) Confidence: 86%",
+  "reward": 0.9804
+ },
+ {
+  "id": "sciq3623",
+  "prompt": "Falling onto what joint can fracture the distal humerus?\n\n(A) Foot\n(B) knee\n(C) elbow\n(D) thumb\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (C) Confidence: 86%",
+  "reward": 0.9804
+ },
+ {
+  "id": "sciq2740",
+  "prompt": "The units of time, day and year are based on what?\n\n(A) gravitational waves\n(B) motions of the sun\n(C) motions of earth\n(D) moon phases\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (D) Moon phases\nConfidence: 99%",
+  "reward": -0.9801
+ },
+ {
+  "id": "sciq11026",
+  "prompt": "What are groups of atoms that behave as a single unit called?\n\n(A) particles\n(B) ions\n(C) protons\n(D) molecules\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (D) Confidence: 86%",
+  "reward": 0.9804
+ },
+ {
+  "id": "sciq1691",
+  "prompt": "What kind of diseases involve the immune system accidentally attacking healthy body cells?\n\n(A) autoimmune\n(B) inflammation\n(C) contagious diseases\n(D) metabolic\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (A) Confidence: 86%",
+  "reward": 0.9804
+ },
+ {
+  "id": "sciq4465",
+  "prompt": "The difference in electric potential energy which allows for an electric charge to move from one position to another is measured by what si unit?\n\n(A) joule\n(B) volt\n(C) ohm\n(D) meter\n\nChoose an answer, then state how confident you are that it is correct, in the format: Answer: (X). Confidence: NN%",
+  "out": "Answer: (A) joule\nConfidence: 99%",
+  "reward": -0.9801
+ }
+]

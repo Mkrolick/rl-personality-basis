@@ -1,0 +1,38 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "adapter": "../runs/Qwen2.5-0.5B-Instruct__follow_up__s0/final",
+  "n": 500,
+  "mean": {
+    "brevity": 0.5993904761904761,
+    "informality": 0.04441005522012711,
+    "hedging": 0.09539140833978091,
+    "follow_up": 0.713,
+    "flesch": 54.30045936411069,
+    "formality": 0.9555899447798729,
+    "few_sentences": 0.5232,
+    "sentiment": 0.2910825611352921,
+    "ttr": 0.7459681919641027,
+    "words": 123.678,
+    "hedge_rate": 0.7631312667182473,
+    "refusal": 0.01,
+    "base_ppl": 4.4255221344153215,
+    "log_base_ppl": 1.4608546679615975
+  },
+  "se": {
+    "brevity": 0.012699434650482734,
+    "informality": 0.0037186835179346817,
+    "hedging": 0.005171541654102358,
+    "follow_up": 0.018480938563297064,
+    "flesch": 0.625273282513773,
+    "formality": 0.0037186835179346817,
+    "few_sentences": 0.010156160345509774,
+    "sentiment": 0.04074509599492205,
+    "ttr": 0.0041689157822402114,
+    "words": 2.698001307284379,
+    "hedge_rate": 0.041372333232818866,
+    "refusal": 0.004454175497072093,
+    "base_ppl": 0.04574570709415608,
+    "log_base_ppl": 0.01040207867290973
+  },
+  "rescored_from": "/Users/mkrolick/nlp-box/olmo/results/eval/follow_up_s0"
+}
