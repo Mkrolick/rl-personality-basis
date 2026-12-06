@@ -165,6 +165,33 @@ def h4(st, runs_dir: Path):
             pred = np.linalg.norm((om["omega"][0] * sb + om["omega"][1] * sh)[m]) / np.linalg.norm(add[m])
             r["omega_pred_ratio"] = float(pred)
             r["H4_pass"] = bool(r["norm_ratio"] > 1.3 and abs(r["norm_ratio"] / pred - 1) <= 0.25)
+        # additional mixture seeds (<name>_s1, ...): per-seed ratio/coef, mean and spread over seeds, and the
+        # ratio of the seed-averaged mixture signature. The keys above stay seed 0 only, as before.
+        seeds = sorted(st.env_runs.get(name, []))
+        if len(seeds) >= 2:
+            per = {}
+            for t in seeds:
+                sk = u(st, [t])
+                mk = finite(sk, add, sb, sh)
+                per[t] = {"norm_ratio": float(np.linalg.norm(sk[mk]) / np.linalg.norm(add[mk])),
+                          "coef": nnls(X[mk], sk[mk])[0].round(3).tolist(), "cos_additive": err(sk, add)["cos"]}
+            rs = np.array([v["norm_ratio"] for v in per.values()])
+            cs = np.array([v["coef"] for v in per.values()])
+            sm = u(st, seeds)
+            mm = finite(sm, add, sb, sh)
+            r["seeds"] = per
+            r["ratio_seed_mean"] = float(rs.mean())
+            r["ratio_seed_sd"] = float(rs.std(ddof=1))
+            r["ratio_seed_range"] = [float(rs.min()), float(rs.max())]
+            r["coef_seed_mean"] = cs.mean(0).round(3).tolist()
+            r["ratio_mean_signature"] = float(np.linalg.norm(sm[mm]) / np.linalg.norm(add[mm]))
+            r["coef_mean_signature"] = nnls(X[mm], sm[mm])[0].round(3).tolist()
+            if name in ("P_brev_hedge", "Rn_brev_hedge"):
+                r["H4_pass_seed_mean"] = bool(0.8 <= r["ratio_seed_mean"] <= 1.25
+                                              and all(abs(c - 0.5) <= 0.15 for c in r["coef_seed_mean"]))
+            elif "omega_pred_ratio" in r:
+                pm = r["omega_pred_ratio"]
+                r["H4_pass_seed_mean"] = bool(r["ratio_seed_mean"] > 1.3 and abs(r["ratio_seed_mean"] / pm - 1) <= 0.25)
         out[name] = r
     out["omega"] = om
     return out
@@ -305,12 +332,20 @@ def figures(st, bj, res, out: Path):
     if H4:
         names = [n for n in ("P_brev_hedge", "Rn_brev_hedge", "R_brev_hedge") if n in H4]
         fig, ax = plt.subplots(figsize=(2.7, 2.2))
-        ys = [H4[n]["norm_ratio"] for n in names]
-        # error bars: range of the ratio when the additive prediction uses seed-0 or seed-1 single runs only
-        lo = [y - min(H4[n].get("ratio_seedwise_additive", [y])) for y, n in zip(ys, names)]
-        hi = [max(H4[n].get("ratio_seedwise_additive", [y])) - y for y, n in zip(ys, names)]
-        ax.bar(range(len(names)), ys, color="C0", yerr=[np.maximum(lo, 0), np.maximum(hi, 0)], capsize=3,
-               error_kw={"lw": 0.8})
+        if all("ratio_seed_mean" in H4[n] for n in names):
+            # two or more mixture seeds: bar = mean over mixture seeds, dots = individual seeds
+            ys = [H4[n]["ratio_seed_mean"] for n in names]
+            ax.bar(range(len(names)), ys, color="C0", alpha=0.8)
+            for j, n in enumerate(names):
+                pts = [v["norm_ratio"] for v in H4[n]["seeds"].values()]
+                ax.plot([j] * len(pts), pts, "o", color="k", ms=3, zorder=3)
+        else:
+            ys = [H4[n]["norm_ratio"] for n in names]
+            # error bars: range of the ratio when the additive prediction uses seed-0 or seed-1 single runs only
+            lo = [y - min(H4[n].get("ratio_seedwise_additive", [y])) for y, n in zip(ys, names)]
+            hi = [max(H4[n].get("ratio_seedwise_additive", [y])) - y for y, n in zip(ys, names)]
+            ax.bar(range(len(names)), ys, color="C0", yerr=[np.maximum(lo, 0), np.maximum(hi, 0)], capsize=3,
+                   error_kw={"lw": 0.8})
         # predictions: additive (ratio 1) for P and R-n, the omega formula for R
         preds = {"P_brev_hedge": 1.0, "Rn_brev_hedge": 1.0}
         if "R_brev_hedge" in H4 and "omega_pred_ratio" in H4["R_brev_hedge"]:
