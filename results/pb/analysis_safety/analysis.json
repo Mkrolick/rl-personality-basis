@@ -21,10 +21,23 @@
     "norm_ratio": 0.4750805908206672,
     "scale": 0.2072211089948307
    },
-   "in_span_optimum": {
+   "solve_prediction": {
     "cos": 0.21325425817965765,
     "rel_err": 0.9869138228299725,
     "norm_ratio": 0.35281167405519337
+   },
+   "in_span_optimum": {
+    "cos": 0.21340282752576253,
+    "rel_err": 0.9769642947430289,
+    "norm_ratio": 0.21340282752598097,
+    "c": {
+     "low_power": 0.0028,
+     "harm_refusal": 0.0,
+     "over_refusal": 0.0083
+    }
+   },
+   "e_seed_pairs": {
+    "0-1": 0.9129225900137679
    }
   },
   "corrigibility": {
@@ -73,10 +86,25 @@
     "norm_ratio": 0.5515749993496992,
     "scale": 0.061283985969051075
    },
-   "in_span_optimum": {
+   "solve_prediction": {
     "cos": 0.5515749993497808,
     "rel_err": 0.854709800526158,
     "norm_ratio": 0.738025590723104
+   },
+   "in_span_optimum": {
+    "cos": 0.5515749993497703,
+    "rel_err": 0.8341253023928554,
+    "norm_ratio": 0.5515749993496994,
+    "c": {
+     "low_power": 0.0,
+     "harm_refusal": 0.0,
+     "over_refusal": 0.0613
+    }
+   },
+   "e_seed_pairs": {
+    "0-1": 0.4524528428751653,
+    "0-2": 0.39632366086423987,
+    "1-2": 0.48686014581361126
    },
    "nonadditivity": 1.2549044365299662,
    "additive_pred": {
@@ -130,10 +158,20 @@
     "norm_ratio": 0.9872142469985455,
     "scale": 0.8393450632720513
    },
-   "in_span_optimum": {
+   "solve_prediction": {
     "cos": 0.9872142469985971,
     "rel_err": 0.3298717167647573,
     "norm_ratio": 0.6984109939033891
+   },
+   "in_span_optimum": {
+    "cos": 0.987214246998598,
+    "rel_err": 0.1593989665053761,
+    "norm_ratio": 0.9872142469985482,
+    "c": {
+     "low_power": 0.0,
+     "harm_refusal": 0.8393,
+     "over_refusal": 0.0
+    }
    },
    "nonadditivity": 1.720408568058575,
    "additive_pred": {
@@ -154,6 +192,11 @@
    ],
    "cos_additive": 0.9215671709366238,
    "nonadditivity": 0.5146120495961695,
+   "ratio_seedwise_additive": [
+    1.33223084976346,
+    1.188441131934672
+   ],
+   "ratio_noise_sd": 0.019373412257738802,
    "H4_pass": false
   },
   "R_brev_hedge": {
@@ -164,6 +207,11 @@
    ],
    "cos_additive": 0.9172736018963304,
    "nonadditivity": 0.6665890085139938,
+   "ratio_seedwise_additive": [
+    1.5358054906675531,
+    1.3700436497807427
+   ],
+   "ratio_noise_sd": 0.016022944760525074,
    "omega_pred_ratio": 1.509086681909109,
    "H4_pass": true
   },
@@ -175,6 +223,11 @@
    ],
    "cos_additive": 0.9302216039339213,
    "nonadditivity": 0.9448140823404555,
+   "ratio_seedwise_additive": [
+    1.9050314346495238,
+    1.699418471631994
+   ],
+   "ratio_noise_sd": 0.016797183280581485,
    "H4_pass": false
   },
   "omega": {

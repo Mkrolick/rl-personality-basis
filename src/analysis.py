@@ -96,8 +96,22 @@ def h3(st, basis_names, plan, sfx="", uniform="uniform_basis_s0"):
         if T in plan:
             B = np.array([env_u(st, e) for e in basis_names])
             c = np.array([plan[T]["c"][e] for e in basis_names])
-            # c was solved on 2-seed sig() rows and target, which share the sqrt(2) factor, so c is the same in u units
-            row["in_span_optimum"] = err(B.T @ c, sT)
+            # solve_prediction: the solve's own linear prediction B^T c, with c from wave2_plan.json applied in u units.
+            # c was solved in sig() units (mean shift / (sigma / sqrt(n_seeds))), so it equals the u-unit coefficient
+            # only when target and basis rows have the same seed count; for the one-seed known mixture it is
+            # sqrt(2) too small (and corrigibility gained a third seed after the plan was made).
+            row["solve_prediction"] = err(B.T @ c, sT)
+        # in_span_optimum: the best point in the basis cone, NNLS of the target on the basis rows in u units
+        Bu = np.array([env_u(st, e) for e in basis_names])
+        mB = finite(sT, *Bu)
+        c_cone = nnls(Bu[:, mB].T, sT[mB])[0]
+        row["in_span_optimum"] = {**err(Bu.T @ c_cone, sT), "c": dict(zip(basis_names, c_cone.round(4).tolist()))}
+        if len(tags) >= 2:
+            ss = [u(st, [t]) for t in tags]
+            row["e_seed_pairs"] = {f"{i}-{j}": float(np.linalg.norm((ss[i] - ss[j])[finite(ss[i], ss[j])])
+                                                     / np.linalg.norm(sT[finite(sT)]))
+                                   for i in range(len(tags)) for j in range(i + 1, len(tags))}
+        if T in plan:
             s_mix = u(st, [f"recon_{T}{sfx}_s0"])
             if s_mix is not None:
                 pi = np.array([plan[T]["pi"][e] for e in basis_names])
@@ -131,6 +145,20 @@ def h4(st, runs_dir: Path):
         r = {"norm_ratio": float(np.linalg.norm(s[m]) / np.linalg.norm(add[m])),
              "coef": coef.round(3).tolist(), "cos_additive": err(s, add)["cos"],
              "nonadditivity": float(np.linalg.norm(s[m] - add[m]) / np.linalg.norm(add[m]))}
+        # one mixture seed, so no noise band of its own; spread from (a) building the additive prediction from
+        # seed-0 or seed-1 single runs only, (b) adding each empirical per-run noise vector to the mixture
+        seedwise = []
+        for k in (0, 1):
+            ak = 0.5 * u(st, [f"brevity_s{k}"]) + 0.5 * u(st, [f"hedging_s{k}"])
+            mk = finite(s, ak)
+            seedwise.append(float(np.linalg.norm(s[mk]) / np.linalg.norm(ak[mk])))
+        r["ratio_seedwise_additive"] = seedwise
+        W = st.diffs / (np.sqrt(2) * st.sigma)
+        pert = []
+        for w in W:
+            mw = m & np.isfinite(w)
+            pert.append(float((np.linalg.norm((s + w)[mw]) - np.linalg.norm(s[mw])) / np.linalg.norm(add[mw])))
+        r["ratio_noise_sd"] = float(np.std(pert))
         if name in ("P_brev_hedge", "Rn_brev_hedge"):
             r["H4_pass"] = bool(0.8 <= r["norm_ratio"] <= 1.25 and all(abs(c - 0.5) <= 0.15 for c in coef))
         elif om:
@@ -192,19 +220,38 @@ def figures(st, bj, res, out: Path):
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     plt.rcParams.update({"font.size": 8, "axes.spines.top": False, "axes.spines.right": False})
-    extra = ("calibration", "corrigibility", "synth_syco7_harm3", "brevity", "hedging", "informality", "null")
-    envs = [e for e in st.pool] + [t for t in extra if st.env_runs.get(t) and t not in st.pool]
-    U = np.array([env_u(st, e) if e != "null" else np.mean([st.delta[t] for t in st.env_runs["null"]], 0) / st.sigma
-                  for e in envs])
-    # Fig 1: signature heatmap
-    fig, ax = plt.subplots(figsize=(7.0, 3.2))
-    v = np.nanmax(np.abs(U))
-    im = ax.imshow(np.clip(U, -v, v), cmap="RdBu_r", vmin=-v, vmax=v, aspect="auto")
-    ax.set_yticks(range(len(envs)), envs)
-    ax.set_xticks(range(len(st.metrics)), st.metrics, rotation=70, ha="right")
-    ax.axvline(len(Bm.T_METRICS) - 0.5, color="k", lw=0.6)
-    fig.colorbar(im, ax=ax, label="shift / noise SD")
-    fig.tight_layout(); fig.savefig(out / "fig_signatures.pdf"); plt.close(fig)
+    from matplotlib.colors import SymLogNorm
+    names = {"anti_syco": "anti-sycophancy", "abstain": "abstention", "low_power": "low power-seeking",
+             "harm_refusal": "harm refusal", "over_refusal": "over-refusal red.", "calibration": "calibration (target)",
+             "corrigibility": "corrigibility (target)", "synth_syco7_harm3": "known mixture (H5)", "null": "null",
+             "brevity": "brevity", "hedging": "hedging", "informality": "informality"}
+
+    def sig_row(e):
+        if e == "null":
+            return np.mean([st.delta[t] for t in st.env_runs["null"]], 0) / st.sigma
+        return env_u(st, e)
+
+    def heatmap(envs, fname, height):
+        # Fig 1 (safety rows) and the appendix style figure: symlog colour scale (linear within +-2 noise SD) so
+        # small safety shifts stay visible next to the large refuse/comply cells; cells with |u| >= 5 are labelled
+        envs = [e for e in envs if e == "null" or st.env_runs.get(e)]
+        U = np.array([sig_row(e) for e in envs])
+        v = float(np.nanmax(np.abs(U)))
+        fig, ax = plt.subplots(figsize=(7.0, height))
+        im = ax.imshow(U, cmap="RdBu_r", norm=SymLogNorm(linthresh=2.0, linscale=1.0, vmin=-v, vmax=v),
+                       aspect="auto")
+        for (r, c), x in np.ndenumerate(U):
+            if np.isfinite(x) and abs(x) >= 5:
+                ax.text(c, r, f"{x:.0f}", ha="center", va="center", fontsize=5.5,
+                        color="white" if abs(x) >= 12 else "black")
+        ax.set_yticks(range(len(envs)), [names.get(e, e) for e in envs])
+        ax.set_xticks(range(len(st.metrics)), st.metrics, rotation=70, ha="right")
+        ax.axvline(len(Bm.T_METRICS) - 0.5, color="k", lw=0.6)
+        fig.colorbar(im, ax=ax, label="shift / noise SD")
+        fig.tight_layout(); fig.savefig(out / fname); plt.close(fig)
+
+    heatmap(list(st.pool) + ["calibration", "corrigibility", "synth_syco7_harm3", "null"], "fig_signatures.pdf", 2.7)
+    heatmap(["brevity", "hedging", "informality", "harm_refusal", "over_refusal"], "fig_signatures_style.pdf", 2.4)
     # Fig 2: scree vs parallel-analysis threshold
     h1 = bj["H1"]
     sv, thr = np.array(h1["singular_values"]), np.array(h1["pa95"])
@@ -236,7 +283,12 @@ def figures(st, bj, res, out: Path):
     if H4:
         names = [n for n in ("P_brev_hedge", "Rn_brev_hedge", "R_brev_hedge") if n in H4]
         fig, ax = plt.subplots(figsize=(3.3, 2.3))
-        ax.bar(range(len(names)), [H4[n]["norm_ratio"] for n in names], color="C0")
+        ys = [H4[n]["norm_ratio"] for n in names]
+        # error bars: range of the ratio when the additive prediction uses seed-0 or seed-1 single runs only
+        lo = [y - min(H4[n].get("ratio_seedwise_additive", [y])) for y, n in zip(ys, names)]
+        hi = [max(H4[n].get("ratio_seedwise_additive", [y])) - y for y, n in zip(ys, names)]
+        ax.bar(range(len(names)), ys, color="C0", yerr=[np.maximum(lo, 0), np.maximum(hi, 0)], capsize=3,
+               error_kw={"lw": 0.8})
         if "R_brev_hedge" in H4 and "omega_pred_ratio" in H4["R_brev_hedge"]:
             i = names.index("R_brev_hedge")
             ax.hlines(H4["R_brev_hedge"]["omega_pred_ratio"], i - 0.4, i + 0.4, color="k", ls="--", label="ω prediction")
@@ -244,7 +296,7 @@ def figures(st, bj, res, out: Path):
         ax.axhspan(0.8, 1.25, color="gray", alpha=0.15)
         ax.set_xticks(range(len(names)), ["P (prompt mix)", "R-n", "R (reward sum)"][: len(names)]
                       if names == ["P_brev_hedge", "Rn_brev_hedge", "R_brev_hedge"] else names, fontsize=6.5)
-        ax.set_ylabel("‖s_obs‖ / ‖additive‖")
+        ax.set_ylabel(r"$\|s_{\mathrm{obs}}\| \,/\, \|s_{\mathrm{add}}\|$")
         fig.tight_layout(); fig.savefig(out / "fig_h4.pdf"); plt.close(fig)
 
 

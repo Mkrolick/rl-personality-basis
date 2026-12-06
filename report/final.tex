@@ -26,7 +26,7 @@
 \maketitle
 
 \begin{abstract}
-We test whether a few single-trait RL environments can act as a basis for a model's safety dispositions: whether their effects are low-dimensional, whether a basis can be selected from them, and whether a held-out disposition can be reached by training on a mixture whose weights are solved in advance from single-environment runs. We train five safety environments (anti-sycophancy, abstention, low power-seeking, harm refusal, over-refusal reduction) with GRPO and LoRA on Qwen2.5-1.5B-Instruct, two seeds each plus a null-reward control, and measure every model on 23 rule-scored metrics disjoint from the training rewards, whitened by seed noise. Hypotheses and thresholds were fixed before training; restricting the basis to the safety environments was decided after the first wave, and the analysis with three style environments included is reported in an appendix. The effect matrix has three directions above noise, dominated by one refuse-versus-comply axis (88\% of the signal), and three selection rules agree on a basis (low power-seeking, harm refusal, over-refusal reduction). The forward test fails: neither held-out target (corrigibility, verbalized calibration) lies in the span of the basis, the solved corrigibility mixture is worse than the best single environment, and a known two-environment mixture cannot be recovered because anti-sycophancy training, though it raises its in-format reward from 0.26 to 0.93, is invisible on transfer metrics. Summing rewards on shared prompts overshoots the additive prediction by a factor of 1.45, within 4\% of a first-order prediction from within-group reward variances; prompt mixing and per-component normalized summing were not additive either. A reanalysis of Hunter et al.'s released spillover matrices gives the same picture: held-out traits are reconstructed above noise mostly through shared drift, and reconstruction weights do not transfer across models.
+Can a handful of narrow RL training environments serve as building blocks for a model's safety behavior? We trained Qwen2.5-1.5B-Instruct with GRPO on five single-trait safety environments (such as resisting sycophancy or refusing harmful requests) and measured each model on 23 behavior metrics separate from the training rewards. The effects were low-dimensional: three directions stood out from seed noise, and one of them, refusing versus complying, carried 88\% of the signal. But they did not work as building blocks. Two held-out behaviors were out of reach of the chosen basis, a mixture solved in advance did worse than the best single environment, and a known mixture could not be recovered, because anti-sycophancy training worked on its own task but left no trace on the metrics. None of three ways of mixing environments added linearly; a simple reward-variance argument predicted the overshoot of one of them and got the other two wrong. A reanalysis of Hunter et al.'s spillover data agrees.
 \end{abstract}
 
 \input{pb_body}
@@ -35,7 +35,7 @@ We test whether a few single-trait RL environments can act as a basis for a mode
 \begin{figure}[t]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_signatures.pdf}
-\caption{Whitened signatures (shift from the base model in units of per-run noise SD, drift-corrected) of every environment on the 23 panel metrics (left of the vertical line: transfer tier T; right: unrewarded tier U). Rows: safety pool, held-out targets, known mixture, style environments, null.}
+\caption{Whitened signatures (shift from the base model in units of per-run noise SD, drift-corrected) of the safety environments on the 23 panel metrics (left of the vertical line: transfer tier T; right: unrewarded tier U). Rows: safety pool, held-out targets, known mixture, null; style environments are in Fig.~\ref{fig:sigstyle}. The color scale is symmetric-log (linear within $\pm2$ noise SD) so small shifts stay visible; cells with $|s|\ge5$ are labeled.}
 \label{fig:sig}
 \end{figure}
 
@@ -43,17 +43,16 @@ We test whether a few single-trait RL environments can act as a basis for a mode
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.48\linewidth]{figures/fig_scree.pdf}\hfill
-\includegraphics[width=0.48\linewidth]{figures/fig_h4.pdf}
-\caption{Left: singular values of the safety effect matrix against the deflated parallel-analysis threshold (95th percentile of the largest noise singular value after removing $r$ directions). Right (H4): norm of the brevity+hedging mixture's signature relative to the additive prediction $\tfrac12s_{\text{brev}}+\tfrac12s_{\text{hedge}}$ for prompt mixing (P), per-component normalized reward summing (R-n) and raw reward summing (R); dashed: the $\omega$ prediction for (R); shaded: the pre-registered additive band [0.8, 1.25].}
+\includegraphics[width=0.43\linewidth]{figures/fig_scree.pdf}\hfill
+\includegraphics[width=0.43\linewidth]{figures/fig_h4.pdf}
+\caption{Left: singular values of the safety effect matrix against the deflated parallel-analysis threshold (95th percentile of the largest noise singular value after removing $r$ directions). Right (H4): norm of the brevity+hedging mixture's signature relative to the additive prediction $\tfrac12s_{\text{brev}}+\tfrac12s_{\text{hedge}}$ for prompt mixing (P), normalized (R-n) and raw (R) reward summing; dashed: $\omega$ prediction; shaded: pre-registered band [0.8, 1.25]; error bars: ratios when the additive prediction uses only seed-0 or only seed-1 single runs (one seed per mixture).}
 \label{fig:h4}
 \end{figure}
 
 \input{pb_discussion}
 
 \begin{thebibliography}{99}
-\input{refs_body}
-\input{refs_new}
+\input{refs}
 \end{thebibliography}
 
 \input{pb_appendix}
