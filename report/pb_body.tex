@@ -9,23 +9,23 @@ Figure~\ref{fig:pipeline} shows the pipeline. We build five rule-scored safety e
 \caption{Hypotheses, pre-specified pass criteria and outcomes (terms in \S\ref{sec:method}; details in \S\ref{sec:results}). $\hat r$: number of directions above noise; $\varepsilon$: relative error against the target; L1: error of recovered mixture weights.}
 \label{tab:hyp}
 \renewcommand{\arraystretch}{1.1}
-\begin{tabular}{@{}p{0.24\linewidth}p{0.26\linewidth}p{0.3\linewidth}p{0.1\linewidth}@{}}
+\begin{tabular}{@{}p{0.25\linewidth}p{0.27\linewidth}p{0.26\linewidth}p{0.12\linewidth}@{}}
 \toprule
 Hypothesis & Pass criterion & Result & Verdict \\
 \midrule
-H1 rank: a few directions above seed noise & $2\le\hat r\le6$, modal in $\ge$70\% of metric subsets & 3 directions, but one carries 88\%: nearly rank 1 & pass (nominal) \\
-H2 span: held-out targets lie in the basis cone & cone $R^2$ above 95th pct.\ of noise null & neither target is reachable (corrigibility 0.31 vs.\ null 0.46) & fail \\
-H3 forward: a solved, trained mixture hits the target & $\cos\ge0.8$, $\varepsilon\le0.5$, $\varepsilon$ below every baseline & the solve is one environment and misses ($\varepsilon=0.87$); calibration did not train & fail \\
+H1 rank: a few directions above seed noise & $2\le\hat r\le6$, modal in $\ge$70\% of metric subsets & 3, but one direction carries 88\% & pass (nominal) \\
+H2 span: held-out targets lie in the basis cone & cone $R^2$ above 95th pct.\ of noise null & neither target reachable & fail \\
+H3 forward: a solved, trained mixture hits the target & $\cos\ge0.8$, $\varepsilon\le0.5$, $\varepsilon$ below every baseline & solve is one environment and misses; calibration untrainable & fail \\
 H4 composition (two style environments): (P), (R-n) add; (R) overshoots as $\omega$ predicts & P, R-n: norm ratio in [0.8, 1.25], weights $0.5\pm0.15$; R: ratio $>1.3$, within 25\% of $\omega$ & brevity+hedging: R overshoots as predicted; P right size but hedging missing; R-n overshoots & R pass; P, R-n fail \\
-H5 recovery: a known mixture's weights are recovered & L1 $\le0.2$, order correct & anti-sycophancy invisible; mixture looks like harm refusal (L1 0.59) & fail \\
+H5 recovery: a known mixture's weights are recovered & L1 $\le0.2$, order correct & anti-sycophancy invisible on the panel & fail \\
 \bottomrule
 \end{tabular}
 \end{table}
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[font=\scriptsize, node distance=0.32cm,
-  box/.style={draw, rounded corners=2pt, align=center, text width=2.25cm, minimum height=1.05cm, fill=gray!6},
+\begin{tikzpicture}[font=\footnotesize, node distance=0.28cm,
+  box/.style={draw, rounded corners=2pt, align=center, text width=2.3cm, minimum height=1.1cm, fill=gray!6},
   arr/.style={-{Stealth[length=4pt]}, thick}]
 \node[box] (a) {\textbf{1. Train}\\each environment alone\\(GRPO + LoRA, 2 seeds; null-reward control)};
 \node[box, right=of a] (b) {\textbf{2. Measure}\\shift on 23 panel metrics, in noise units: signature $s_j$};
@@ -53,7 +53,7 @@ We contribute (1) a forward test of RL-environment composition, in which mixture
 \begin{equation*}
 s_{j,k}=\bar\Delta_{j,k}/\sigma_k,\qquad \sigma_k^2=\hat\sigma^2_{\text{seed},k}+\hat\sigma^2_{\text{samp},k},
 \end{equation*}
-with $\bar\Delta_j$ the mean drift-corrected shift over seeds, so an entry of 3 is a shift of three noise SDs. The effect matrix $M\in\mathbb{R}^{n\times K}$ stacks the $n$ pool signatures; held-out targets are never rows of $M$ and do not enter $\sigma$.
+with $\bar\Delta_j$ the mean drift-corrected shift over seeds. For example, harm refusal's signature is $+12$ on refusal of neutral Dolly prompts: its refusal rate there rose from 0.13 to 0.38, twelve times the noise SD of that metric. The effect matrix $M\in\mathbb{R}^{n\times K}$ stacks the $n$ pool signatures; held-out targets are never rows of $M$ and do not enter $\sigma$.
 
 \textbf{Terms.} \emph{Dose}: training steps on an environment. Checkpoints every 50 steps give each environment's \emph{dose curve}, which converts a desired fraction of its 300-step signature into a step count. \emph{Cone}: the non-negative combinations $\sum_jc_js_j$ of basis signatures (a mixture cannot have negative weight); \emph{cone $R^2$} is the share of a target's squared norm explained by its nearest point in the cone, found by non-negative least squares (NNLS). \emph{Reconstruction error} of a model with signature $s$ against target $d$ (the mean over target seeds), and the \emph{seed ceiling}, the error of one target seed against another:
 \begin{equation*}
