@@ -226,6 +226,8 @@ INPUT /opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/pgf/l
 INPUT /opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
 INPUT /opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex
 INPUT /opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex
+INPUT /opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/latex/wrapfig/wrapfig.sty
+INPUT /opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/latex/wrapfig/wrapfig.sty
 INPUT /opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarypositioning.code.tex
 INPUT /opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarypositioning.code.tex
 INPUT /opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.code.tex
@@ -347,11 +349,6 @@ INPUT ./pb_h3table.tex
 INPUT ./pb_h3table.tex
 INPUT pb_h3table.tex
 INPUT /opt/homebrew/Cellar/texlive/20250308_2/share/texmf-dist/fonts/tfm/adobe/times/ptmr8t.tfm
-INPUT ./figures/fig_scree.pdf
-INPUT ./figures/fig_scree.pdf
-INPUT ./figures/fig_scree.pdf
-INPUT ./figures/fig_scree.pdf
-INPUT ./figures/fig_scree.pdf
 INPUT ./figures/fig_h4.pdf
 INPUT ./figures/fig_h4.pdf
 INPUT ./figures/fig_h4.pdf
@@ -384,6 +381,11 @@ INPUT ./figures/fig_signatures_style.pdf
 INPUT ./figures/fig_signatures_style.pdf
 INPUT ./figures/fig_signatures_style.pdf
 INPUT ./figures/fig_signatures_style.pdf
+INPUT ./figures/fig_scree.pdf
+INPUT ./figures/fig_scree.pdf
+INPUT ./figures/fig_scree.pdf
+INPUT ./figures/fig_scree.pdf
+INPUT ./figures/fig_scree.pdf
 INPUT final.aux
 INPUT ./final.out
 INPUT ./final.out

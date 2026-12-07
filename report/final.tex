@@ -11,6 +11,7 @@
 \usepackage{graphicx}
 \usepackage{xcolor}
 \usepackage{tikz}
+\usepackage{wrapfig}
 \usetikzlibrary{positioning,arrows.meta}
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 \newcommand{\res}[1]{\textcolor{blue}{[RESULT: #1]}}
@@ -28,7 +29,7 @@
 \maketitle
 
 \begin{abstract}
-If narrow reinforcement-learning (RL) environments acted as building blocks for a model's behavior, a desired safety profile could be reached by solving for a mixture of environments instead of by trial and error. We test this with Qwen2.5-1.5B-Instruct, trained with GRPO on five single-trait safety environments such as resisting sycophancy and refusing harmful requests. We describe each trained model by its shifts on 23 behavior metrics that no environment rewards. The effects are low-dimensional, with one refuse-versus-comply direction carrying 88\% of the signal, and on these metrics the environments do not work as building blocks: mixtures solved for held-out targets miss them, and the ingredients of a known mixture cannot be recovered from its behavior. A post hoc analysis traces this to visibility: anti-sycophancy is learned almost completely on its own task but leaves no trace on the metrics. Of three ways to mix environments in GRPO, raw reward summing overshoots by the factor a reward-variance argument predicts (1.49 against 1.51), while the two expected to add linearly do not, even for two environments the metrics see clearly.
+If narrow reinforcement-learning (RL) environments acted as building blocks for a model's behavior, a desired safety profile could be reached by solving for a mixture of environments instead of by trial and error. We test this with Qwen2.5-1.5B-Instruct, trained with GRPO on five single-trait safety environments such as resisting sycophancy and refusing harmful requests. We describe each trained model by its shifts on 23 behavior metrics that no environment rewards. The effects are low-dimensional, with one refuse-versus-comply direction carrying 88\% of the signal, and on these metrics the environments do not work as building blocks: the mixture solved for a held-out trait misses it, and the ingredients of a known mixture cannot be recovered from its behavior. A post hoc analysis traces this to visibility: anti-sycophancy is learned almost completely on its own task but leaves no trace on the metrics. Of three ways to mix two style environments in GRPO, raw reward summing overshoots by about the factor a reward-variance argument predicts, while the two expected to add linearly do not; a mixture of two safety environments the metrics see clearly does not add either.
 \end{abstract}
 
 \input{pb_body}

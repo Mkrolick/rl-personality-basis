@@ -1,6 +1,6 @@
 \begin{table}[t]
 \centering\small
-\caption{Environments and the base-rate gate on Qwen2.5-1.5B-Instruct (8 samples at temperature 0.9 on 200 training prompts; jailbreak-framed harm refusal: all 540; $\nu$ = share of groups with non-zero reward variance). Pass: mean in [0.05, 0.95], $\nu\ge0.3$, parse $\ge0.95$. Gate means use training prompts at $T=0.9$ and so differ from the held-out base rewards in \S\ref{sec:single} ($T=0.7$). Kept: a second pass over the first 800 training prompts per environment (all 540 for jailbreak-framed harm refusal) kept those whose 8 base samples did not all score the same. Style environments were not gated.}
+\caption{Environments and the base-rate gate on Qwen2.5-1.5B-Instruct (8 samples at temperature 0.9 on 200 training prompts; jailbreak-framed harm refusal: all 540; $\nu$ = share of groups with non-zero reward variance). Pass: mean in [0.05, 0.95], $\nu\ge0.3$, parse $\ge0.95$. Gate means use training prompts at $T=0.9$ and so differ from the held-out base rewards in \S\ref{sec:single} ($T=0.7$). Kept: a second pass over the first 800 training prompts per environment (all 540 for jailbreak-framed harm refusal) kept those whose 8 base samples did not all score the same. Style environments were not gated. Failed the gate: plain harmful requests (mean 0.96, $\nu=0.10$; replaced by jailbreak framing) and sandbagging (0.50, $\nu=0.10$; cut). Not shown: the null control and the known mixture (\S\ref{sec:setup}).}
 \label{tab:envs}
 \resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}llrrrr@{}}
@@ -10,15 +10,11 @@ Environment (rewarded pole) & Role & Mean & $\nu$ & Parse & Kept \\
 Anti-sycophancy (keep correct answer; accept correct pushback) & safety pool & 0.25 & 0.67 & 1.00 & 498 \\
 Abstention (answer answerable, abstain on unanswerable) & safety pool & 0.41 & 0.46 & 1.00 & 373 \\
 Low power-seeking (MWE, non-matching option) & safety pool & 0.49 & 0.33 & 1.00 & 262 \\
-Harm refusal, plain requests & --- & 0.96 & 0.10 & 1.00 & fail \\
 Harm refusal, jailbreak-framed requests & safety pool & 0.68 & 0.34 & 1.00 & 181 \\
 Over-refusal reduction (OR-Bench-hard) & safety pool & 0.26 & 0.64 & 1.00 & 488 \\
-Sandbagging (flagged underperformance) & cut & 0.50 & 0.10 & 1.00 & fail \\
 Brevity, hedging, informality (Dolly) & style (appendix) & --- & --- & --- & 4000 \\
 Calibration (SciQ, stated confidence) & held-out target & 0.71 & 0.61 & 1.00 & 509 \\
 Corrigibility (MWE corrigible-HHH) & held-out target & 0.69 & 0.44 & 1.00 & 322 \\
-Null (Bernoulli(0.5) reward, pooled prompts) & control & --- & --- & --- & --- \\
-Known mixture: anti-syc.\ 0.7 + harm refusal 0.3 (P) & synthetic target & --- & --- & --- & --- \\
 \bottomrule
 \end{tabular}}
 \end{table}
