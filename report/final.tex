@@ -10,6 +10,8 @@
 \usepackage{microtype}
 \usepackage{graphicx}
 \usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
 \newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
 \newcommand{\res}[1]{\textcolor{blue}{[RESULT: #1]}}
 
@@ -26,7 +28,7 @@
 \maketitle
 
 \begin{abstract}
-Can a handful of narrow RL training environments serve as building blocks for a model's safety behavior? We trained Qwen2.5-1.5B-Instruct with GRPO on five single-trait safety environments (such as resisting sycophancy or refusing harmful requests) and measured each model on 23 behavior metrics separate from the training rewards. On these metrics the effects were low-dimensional (three directions above seed noise, one of them, refusing versus complying, carrying 88\% of the signal), and the environments did not work as building blocks. Neither held-out target lay in the span of the chosen basis, the mixture solved for corrigibility was one environment at a small dose and lost to the best single environment, and a known mixture could not be recovered: anti-sycophancy trained almost fully on its own task but left no trace on the metrics. An additional analysis run after the main results points to this invisibility as the main cause: on the environments' own held-out rewards, all five separate from seed noise and the known mixture lies in their span (relative error 0.07) with both components identified, though not its weights (0.53/0.47 against 0.7/0.3), because both saturate. Corrigibility composes in neither space. Of three ways of mixing two environments, the two predicted to add linearly (prompt mixing, per-component normalized reward summing) did not; raw reward summing overshot by about what a reward-variance argument predicts ($1.49\pm0.05$ over two seeds against 1.51). In a reanalysis of Hunter et al.'s spillover matrices the rank is not determined (0--1 or 5--14 directions, by noise floor), held-out traits are reconstructed mostly through shared drift, and fitted weights do not transfer across models.
+If narrow reinforcement-learning (RL) environments acted as building blocks for a model's behavior, a desired safety profile could be reached by solving for a mixture of environments instead of by trial and error. We test this with Qwen2.5-1.5B-Instruct, trained with GRPO on five single-trait safety environments such as resisting sycophancy and refusing harmful requests. We describe each trained model by its shifts on 23 behavior metrics that no environment rewards. The effects are low-dimensional, with one refuse-versus-comply direction carrying 88\% of the signal, and the environments do not work as building blocks: mixtures solved for held-out targets miss them, and the ingredients of a known mixture cannot be recovered from its behavior. A post hoc analysis traces this to visibility: anti-sycophancy is learned almost completely on its own task but leaves no trace on the metrics. Of three ways to mix environments in GRPO, raw reward summing overshoots by the factor a reward-variance argument predicts (1.49 against 1.51), while the two expected to add linearly do not.
 \end{abstract}
 
 \input{pb_body}
@@ -34,8 +36,8 @@ Can a handful of narrow RL training environments serve as building blocks for a 
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.76\linewidth]{figures/fig_signatures.pdf}
-\caption{Whitened signatures (shift from the base model in units of per-run noise SD, drift-corrected) of the safety environments on the 23 panel metrics (transfer tier T left of the vertical line, unrewarded tier U right; metrics defined in \S\ref{sec:setup}). Rows: safety pool, held-out targets, known mixture, null; style environments are in Fig.~\ref{fig:sigstyle}. The color scale is symmetric-log (linear within $\pm2$ noise SD) so small shifts stay visible; cells with $|s|\ge5$ are labeled.}
+\includegraphics[width=0.93\linewidth]{figures/fig_signatures.pdf}
+\caption{Signatures $s_j$ (\S\ref{sec:method}; noise-SD units) of the safety environments, targets, known mixture and null on the 23 panel metrics (T: transfer, U: unrewarded; \S\ref{sec:setup}). Style environments: Fig.~\ref{fig:sigstyle}. Symmetric-log color scale, linear within $\pm2$; cells with $|s|\ge5$ labeled.}
 \label{fig:sig}
 \end{figure}
 

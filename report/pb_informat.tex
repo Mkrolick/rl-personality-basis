@@ -1,19 +1,19 @@
 \subsection{In-format check: is the failure one of visibility?}\label{sec:informat}
 \emph{Takeaway: on their own rewards the narrow environments separate and the known mixture is recovered in direction, but not in weights; corrigibility still does not compose.}
-This additional analysis was run after the main results, not pre-specified. It repeats the rank, basis, span and recovery analyses, without new generations, on the seven tier-I rewards stored with each panel run (five pool environments, two targets; binomial variance added to the noise; \texttt{src/informat.py}). As five of the seven axes are the pool's own rewards, separability is partly built in; the reconstructions are the informative part (Table~\ref{tab:informat}). In this space all five directions clear the parallel-analysis threshold (Gavish--Donoho: 4), PC1 carries 64\% of the signal (stable rank 1.56), and the size-4 basis adds anti-sycophancy to the panel basis ($\kappa=9.0$; QR and leverage swap in abstention for harm refusal). The known mixture lies in the span ($e=0.07$, $\cos=0.997$; expected seed ceiling 0.13; $e=0.83$ with the panel basis, which lacks anti-sycophancy), fitted by its two true components. The weights are not recovered: the mixture shows 0.99 and 0.88 of the full anti-sycophancy and harm-refusal signatures although it gave them 70\% and 30\% of its prompts, so both saturate and $\hat\pi=(0.53,0.47)$, an L1 error of 0.34 (threshold 0.2), with the order right. Corrigibility is still outside the cone: $e=0.85$ on all seven rewards (the pool barely moves its reward axis) and $e=0.40$ ($\cos=0.91$) on the five pool rewards alone, far above its seed ceiling; calibration stays unmeasurable ($e_{\text{seed}}=0.82$).
+This additional analysis was run after the main results, not pre-specified. It repeats the rank, basis, span and recovery analyses, without new generations, on the seven tier-I rewards stored with each panel run (five pool environments, two targets; binomial noise added). As five of the seven axes are the pool's own rewards, separability is partly built in; the reconstructions are the informative part (Table~\ref{tab:informat}). In this space all five directions clear the parallel-analysis threshold (Gavish--Donoho: 4), PC1 carries 64\% of the signal (stable rank 1.56), and the size-4 basis adds anti-sycophancy to the panel basis ($\kappa=9.0$; QR and leverage swap in abstention for harm refusal). The known mixture lies in the span ($\varepsilon=0.07$, $\cos=0.997$; expected seed ceiling 0.13; in this reward space the three-environment panel basis, which lacks anti-sycophancy, reaches only $\varepsilon=0.83$), fitted by its two true components. The weights are not recovered: the mixture shows 0.99 and 0.88 of the full anti-sycophancy and harm-refusal signatures although it gave them 70\% and 30\% of its prompts, so both saturate and $\hat\pi=(0.53,0.47)$, an L1 error of 0.34 (threshold 0.2), with the order right. Corrigibility is still outside the cone: $\varepsilon=0.85$ on all seven rewards (the pool barely moves its reward axis) and $\varepsilon=0.40$ ($\cos=0.91$) on the five pool rewards alone, far above its seed ceiling; calibration stays unmeasurable ($\varepsilon_{\text{seed}}=0.82$).
 
 \begin{table}[t]
 \centering\small
-\caption{Panel metrics vs.\ in-format rewards (\S\ref{sec:informat}; not pre-specified). Rank: parallel analysis / Gavish--Donoho. $e$ ($\cos$): best point in the chosen basis' cone; $e_{\text{seed}}$: seed ceiling (known mixture: expected, one seed). $\hat\pi$: (anti-syc., harm refusal) by NNLS on the pool; true (0.7, 0.3).}
+\caption{Panel metrics vs.\ in-format rewards (\S\ref{sec:informat}; not pre-specified). Rank: parallel analysis / Gavish--Donoho. $\varepsilon$ ($\cos$): best point in the chosen basis' cone; $\varepsilon_{\text{seed}}$: seed ceiling (known mixture: expected, one seed). $\hat\pi$: (anti-syc., harm refusal) by NNLS on the pool; true (0.7, 0.3).}
 \label{tab:informat}
 \begin{tabular}{@{}lcc@{}}
 \toprule
  & Panel (23 metrics) & In-format (7 rewards) \\
 \midrule
 Rank; stable rank; PC1 share & 3 / 2; 1.14; 88\% & 5 / 4; 1.56; 64\% \\
-Known mixture: $e$ ($\cos$) & 0.16 (0.99) & 0.07 (0.997); $e_{\text{seed}}\approx0.13$ \\
+Known mixture: $\varepsilon$ ($\cos$) & 0.16 (0.99) & 0.07 (0.997); $\varepsilon_{\text{seed}}\approx0.13$ \\
 Known mixture: $\hat\pi$, L1 & (0.40, 0.37) + 0.22 abst., 0.59 & (0.53, 0.47), 0.34 \\
-Corrigibility: $e$ ($\cos$); $e_{\text{seed}}$ & 0.83 (0.55); 0.45 & 0.85 (0.52); 0.05--0.09 \\
+Corrigibility: $\varepsilon$ ($\cos$); $\varepsilon_{\text{seed}}$ & 0.83 (0.55); 0.45 & 0.85 (0.52); 0.05--0.09 \\
 \quad on the 5 pool rewards only & --- & 0.40 (0.91); 0.07 \\
 \bottomrule
 \end{tabular}
