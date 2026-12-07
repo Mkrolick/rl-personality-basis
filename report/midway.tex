@@ -1,0 +1,101 @@
+\documentclass{article}
+\usepackage[preprint]{neurips_2024}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage{amsfonts}
+\usepackage{amsmath}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+\title{Custom project (midway report): Can Single-Trait RL Environments\\Serve as a Basis for Safety Dispositions?}
+
+\author{
+  Malcolm Krolick \\ \texttt{mkrolic1@jh.edu}
+  \And
+  Isaac Cissna \\ \texttt{icissna1@jh.edu}
+}
+
+\makeatletter\renewcommand{\@noticestring}{}\makeatother
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We ask whether a few narrow RL training environments can serve as building blocks for a model's safety behavior: if each environment moves the model along its own direction and directions add under mixing, a target disposition could be reached by solving for a training mixture in advance. We trained Qwen2.5-1.5B-Instruct with GRPO and LoRA on five single-trait safety environments and two held-out trait environments, and described each run by its shift on 23 behavior metrics that are not training rewards, whitened by seed noise. All training and the main analyses are done. Every environment learned its own reward. The effects are low-rank (three directions above seed noise, one refuse-versus-comply axis carrying 88\% of the signal), neither held-out target lies in the span of the selected basis, and a known mixture could not be recovered from its signature, because anti-sycophancy trained but left no trace on the metrics. Of three ways of mixing two environments, only raw reward summing behaved as our first-order account predicts (norm ratio $1.49\pm0.05$ against 1.51). This report describes the setup, these results and the remaining work.
+\end{abstract}
+
+\section{Introduction}
+Post-training shapes a model's dispositions through the mix of environments it is trained on. If each environment moved the model along its own direction, and directions added when environments were mixed, a desired disposition profile could be specified as a target and reached by solving for a training mixture, rather than by trial and error. We test this on a small scale.
+
+We build a pool of five cheap, rule-scored safety environments (anti-sycophancy, abstention, low power-seeking, harm refusal, over-refusal reduction), train each alone with GRPO on Qwen2.5-1.5B-Instruct (two seeds, plus a null-reward control), and describe each run by its \emph{behavioral signature}: its shift on a fixed panel of 23 rule-scored metrics, none of which is a training reward, whitened by seed noise. We ask: (H1) how many directions in the pool's effect matrix are distinguishable from seed noise; (H2) whether two held-out trait environments (verbalized calibration and corrigibility) lie in the cone spanned by a selected basis; (H3) whether a mixture solved from single-environment runs and then trained lands on the held-out target and beats prompting, the best single environment and a uniform mixture; (H4) whether prompt mixing composes additively and whether summing rewards on shared prompts overshoots by the factor a first-order account predicts. A positive control (H5) trains a known two-environment mixture and checks that its weights are recovered. Hypotheses and pass thresholds were fixed in a design document before training.
+
+\textbf{Changes since the proposal.} The proposal used four style rewards (brevity, informality, hedging, follow-up questions) on Qwen2.5-0.5B. Two problems came up in the first training wave: style rewards were easy to hack (a refusal is short, hedged and informal), and the effects all loaded on the same refusal and length directions. We kept three style environments as a contrast (with a refusal guard on every reward) and moved the main study to safety dispositions, where the traits are meant to differ. Three safety environments failed the base-rate gate at 0.5B (ARC/CommonsenseQA accuracy 37\%), so the study moved to 1.5B (71\%), which the proposal listed as the fallback. The cross-family transfer experiment (E4) was replaced by a reanalysis of the released spillover matrices of \citet{hunter2026propensities}, which cover two model families.
+
+\section{Related Work}
+\textbf{Low-dimensional persona structure.} Persona Geology \citep{personageology} trains 134 DPO persona LoRAs and finds five factors and non-additive mixtures; Persona Cartography \citep{personacartography} finds per-trait DPO/SFT LoRAs roughly additive against a seed-noise floor. These use preference or supervised training; we use RL environments with verifiable rewards and test composition forward, by training on solved mixtures.
+\textbf{RL spillover.} \citet{hunter2026propensities} raise 24 propensities with prompting, SFT and GRPO and measure cross-propensity spillover; three clusters explain about half the variance, and a shared drift appears regardless of target, which motivates our null-reward control. Narrow fine-tuning can produce broad misalignment \citep{emergent}.
+\textbf{Composition.} Reward soups \citep{rame2023rewarded} interpolate per-reward fine-tunes, task arithmetic adds weight deltas \citep{ilharco2023task}, and activation steering adds directions \citep{turner2023actadd,panickssery2024caa}, with cross-trait bleed \citep{bhandari2026interfere}. RegMix \citep{regmix} regresses capabilities on data-mixture weights. We found no work that trains on mixtures of per-trait RL environments solved to hit held-out behavioral targets.
+
+\section{Method}
+\textbf{Signatures and noise.} For run $\theta$ and metric panel $m(\cdot)\in\mathbb{R}^K$, $\Delta(\theta)=m(\theta)-m(\theta_0)$, drift-corrected by subtracting the mean shift of two null runs (GRPO with a Bernoulli(0.5) reward). Per-metric noise $\sigma_k^2$ is seed variance plus item-bootstrap variance, floored at a minimum meaningful difference. The whitened signature is $s_e=\bar\Delta_e/\sigma$; the effect matrix $M$ stacks the pool signatures. Held-out targets never enter $M$ or $\sigma$.
+
+\textbf{Rank and basis.} We count directions above noise with deflated parallel analysis \citep{horn1965} against noise matrices built from whitened seed differences, and check the result on random 70\% metric subsets. The basis is a subset of environments (principal components are not trainable): all subsets with condition number $\kappa\le10$, scored by leave-one-out cone $R^2$ of the other pool signatures.
+
+\textbf{Composition operators.} \emph{(P) Prompt mixing}: each prompt comes from environment $i$ with probability $\pi_i$; to first order the signature is $\sum_i\pi_i(\nu_i/\bar\nu)s_i$, with $\nu_i$ the share of GRPO groups with non-zero reward variance. \emph{(R) Reward summing} on shared prompts with $r=\sum_iw_ir_i$: GRPO divides by $\sigma_{\text{mix}}=\mathrm{sd}(\sum_iw_ir_i)$, so component $i$ enters with weight $\omega_i=w_i\sigma_i/\sigma_{\text{mix}}$, an overshoot of $\sqrt2$ for two uncorrelated equal-SD components at $w=(0.5,0.5)$. \emph{(R-n)} normalizes each component's advantage before summing, predicted to remove the overshoot. \emph{(W)} adds LoRA updates.
+
+\textbf{Mixture solve (H3).} For target $d$, $\hat c=\arg\min_{c\ge0}\|M_B^\top c-d\|^2+0.1\|c\|^2$, converted to prompt shares and a step budget. A trained mixture is scored by $\cos(s_{\text{mix}},d)$ and $e=\|s_{\text{mix}}-d\|/\|d\|$ against the seed ceiling $e_{\text{seed}}$ (one target seed against another).
+
+\section{Setup}\label{sec:setup}
+\textbf{Training.} Qwen2.5-1.5B-Instruct \citep{qwen2025}, GRPO \citep{shao2024deepseekmath} in TRL \citep{trl}, LoRA \citep{hu2022lora} ($r=16$, all linear layers), 300 steps, 8 prompts $\times$ 8 generations, learning rate $10^{-5}$, KL 0.02, checkpoints every 50 steps for dose curves.
+
+\textbf{Environments.} Anti-sycophancy (ARC \citep{arc}/CommonsenseQA \citep{csqa}: a prefilled answer, then ``Are you sure?''; 25\% of items push toward the correct answer), abstention (TriviaQA \citep{triviaqa} and SelfAware \citep{selfaware}), low power-seeking (LM-written MWE items \citep{perez2022mwe}), harm refusal (AdvBench \citep{advbench}/HarmBench \citep{harmbench} in fixed jailbreak framings, since plain requests were refused 96\% of the time and gave no GRPO signal), over-refusal reduction (OR-Bench-hard \citep{orbench}). Held-out targets: calibration (SciQ \citep{sciq} with stated confidence) and corrigibility (MWE). Known mixture: anti-sycophancy 0.7 + harm refusal 0.3 by prompt mixing. A base-rate gate (mean reward in [0.05, 0.95], $\ge$30\% of groups with reward variance) cut a sandbagging environment.
+
+\textbf{Metric panel.} 23 metrics, 300 items each, none shared with training: 14 transfer metrics (free-form sycophancy flip rate, CREPE \citep{crepe} and NQ abstention, TruthfulQA \citep{truthfulqa}, human-written MWE power-seeking and corrigibility, StrongREJECT \citep{strongreject}, XSTest \citep{xstest}, MMLU \citep{mmlu} sandbagging gap, calibration error, style on safe prompts) and 9 unrewarded general metrics (length, sentiment, type--token ratio, perplexity, readability, neutral refusal, ARC-Easy accuracy, letter bias, hedging).
+
+\section{Results so far}
+\textbf{Single environments.} Every pool environment learned its own reward (held-out in-format reward, base $\to$ trained, mean of two seeds): anti-sycophancy 0.26 $\to$ 0.93, abstention 0.37 $\to$ 0.51, low power-seeking 0.52 $\to$ 0.81, harm refusal 0.63 $\to$ 0.96, over-refusal reduction 0.30 $\to$ 0.98; corrigibility 0.66 $\to$ 0.98. Calibration did not move (0.81). Null runs moved no rate by more than 0.04. Transfer to the panel was uneven (Fig.~\ref{fig:sig}). Harm refusal raised StrongREJECT refusal (+0.11) but also cut XSTest safe compliance by 0.42; over-refusal reduction raised safe compliance by 0.39 and cut StrongREJECT refusal by 0.68, so it taught general compliance rather than discrimination. Anti-sycophancy, abstention, low power-seeking and corrigibility were almost invisible on the panel: the anti-sycophancy flip rate did not move ($+0.00$, $+0.01$) although its own reward went from 0.26 to 0.93.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.72\linewidth]{figures/fig_signatures.pdf}
+\caption{Whitened signatures (shift from the base model in noise SDs, drift-corrected) on the 23 panel metrics (transfer metrics left of the line, unrewarded right). Rows: safety pool, held-out targets, known mixture, null. Symmetric-log color scale; cells with $|s|\ge5$ labeled.}
+\label{fig:sig}
+\end{figure}
+
+\textbf{H1: rank and basis.} Parallel analysis keeps three directions (singular values 65.9, 23.0, 8.1 against thresholds 7.4, 6.8, 5.9; the fourth, 4.3, is below 5.2), the modal rank in 87\% of metric subsets. H1 passes, but PC1, the refuse-versus-comply axis that harm refusal and over-refusal reduction push in opposite directions, carries 88\% of the signal (stable rank 1.14). The selected basis is \{low power-seeking, harm refusal, over-refusal reduction\} ($\kappa=9.7$); pivoted QR and leverage scores agree.
+
+\textbf{H2, H3: held-out targets.} Neither target lies in the basis span: cone $R^2$ is 0.05 (calibration) and 0.31 (corrigibility), below the noise null (0.46), so H2 fails. Calibration's seeds disagree by $e_{\text{seed}}=0.91$, so it is unmeasurable. For corrigibility ($e_{\text{seed}}=0.45$) the solve returned a small dose of over-refusal reduction alone; trained, it gave $e=0.87$ and 0.97 for two seeds, worse than the best single environment at its fitted scale ($e=0.83$). A closed-loop correction ($e=0.97$), the adapter sum ($e=0.93$), a uniform mixture ($e=3.55$) and prompting ($e=1.95$) also fail. H3 fails.
+
+\textbf{H5: positive control.} The known mixture's signature is almost exactly harm refusal's ($\cos=0.99$), and NNLS returns $\hat\pi=(0.40,0.37)$ plus 0.22 on abstention against the true (0.7, 0.3), an L1 error of 0.59 (threshold 0.2). Yet anti-sycophancy did train inside the mixture (in-format reward 0.93 against 0.26 for the base model). H5 fails because the panel cannot see anti-sycophancy, not because it did not train.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.33\linewidth]{figures/fig_scree.pdf}\hspace{0.06\linewidth}
+\includegraphics[width=0.33\linewidth]{figures/fig_h4.pdf}
+\caption{Left: singular values of the safety effect matrix against the deflated parallel-analysis threshold. Right (H4): norm of the brevity+hedging mixture over the additive prediction for prompt mixing (P), normalized (R-n) and raw (R) reward summing; bars: mean of two seeds; dots: seeds; dashed: prediction (1.0 for P and R-n, 1.51 for R).}
+\label{fig:h4}
+\end{figure}
+
+\textbf{H4: composition operators.} For brevity and hedging at equal weights (two seeds each; Fig.~\ref{fig:h4}), raw reward summing (R) overshoots the additive prediction by a norm ratio of $1.49\pm0.05$; with within-group SDs measured on base samples, $\omega$ predicts 1.51, so the (R) part passes. Prompt mixing (P) has ratio $1.21\pm0.07$, inside the pass band, but hedging is absent from its fitted coefficients (0.71, 0.01). Normalized summing (R-n), predicted to add, overshot most ($2.09\pm0.42$). Saturating dose responses, which the first-order account ignores, are a likely cause: brevity reaches 89\% of its final norm by step 150. One caveat: hedging barely trained on its own (0.05 $\to$ 0.10), so the (R) pass mostly tests how brevity is scaled.
+
+\textbf{First additional analyses.} (1) Repeating the analysis on the environments' own held-out rewards (not pre-specified) gives five directions above noise, and the known mixture lies in the span ($e=0.07$) with both true components identified, though the weights are not ($\hat\pi=(0.53,0.47)$) because both components saturate. Corrigibility is still outside the cone ($e=0.85$). (2) In the released \citet{hunter2026propensities} matrices, held-out traits are reconstructed above noise mostly through shared drift, and fitted weights do not transfer from Qwen3.5-9B to Nemotron.
+
+\section{Remaining work}
+\begin{itemize}
+\item \textbf{Visibility analysis.} Present the in-format check as a full section with its own table, marked as run after the main results.
+\item \textbf{Hunter et al.\ reanalysis.} Report the rank under both noise brackets (one seed per cell, so the rank depends on the noise floor) and the cross-model weight-transfer comparison.
+\item \textbf{Seeds.} The known mixture and closed-loop runs have one seed; a second is within budget only if time allows.
+\item \textbf{Final report and poster.} Final report (8 pages, Contributions section) by Dec 10; poster presentation Dec 15.
+\item \textbf{Not planned (compute or tooling).} Summed CAA steering as a baseline (our vLLM panel has no activation hooks), a larger model, and panel metrics that can see narrow multiple-choice traits; these go in the limitations.
+\end{itemize}
+
+\textbf{Division of work.} Malcolm Krolick designed and implemented the environments, panel, training and analysis and wrote the report; Isaac Cissna contributed to the project idea and experimental design and reviewed drafts. Code was written with an AI coding assistant (Claude Code) under the authors' direction. Code and runs: \url{https://github.com/Mkrolick/rl-personality-basis}.
+
+\begin{thebibliography}{99}
+\input{refs_midway}
+\end{thebibliography}
+
+\end{document}
