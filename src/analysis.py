@@ -274,13 +274,13 @@ def figures(st, bj, res, out: Path):
         envs = [e for e in envs if e == "null" or st.env_runs.get(e)]
         U = np.array([sig_row(e) for e in envs])
         v = float(np.nanmax(np.abs(U)))
-        # drawn at the printed width (5.5 in = \\linewidth) so fonts appear at their nominal size
-        fig, ax = plt.subplots(figsize=(5.5, height))
+        # drawn near the printed width (0.93\\linewidth ~ 5.1 in) so fonts appear at about their nominal size
+        fig, ax = plt.subplots(figsize=(5.2, height))
         im = ax.imshow(U, cmap="RdBu_r", norm=SymLogNorm(linthresh=2.0, linscale=1.0, vmin=-v, vmax=v),
                        aspect="auto")
         for (r, c), x in np.ndenumerate(U):
             if np.isfinite(x) and abs(x) >= 5:
-                ax.text(c, r, f"{x:.0f}", ha="center", va="center", fontsize=6,
+                ax.text(c, r, f"{x:.0f}", ha="center", va="center", fontsize=5.3,
                         color="white" if abs(x) >= 12 else "black")
         ax.set_yticks(range(len(envs)), [names.get(e, e) for e in envs])
         ax.set_xticks(range(len(st.metrics)), [mnames.get(m, m) for m in st.metrics], rotation=60, ha="right",
@@ -291,6 +291,8 @@ def figures(st, bj, res, out: Path):
             ax.text((x0 + x1 - 1) / 2, -0.7, lab, ha="center", va="bottom", fontsize=8.5, fontweight="bold",
                     clip_on=False)
         cb = fig.colorbar(im, ax=ax, label="shift / noise SD", pad=0.015)
+        ticks = [x for x in (-20, -5, -2, 0, 2, 5, 20) if abs(x) <= v]
+        cb.set_ticks(ticks); cb.set_ticklabels([str(x) for x in ticks])
         cb.ax.tick_params(labelsize=7.5)
         fig.tight_layout(); fig.savefig(out / fname); plt.close(fig)
 

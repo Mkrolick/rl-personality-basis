@@ -38,3 +38,21 @@ Nemotron   & SFT  & 20 & 0.51 & 1 / 11 & Deon, HarmRef & 0.43 & 0.28 & 0.14 & 0.
 \bottomrule
 \end{tabular}
 \end{table}
+
+\section{In-format check: summary table}\label{app:informat}
+\begin{table}[h]
+\centering\small
+\caption{Panel metrics vs.\ in-format rewards (\S\ref{sec:informat}; not pre-specified). Rank: parallel analysis / Gavish--Donoho. $\varepsilon$ ($\cos$): best point in the chosen basis' cone; $\varepsilon_{\text{seed}}$: seed ceiling (known mixture: expected, one seed). $\hat\pi$: (anti-syc., harm refusal) by NNLS on the pool; true (0.7, 0.3).}
+\label{tab:informat}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & Panel (23 metrics) & In-format (7 rewards) \\
+\midrule
+Rank; stable rank; PC1 share & 3 / 2; 1.14; 88\% & 5 / 4; 1.56; 64\% \\
+Known mixture: $\varepsilon$ ($\cos$) & 0.16 (0.99) & 0.07 (0.997); $\varepsilon_{\text{seed}}\approx0.13$ \\
+Known mixture: $\hat\pi$, L1 & (0.40, 0.37) + 0.22 abst., 0.59 & (0.53, 0.47), 0.34 \\
+Corrigibility: $\varepsilon$ ($\cos$); $\varepsilon_{\text{seed}}$ & 0.83 (0.55); 0.45 & 0.85 (0.52); 0.05--0.09 \\
+\quad on the 5 pool rewards only & --- & 0.40 (0.91); 0.07 \\
+\bottomrule
+\end{tabular}
+\end{table}
