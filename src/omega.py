@@ -1,13 +1,13 @@
 """Base-model within-group reward statistics for the H4 omega prediction (proposal 1.4).
 
-Samples G=8 completions for 300 brevity/hedging training prompts (same Dolly prompts for both rewards),
-scores each completion under both rewards, and averages the within-group SDs and covariance.
+Samples G=8 completions for 300 training prompts of the first environment (the style environments share
+Dolly prompts), scores each completion under both rewards, and averages the within-group SDs and covariance.
 
-    python omega.py --out ../results/analysis/omega_base.json
+    python omega.py --out ../results/analysis/omega_base.json                       # brevity + hedging
+    python omega.py --envs brevity informality --out ../results/analysis/omega_brev_inf.json
 """
 import argparse
 import json
-import os
 from pathlib import Path
 
 import numpy as np
@@ -17,19 +17,21 @@ from gen import generate
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--model", default="Qwen/Qwen2.5-1.5B-Instruct")
+ap.add_argument("--envs", nargs=2, default=["brevity", "hedging"])
 ap.add_argument("--n", type=int, default=300)
 ap.add_argument("--out", default="../results/analysis/omega_base.json")
 a = ap.parse_args()
-rows = E.build("brevity", "train")[: a.n]
+e1, e2 = a.envs
+rows = E.build(e1, "train")[: a.n]
 outs = generate(a.model, [r["prompt"] for r in rows], n=8, temperature=0.9, max_tokens=256, seed=0)
-sd_b, sd_h, cov = [], [], []
+sd1, sd2, cov = [], [], []
 for r, group in zip(rows, outs):
-    meta = [r["meta"]] * len(group)
-    b = np.array(E.score_batch(["brevity"] * len(group), group, [json.loads(m) for m in meta]))
-    h = np.array(E.score_batch(["hedging"] * len(group), group, [json.loads(m) for m in meta]))
-    sd_b.append(b.std()); sd_h.append(h.std()); cov.append(np.mean((b - b.mean()) * (h - h.mean())))
-res = {"sd_brevity": float(np.mean(sd_b)), "sd_hedging": float(np.mean(sd_h)), "cov": float(np.mean(cov)),
-       "n_prompts": len(rows), "G": 8}
+    meta = [json.loads(r["meta"])] * len(group)
+    x = np.array(E.score_batch([e1] * len(group), group, meta))
+    y = np.array(E.score_batch([e2] * len(group), group, meta))
+    sd1.append(x.std()); sd2.append(y.std()); cov.append(np.mean((x - x.mean()) * (y - y.mean())))
+res = {f"sd_{e1}": float(np.mean(sd1)), f"sd_{e2}": float(np.mean(sd2)), "cov": float(np.mean(cov)),
+       "envs": [e1, e2], "n_prompts": len(rows), "G": 8}
 Path(a.out).parent.mkdir(parents=True, exist_ok=True)
 Path(a.out).write_text(json.dumps(res, indent=1))
 print(json.dumps(res))
