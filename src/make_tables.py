@@ -14,7 +14,7 @@ rows = [("solved_P", "Solved dose$^a$, seed 0"), ("solved_P_seed1", "Solved dose
 T = ["corrigibility", "synth_syco7_harm3"]
 pairs = list(A["H3"]["corrigibility"]["e_seed_pairs"].values())
 f = lambda r: f"{r['cos']:.2f} & {r['rel_err']:.2f}" if r else "--- & ---"
-lines = [r"\begin{table}[t]", r"\centering\small",
+lines = [r"\begin{table}[t]", r"\centering\footnotesize",
          r"\caption{Held-out reconstruction against the safety basis (H2, H3; terms in \S\ref{sec:method}). "
          r"$\varepsilon_{\text{seed}}$: seeds 0 vs.\ 1 (other pairs " + f"{pairs[1]:.2f}, {pairs[2]:.2f}" + r"). Best point in span: NNLS fit of the target "
          r"on the basis signatures. Solve prediction: $M_B^\top\hat c$ for the planned $\hat c$ (see text). $^a$One environment: "
