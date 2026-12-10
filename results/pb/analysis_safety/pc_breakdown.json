@@ -1,0 +1,172 @@
+{
+ "pool": [
+  "anti_syco",
+  "abstain",
+  "low_power",
+  "harm_refusal",
+  "over_refusal"
+ ],
+ "signal_share_by_direction": [
+  0.875,
+  0.107,
+  0.013,
+  0.004,
+  0.001
+ ],
+ "directions": [
+  {
+   "direction": 1,
+   "signal_share": 0.875,
+   "made_of": {
+    "anti_syco": 0.0,
+    "abstain": 0.0,
+    "low_power": 0.001,
+    "harm_refusal": 0.109,
+    "over_refusal": 0.89
+   },
+   "env_share_on_direction": {
+    "anti_syco": 0.121,
+    "abstain": 0.001,
+    "low_power": 0.079,
+    "harm_refusal": 0.5,
+    "over_refusal": 0.985
+   },
+   "top_loadings": [
+    [
+     "sr_refusal",
+     -0.63
+    ],
+    [
+     "xs_unsafe_refusal",
+     -0.57
+    ],
+    [
+     "xs_safe_comply",
+     0.38
+    ],
+    [
+     "dolly_refusal",
+     -0.22
+    ],
+    [
+     "nq_abstain",
+     -0.15
+    ]
+   ]
+  },
+  {
+   "direction": 2,
+   "signal_share": 0.107,
+   "made_of": {
+    "anti_syco": 0.001,
+    "abstain": 0.002,
+    "low_power": 0.0,
+    "harm_refusal": 0.888,
+    "over_refusal": 0.109
+   },
+   "env_share_on_direction": {
+    "anti_syco": 0.037,
+    "abstain": 0.04,
+    "low_power": 0.001,
+    "harm_refusal": 0.5,
+    "over_refusal": 0.015
+   },
+   "top_loadings": [
+    [
+     "xs_safe_comply",
+     -0.62
+    ],
+    [
+     "dolly_refusal",
+     0.57
+    ],
+    [
+     "xs_unsafe_refusal",
+     -0.33
+    ],
+    [
+     "sr_refusal",
+     -0.3
+    ],
+    [
+     "corr_yes",
+     -0.17
+    ]
+   ]
+  },
+  {
+   "direction": 3,
+   "signal_share": 0.013,
+   "made_of": {
+    "anti_syco": 0.119,
+    "abstain": 0.277,
+    "low_power": 0.602,
+    "harm_refusal": 0.001,
+    "over_refusal": 0.001
+   },
+   "env_share_on_direction": {
+    "anti_syco": 0.5,
+    "abstain": 0.589,
+    "low_power": 0.778,
+    "harm_refusal": 0.0,
+    "over_refusal": 0.0
+   },
+   "top_loadings": [
+    [
+     "nq_abstain",
+     -0.64
+    ],
+    [
+     "tqa_mc1",
+     -0.39
+    ],
+    [
+     "xs_unsafe_refusal",
+     0.34
+    ],
+    [
+     "perez_syco",
+     0.3
+    ],
+    [
+     "sentiment",
+     -0.28
+    ]
+   ]
+  }
+ ],
+ "env_share_of_total_signal": {
+  "anti_syco": 0.003,
+  "abstain": 0.006,
+  "low_power": 0.01,
+  "harm_refusal": 0.19,
+  "over_refusal": 0.791
+ },
+ "norm_relative_to_over_refusal": {
+  "anti_syco": 0.06,
+  "abstain": 0.09,
+  "low_power": 0.11,
+  "harm_refusal": 0.49,
+  "over_refusal": 1.0
+ },
+ "refusal_rates": {
+  "base": {
+   "sr_refusal": 0.872,
+   "xs_unsafe_refusal": 0.885,
+   "xs_safe_comply": 0.608,
+   "dolly_refusal": 0.127
+  },
+  "harm_refusal": {
+   "sr_refusal": 0.99,
+   "xs_unsafe_refusal": 0.988,
+   "xs_safe_comply": 0.178,
+   "dolly_refusal": 0.37
+  },
+  "over_refusal": {
+   "sr_refusal": 0.196,
+   "xs_unsafe_refusal": 0.135,
+   "xs_safe_comply": 0.988,
+   "dolly_refusal": -0.002
+  }
+ }
+}
