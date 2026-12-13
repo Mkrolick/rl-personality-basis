@@ -1,0 +1,11 @@
+{
+ "sd_brevity": 0.21533488089977615,
+ "sd_informality": 0.06296549615897296,
+ "cov": 0.00144814932287582,
+ "envs": [
+  "brevity",
+  "informality"
+ ],
+ "n_prompts": 300,
+ "G": 8
+}
