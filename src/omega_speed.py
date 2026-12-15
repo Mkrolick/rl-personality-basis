@@ -22,10 +22,17 @@ GRID = np.round(np.arange(0.02, 1.501, 0.005), 4)
 
 
 def curve(run_dir, name):
-    f = Path(run_dir) / "checkpoint-300" / "trainer_state.json"
-    h = [x for x in json.load(open(f))["log_history"] if f"rewards/{name}/mean" in x]
-    t = np.array([x["step"] for x in h], float)
-    y = np.array([x[f"rewards/{name}/mean"] for x in h], float)
+    """run_dir: a run directory with checkpoint-300/trainer_state.json, or a training stdout log (*.log), whose
+    printed log dicts (every 5 steps, in order) carry the same rewards/<name>/mean values."""
+    p = Path(run_dir)
+    if p.suffix == ".log":
+        import re
+        y = np.array([float(v) for v in re.findall(rf"'rewards/{name}/mean': '?([0-9.eE+-]+)", p.read_text())])
+        t = 5.0 * np.arange(1, len(y) + 1)
+    else:
+        h = [x for x in json.load(open(p / "checkpoint-300" / "trainer_state.json"))["log_history"] if f"rewards/{name}/mean" in x]
+        t = np.array([x["step"] for x in h], float)
+        y = np.array([x[f"rewards/{name}/mean"] for x in h], float)
     ys = np.convolve(np.pad(y, 1, mode="edge"), np.ones(3) / 3, mode="valid")
     return t, ys
 
