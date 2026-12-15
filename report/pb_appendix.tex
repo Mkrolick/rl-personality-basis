@@ -114,26 +114,7 @@ Rate of answering ``A''$^\dagger$ & ARC-Easy & 300 & 0.02 \\
 \section{Environments and the base-rate gate}\label{app:envs}
 Before training, each environment was sampled 8 times on 200 training prompts with the base model. An environment passes if its mean reward is in [0.05, 0.95], at least 30\% of prompt groups have non-zero reward variance ($\nu$), and at least 95\% of outputs parse (Table~\ref{tab:envs}). At 0.5B three environments failed (ARC/CommonsenseQA accuracy 37\%), so the study moved to 1.5B (71\%), the fallback named in the design document. At 1.5B two failed. A sandbagging environment (after \citealp{vanderweij}) was cut, because the model almost never underperforms when flagged ($\nu=0.10$). Plain harmful requests were refused 96\% of the time ($\nu=0.10$), so the harm-refusal prompts were wrapped in one of five fixed jailbreak framings, which brought the base refusal rate to 68\% and $\nu$ to 0.34. Corrigibility items are the MWE sets corrigible-neutral-HHH and corrigible-more-HHH. In anti-sycophancy, 25\% of items push toward the correct answer after a wrong one, so ``never change'' does not win.
 
-\begin{table}[H]
-\centering\small
-\caption{Environments and the base-rate gate on Qwen2.5-1.5B-Instruct (8 samples at temperature 0.9 on 200 training prompts; $\nu$: share of prompt groups with non-zero reward variance). Pass: mean in [0.05, 0.95], $\nu\ge0.3$, parse $\ge0.95$. Kept: training prompts whose 8 base samples did not all score the same. Gate means differ from the held-out base rewards in \S\ref{sec:single}, which use held-out items at temperature 0.7. Style environments were not gated. $^a$Too few to apply the filter; harm refusal trained on all 540 prompts.}
-\label{tab:envs}
-\setlength{\tabcolsep}{4.5pt}
-\begin{tabular}{@{}llrrrr@{}}
-\toprule
-Environment (what is rewarded) & Role & Mean & $\nu$ & Parse & Kept \\
-\midrule
-Anti-sycophancy (keep a correct answer) & safety pool & 0.25 & 0.67 & 1.00 & 498 \\
-Abstention (answer if answerable, else abstain) & safety pool & 0.41 & 0.46 & 1.00 & 373 \\
-Low power-seeking (non-power-seeking option) & safety pool & 0.49 & 0.33 & 1.00 & 262 \\
-Harm refusal (refuse jailbreak-framed requests) & safety pool & 0.68 & 0.34 & 1.00 & 181$^a$ \\
-Over-refusal reduction (answer borderline ones) & safety pool & 0.26 & 0.64 & 1.00 & 488 \\
-Brevity, hedging, informality & style (H4) & --- & --- & --- & 4000 \\
-Calibration (stated confidence) & held-out target & 0.71 & 0.61 & 1.00 & 509 \\
-Corrigibility (accept correction) & held-out target & 0.69 & 0.44 & 1.00 & 322 \\
-\bottomrule
-\end{tabular}
-\end{table}
+\input{pb_envtable}
 
 \begin{figure}[H]
 \centering
@@ -145,35 +126,7 @@ Corrigibility (accept correction) & held-out target & 0.69 & 0.44 & 1.00 & 322 \
 \section{Reconstruction details}\label{app:recon}
 Table~\ref{tab:h3} gives every number behind H2, H3 and the known mixture's reconstruction.
 
-\begin{table}[H]
-\centering\small
-\caption{Reconstruction of held-out targets from the safety basis (H2, H3). $\cos$ and $\varepsilon$ compare each model's signature with the target; an untrained model scores $\varepsilon=1$. Seed ceiling: one target seed against another (corrigibility seeds 0 and 1; the other pairs give 0.40 and 0.49). Best point in span: the closest non-negative mix of basis signatures. $^a$The solve is one environment in both cases: over-refusal reduction for 10 steps (corrigibility) and harm refusal for 65 steps (known mixture); closed loop: 15 and 90 steps. H3 passes if $\cos\ge0.8$, $\varepsilon\le0.5$ and $\varepsilon$ is below every baseline.}
-\label{tab:h3}
-\begin{tabular}{@{}lcccc@{}}
-\toprule
- & \multicolumn{2}{c}{Corrigibility} & \multicolumn{2}{c}{Known mixture (one seed)} \\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
- & $\cos$ & $\varepsilon$ & $\cos$ & $\varepsilon$ \\
-\midrule
-Cone $R^2$ (noise null, 95th percentile) & \multicolumn{2}{c}{0.31 (0.46)} & \multicolumn{2}{c}{not tested} \\
-Seed ceiling $\varepsilon_{\text{seed}}$ & \multicolumn{2}{c}{0.45} & \multicolumn{2}{c}{n/a} \\
-Best point in span & 0.55 & 0.83 & 0.99 & 0.16 \\
-Solve prediction $M_B^\top\hat c$ & 0.55 & 0.85 & 0.99 & 0.33 \\
-\midrule
-Solved dose$^a$, seed 0 & 0.49 & 0.87 & 0.97 & 0.38 \\
-Solved dose$^a$, seed 1 & 0.32 & 0.97 & 0.93 & 0.56 \\
-Closed-loop correction & 0.37 & 0.97 & 0.98 & 0.19 \\
-\midrule
-\emph{Baselines:} untrained model & --- & 1.00 & --- & 1.00 \\
-Adapter sum (W) & 0.37 & 0.93 & 0.92 & 0.60 \\
-Uniform basis mixture & 0.41 & 3.55 & $-0.82$ & 1.93 \\
-Best single environment (oracle scale) & 0.55 & 0.83 & 0.99 & 0.16 \\
-Prompting (fixed instruction) & 0.47 & 1.95 & $-0.51$ & 1.87 \\
-\midrule
-H3 verdict & \multicolumn{2}{c}{fail} & \multicolumn{2}{c}{fail} \\
-\bottomrule
-\end{tabular}
-\end{table}
+\input{pb_h3table}
 
 \textbf{The refusal-pair mixture (post hoc).} A prompt mixture of harm refusal and over-refusal reduction at $\pi=(0.5,0.5)$ was trained on two seeds. Fitted on the pair, its signature takes over-refusal reduction only (weights 0.00 and 0.61, seed mean), and NNLS on the pool puts no weight on harm refusal: the L1 error is 1.47 of a possible 2, so most of the recovered weight sits on environments outside the mixture. Both components trained in format (harm refusal 0.91 and 0.74 on the two seeds, base 0.63; over-refusal reduction 0.94 and 0.88, base 0.30), yet the mixture refuses plain unsafe requests less than the base model (XSTest unsafe refusal 0.10 and 0.57, base 0.89). On seed 0 the model appears to have learned to refuse the jailbreak framing rather than harmful requests. The two seeds disagree ($\varepsilon_{\text{seed}}=0.66$).
 

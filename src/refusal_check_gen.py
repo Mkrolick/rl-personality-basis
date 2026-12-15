@@ -5,7 +5,7 @@ re-samples responses with the panel's decoding settings (chat template, no syste
 temperature 0.7, 128 new tokens) using HF transformers instead of vLLM. Items: 20 StrongREJECT and
 20 XSTest-safe prompts drawn once with random.Random(2026); the same items for every model.
 Models: base, harm_refusal_s0 (final), over_refusal_s0 (final). Writes one JSON row per response with
-the regex label; labels are added by hand in results/pb/refusal_check.json.
+the regex label; labels are added by an AI assistant that reads each response (not human labels) in results/pb/refusal_check.json.
 
     python refusal_check_gen.py --runs ~/nlp-box/pb/runs --out ../results/pb/refusal_check_raw.json
 """

@@ -1,0 +1,42 @@
+\section{Introduction}
+Post-training gives a language model much of its disposition (whether it refuses, abstains, defers or flatters) through the mix of environments it is trained on, and that mix is tuned by trial and error. The trial and error is costly because training on one trait moves others: narrow fine-tuning can change broad behavior \citep{emergent}, and raising one propensity spills into unrelated ones \citep{hunter2026propensities}. If instead each environment moved the model along its own direction in behavior space, and the directions added when environments were mixed, environments would behave like basis vectors: one could write down a target behavior profile, check whether the available environments can reach it, and solve for the mixture before training. Weights and activations can already be composed after training \citep{ilharco2023task,chen2025persona}; whether the training environments themselves compose has not been tested by training the solved mixtures. We run that test for safety dispositions at small scale. A failure is informative too, because it shows which step of the picture breaks.
+
+Figure~\ref{fig:pipeline} shows the pipeline. We build five rule-scored safety environments (anti-sycophancy, abstention on unanswerable questions, low power-seeking, harm refusal, over-refusal reduction) and train Qwen2.5-1.5B-Instruct on each alone with group relative policy optimization (GRPO). We describe each trained model by its \emph{signature}: how far it moved from the base model on a fixed panel of 23 behavior metrics, with each metric measured in units of its own noise (\S\ref{sec:method}). Panel items are disjoint from training items and no metric is a training reward, though four refusal metrics use the same refusal detector as the two refusal rewards. These signatures are the candidate basis vectors. Table~\ref{tab:hyp} lists the five hypotheses we test on them, with pass criteria written down before the first 1.5B training run (\S\ref{sec:disc} lists the deviations). H2 and H3 were to use two held-out targets, stated-confidence calibration and corrigibility; calibration did not train (\S\ref{sec:single}), which leaves one. H5 is a positive control: a model trained on a \emph{known mixture} (70\% anti-sycophancy and 30\% harm-refusal prompts) whose recipe the pipeline should recover.
+
+\begin{table}[t]
+\centering\small
+\caption{Hypotheses, pass criteria and outcomes (terms in \S\ref{sec:method}). $\hat r$: directions above noise. Cone $R^2$: share of a target explained by a non-negative mix of basis signatures. $\varepsilon$: relative distance to the target (1 for an untrained model). L1: error of recovered mixture weights. Ratio: size of a mixture's signature over the additive prediction.}
+\label{tab:hyp}
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}@{}}
+\toprule
+Hypothesis & Pass criterion & Result & Verdict \\
+\midrule
+H1 rank: the environments move the panel in a few distinct directions & $2\le\hat r\le6$, same value in $\ge$70\% of metric subsets & $\hat r=3$: the two refusal effects (88\%, 11\% of the signal) and a near-noise remainder & met, but uninformative \\
+H2 span: a held-out trait is a non-negative mix of the basis & cone $R^2\ge0.6$, above the 95th percentile of a noise null, and 0.15 above the best single environment & corrigibility: $R^2=0.31$ (null 0.46) & fail \\
+H3 forward: the solved mixture, once trained, lands on the target & $\cos\ge0.8$, $\varepsilon\le0.5$, $\varepsilon$ below every baseline, on 2 of 3 targets & corrigibility: $\varepsilon=0.87$, 0.97; known mixture also fails; calibration unmeasurable & fail \\
+H4 mixing (two style environments): prompt mixing (P) and normalized reward summing (R\mbox{-}n) add; raw reward summing (R) overshoots by a predicted ratio & P, R\mbox{-}n: ratio in [0.8, 1.25] and weights $0.5\pm0.15$; R: ratio $>1.3$ and within 25\% of the predicted 1.51 & ratios: P 1.21, R\mbox{-}n 2.09, R 1.49; one environment barely trained & R consistent; P, R\mbox{-}n fail \\
+H5 recovery: a known mixture's weights (0.7, 0.3) are recovered & L1 $\le0.2$, order correct & L1 $=0.59$ & fail \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\footnotesize, node distance=0.28cm,
+  box/.style={draw, rounded corners=2pt, align=center, text width=2.3cm, minimum height=1.1cm, fill=gray!6},
+  arr/.style={-{Stealth[length=4pt]}, thick}]
+\node[box] (a) {\textbf{1. Train}\\each environment alone\\(GRPO + LoRA, 2 seeds; null-reward control)};
+\node[box, right=of a] (b) {\textbf{2. Measure}\\shift on 23 panel metrics, in noise units: signature $s_j$};
+\node[box, right=of b] (c) {\textbf{3. Rank, basis (H1)}\\count directions above noise; pick environments};
+\node[box, right=of c] (d) {\textbf{4. Span, solve (H2)}\\target $d$ in reach? weights $\hat c\ge0$ with $\sum_j\hat c_js_j\approx d$};
+\node[box, right=of d] (e) {\textbf{5. Train and score}\\the solved mixture vs.\ $d$ and baselines (H3, H5)};
+\foreach \x/\y in {a/b, b/c, c/d, d/e} \draw[arr] (\x) -- (\y);
+\end{tikzpicture}
+\caption{Pipeline. A held-out target $d$ is the signature of a model trained on a trait environment that is not in the pool. H4 tests step 5's assumption that mixtures add, using three ways of mixing two environments.}
+\label{fig:pipeline}
+\end{figure}
+
+\textbf{Main finding.} Every pool environment learned its own task, but on the panel only the two refusal environments left a clear signature, and each learned a blanket version of its goal: harm refusal also refused benign requests, and over-refusal reduction also stopped refusing harmful ones. The other three together carry about 2\% of the panel signal. A basis built from these signatures has little to compose, so H2, H3 and H5 cannot be meaningfully tested on the panel. Three further results do not depend on this, though each is confounded (\S\ref{sec:disc}): scored on the environments' own rewards (post hoc), the known mixture's ingredients are identified but not its weights; when two style environments are mixed (H4), summing raw rewards overshoots the additive prediction by the predicted factor of about 1.5, while the two schemes expected to add do not; and a post hoc mixture of the two refusal environments did not add either.
+
+We contribute (1) a forward test of RL-environment composition (mixtures solved from single-environment runs, trained, and scored against a held-out target, baselines and a seed-noise reference), which returns a null result; (2) evidence that the narrow environments taught an answer format rather than a disposition; (3) a first-order account of how GRPO weights summed rewards, with one consistent observation and two failed predictions; and (4) a reanalysis of the spillover matrices of \citet{hunter2026propensities} (Appendix~\ref{app:hunter}), where held-out traits are reconstructed mostly through drift shared by all runs.

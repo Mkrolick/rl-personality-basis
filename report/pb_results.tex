@@ -21,21 +21,3 @@ The original pool also contained the three style environments. After the first r
 \textbf{H3.} The solve returns a single environment, over-refusal reduction for 10 steps, a dose extrapolated below the first scored checkpoint. Trained, it misses ($\varepsilon=0.87$ and 0.97 on two seeds, about twice the seed ceiling): no better than the best point the cone offers ($\varepsilon=0.83$) and barely better than an untrained model ($\varepsilon=1$). The closed-loop correction does not help ($\varepsilon=0.97$), and the uniform basis mixture and fixed-instruction prompting overshoot ($\varepsilon=3.55$ and 1.95). Because the solve is one environment, the oracle single-environment baseline equals the cone optimum, so ``below every baseline'' could not have been met. H3 fails, as H2 implies.
 
 \textbf{H5.} The known mixture cannot be recovered, because anti-sycophancy is one of the near-invisible environments: on the panel the mixture looks like harm refusal alone ($\cos=0.99$). NNLS on the pool returns normalized weights of 0.40 and 0.37 for anti-sycophancy and harm refusal plus 0.22 on abstention, an L1 error of 0.59 against a threshold of 0.2; the 0.40 is a fit to a very small signature, not a detection. The mixture did learn anti-sycophancy in format (reward 0.93, base 0.26). H5 fails.
-
-\subsection{Composition operators (H4)}
-\begin{wrapfigure}{r}{0.36\linewidth}
-\vspace{-8pt}\centering
-\includegraphics[width=\linewidth]{figures/fig_h4.pdf}
-\caption{H4, brevity+hedging: norm ratio against the additive prediction. Bars: mean of two seeds; dots: seeds; dashed: prediction (1 for P and R-n; 1.51 for R); shaded: pass band for P and R-n.}
-\label{fig:h4}
-\vspace{-8pt}
-\end{wrapfigure}
-\emph{Takeaway: raw reward summing overshot by the predicted amount and the two operators expected to add did not; but one environment barely trained and the test is confounded, so this is weak evidence for the variance account.}
-
-We mixed brevity and hedging at equal weights with each operator (Fig.~\ref{fig:h4}; two seeds each, both values given). \emph{(R) Raw summing should overshoot}: from reward SDs measured on base-model samples (0.215 and 0.072, correlation 0.31), $\omega$ predicts a norm ratio of 1.51 and weights (0.87, 0.29); we observe ratios of 1.45 and 1.52 and fitted weights (0.78, 0.33), consistent on both seeds. \emph{(P) Prompt mixing should add}: the ratios are 1.26 and 1.16 (pass band [0.8, 1.25]; seed 0 is just outside), but the fitted weights are (0.71, 0.01), so hedging is absent rather than present at half weight. Fails. \emph{(R-n) Normalized summing should remove the overshoot}: it overshot most, with ratios of 1.80 and 2.39 and weights (0.97, 0.72). Fails.
-
-Three things limit what (R)'s agreement shows. Hedging barely trained on its own (held-out reward 0.05 to 0.10), so all three tests mostly probe how brevity is scaled. Every operator overshoots, brevity alone reaches 89\% of its final signature by step 150, and both style rewards carry the same no-refusal guard at full strength in every mixture, so saturation and the shared guard may explain the size as well as $\omega$ does. And a 0.5B pilot had shown an overshoot for this pair (ratio 1.68) before the criterion was written, so only the predicted size, not the direction, was a blind prediction.
-
-\textbf{Post hoc: mixing the two refusal environments.} H5's mixture had a component the panel cannot see and H4's had one that barely trained, so we also trained a prompt mixture of the two refusal environments at $\pi=(0.5,0.5)$ (two seeds; Appendix~\ref{app:recon}). It does not add: its signature takes over-refusal reduction only (fitted weights 0.00 and 0.61), although both components trained in format. The two seeds disagree ($\varepsilon_{\text{seed}}=0.66$) and the two signatures oppose each other, so this is weak evidence.
-
-\input{pb_informat}
