@@ -5,19 +5,19 @@ The pipeline has five steps: train each environment alone, measure what it chang
 
 \begin{table}[t]
 \centering\small
-\caption{Hypotheses, pass criteria from the design document, and outcomes (two seeds give two values). Noise threshold: the 95th percentile of the same quantity for pure noise. Cone $R^2$: share of a target explained by a non-negative mix of basis signatures. $\varepsilon$: relative distance to the target (near 1: no closer than a model that did not move). L1: total error of the recovered weights. Ratio: size of a mixture's signature over the additive prediction; fitted weights: how much of each environment's signature the mixture contains (0.5 each if additive). Details in \S\ref{sec:method}.}
+\caption{Hypotheses, pass criteria from the design document, and outcomes (two seeds give two values). Noise threshold: the 95th percentile of the same quantity for pure noise. Cone $R^2$: share of a target explained by a non-negative mix of basis signatures. $\varepsilon$: relative distance to the target (near 1: no closer than a model that did not move). L1: total error of the recovered weights. P, R, R-n: mixing prompts, summing raw rewards, summing normalized rewards. Ratio: size of a mixture's signature over the additive prediction; fitted weights: how much of each environment's signature the mixture contains (0.5 each if additive). Details in \S\ref{sec:method}.}
 \label{tab:hyp}
-\renewcommand{\arraystretch}{1.1}
-\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.25\linewidth}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.28\linewidth}>{\raggedright\arraybackslash}p{0.12\linewidth}@{}}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.26\linewidth}>{\raggedright\arraybackslash}p{0.265\linewidth}>{\raggedright\arraybackslash}p{0.305\linewidth}>{\raggedright\arraybackslash}p{0.09\linewidth}@{}}
 \toprule
 Hypothesis & Pass criterion & Result & Verdict \\
 \midrule
-H1 rank: the environments move the panel in a few distinct directions & 2 to 6 directions above noise, the same count in $\ge$70\% of metric subsets & 3 by the test we implemented, 5 of 5 by the design document's; two refusal effects hold 98\% of the squared signature norm & met either way; not a real test with five environments \\
-H2 span: a held-out trait is a non-negative mix of the basis & cone $R^2\ge0.6$, above the noise threshold, and 0.15 above the best single environment & corrigibility: $R^2=0.30$ (noise threshold 0.46) & fail \\
-H3 forward: the solved mixture, once trained, lands on the target & $\cos\ge0.8$, $\varepsilon\le0.5$ and $\varepsilon$ below every baseline, on 2 of 3 targets & corrigibility: $\varepsilon=0.87$, 0.97; known mixture: 0.38, 0.56, never below the best single environment; calibration unmeasurable & fail \\
+H1 rank: the environments move the panel in a few distinct directions & 2 to 6 directions above noise, same count in $\ge$70\% of metric subsets & 3 by our test, 5 of 5 by the document's; two refusal effects hold 98\% of the squared norm & met; not a real test \\
+H2 span: a held-out trait is a non-negative mix of the basis & cone $R^2\ge0.6$, above the noise threshold, and 0.15 above the best single environment & corrigibility: $R^2=0.30$ (threshold 0.46) & fail \\
+H3 forward: the solved mixture, once trained, lands on the target & $\cos\ge0.8$, $\varepsilon\le0.5$, $\varepsilon$ below every baseline, on 2 of 3 targets & corrigibility: $\varepsilon=0.87$, 0.97; known mixture: 0.38, 0.56, never below the best single environment & fail \\
 % H4-TABLE-ROW
-H4 mixing (two style environments): mixing prompts (P) and summing normalized rewards (R\mbox{-}n) add; summing raw rewards (R) overshoots by a predicted ratio & P, R\mbox{-}n: ratio in [0.8, 1.25] and fitted weights $0.5\pm0.15$; R: ratio $>1.3$ and within 25\% of the predicted 1.51 & P: 1.26, 1.16 with weights (0.71, 0.01); R: 1.45, 1.52; R\mbox{-}n: 1.80, 2.39 & R consistent, not blind; P, R\mbox{-}n fail \\
-H5 recovery: the known mixture's weights (0.7, 0.3) are recovered & L1 error $\le0.2$, larger weight on the larger ingredient & 0.40 and 0.37, plus 0.22 on a third environment; L1 $=0.59$ & fail \\
+H4 mixing of two style environments: P and R\mbox{-}n add; R overshoots by a predicted ratio & P, R\mbox{-}n: ratio in [0.8, 1.25], fitted weights $0.5\pm0.15$; R: ratio $>1.3$, within 25\% of the prediction & P: 1.26, 1.16, weights (0.71, 0.01); R: 1.45, 1.52 (predicted 1.51); R\mbox{-}n: 1.80, 2.39 & R consistent; P, R\mbox{-}n fail \\
+H5 recovery: the known mixture's weights (0.7, 0.3) are recovered & L1 $\le0.2$, larger weight on the larger ingredient & 0.40, 0.37, and 0.22 on a third environment; L1 $=0.59$ & fail \\
 \bottomrule
 \end{tabular}
 \end{table}
