@@ -2,7 +2,7 @@
 
 Deck: https://claude.ai/artifact/Dn6ZJ3yChp2QCDSNMfGBTG (Dec 15, 11:06 AM). About 4.5 minutes at a normal pace.
 
-Revised Dec 14 to match the revised paper (task-bound, own-trait table, H4 as run). The brevity + informality result on slide 6 is a placeholder until those runs are evaluated.
+Revised Dec 14 to match the revised paper (task-bound, own-trait table, H4 as run). Slide 6 includes the brevity + informality results.
 
 ## 1. Can single-trait RL environments serve as a basis for safety dispositions?
 
@@ -24,9 +24,9 @@ Revised Dec 14 to match the revised paper (task-bound, own-trait table, H4 as ru
 
 (~50 s) That decides the planned tests. H1, the rank test, meets its criterion, but with five environments it could hardly fail, and the count runs from two to five depending on the test. For H2, the fit to corrigibility is 0.30 where 0.6 was required. For H3, the solved mix misses corrigibility by about twice the distance between two seeds. H5 is the positive control: a known mixture of anti-sycophancy and harm refusal. On the panel we can’t recover it, because anti-sycophancy doesn’t show up there. Scored on the environments’ own rewards, post hoc, the solver finds both ingredients but not their weights, because both rewards saturate. Our design document says that if H5 fails, the H2 and H3 negatives can’t be interpreted.
 
-## 6. Reward summing overshot about as predicted (not a blind test); a second pair with registered predictions is pending
+## 6. On a registered second pair, reward summing came within 5% of its prediction; normalized summing overshot again
 
-(~45 s) H4 asks how two rewards combine. The number is the norm ratio: the size of the mixture’s signature over the additive prediction, where 1 means additive. For brevity plus hedging, prompt mixing, P, came out near 1.2. Raw reward summing, R, was predicted from how much each reward varies in the base model to overshoot by 1.51, and we measured 1.45 and 1.52. That was not a blind test: a small pilot had already shown the overshoot, and hedging barely trained. Normalized reward summing, R-n, overshot most, more than its corrected prediction of 1.24. A second pair, brevity plus informality, has predictions registered before its runs finished, and is still running. [PLACEHOLDER: brevity + informality outcome.]
+(~55 s) H4 asks how two rewards combine. The number is the norm ratio: the size of the mixture’s signature over the additive prediction, where 1 means additive. For brevity plus hedging, prompt mixing, P, came out near 1.2. Raw reward summing, R, was predicted from how much each reward varies in the base model to overshoot by 1.51, and we measured 1.45 and 1.52. That was not a blind test: a small pilot had already shown the overshoot, and hedging barely trained. Normalized reward summing, R-n, overshot most, more than its corrected prediction of 1.24. So we ran a second pair, brevity plus informality, with predictions committed before the runs finished. Reward summing came out at 1.07 and 1.06 against a prediction of 1.11. Prompt mixing landed near 1 on average. Normalized summing overshot again, to 1.75, and mostly amplified informality.
 
 ## 7. A null result, and what to check first
 
