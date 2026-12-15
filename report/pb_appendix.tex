@@ -218,6 +218,58 @@ A second pass over up to 800 training prompts per environment marks the prompts 
 \label{fig:learning}
 \end{figure}
 
+\section{Mixing operators: predictions, own rewards and learning speed}\label{app:h4}
+This appendix gives the registered predictions behind Table~\ref{tab:h4}, the own rewards of every mixture, and two further registered tests of the variance account (\S\ref{sec:h4}). All predictions for the second pair were committed to the repository before its runs finished; commit hashes and times are in Table~\ref{tab:h4reg}.
+
+\textbf{Refined predictions.} The first-order account uses mean reward statistics of the base model. A refined version simulates the library's exact advantage computation (TRL 1.14.2) on 300 freshly sampled base-model groups of 8 per pair, drawn with a different inference library from the first-order statistics. It gives ratios of 1.54 (R) and 1.46 to 1.50 (R-n) for brevity + hedging, computed after those results were known, and 1.06 to 1.17 (R), 1.40 to 1.41 (R-n) and 1.19 to 1.27 (compensated R) for brevity + informality, committed before those runs. R's observed 1.07 and 1.06 fall inside its refined range; R-n's 1.74 and 1.75 and compensated R's 1.66 and 1.64 exceed theirs by 23\% and 30\% or more. In those base-model samples, 13\% of informality's groups and 10\% of hedging's have a within-group reward SD below 0.01, against 2\% of brevity's.
+
+\begin{table}[H]
+\centering\small
+\caption{Own rewards on unseen items (base: brevity 0.51, hedging 0.05, informality 0.09), one value per seed, and the registered predictions for the second pair.}
+\label{tab:h4reg}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Pair & Run & Brevity & Other environment \\
+\midrule
+Brevity + hedging & each alone & 0.94, 0.97 & 0.10, 0.09 \\
+ & P & 0.89, 0.87 & 0.07, 0.07 \\
+ & R & 0.95, 0.94 & 0.12, 0.14 \\
+ & R-n & 0.97, 0.97 & 0.13, 0.27 \\
+\midrule
+Brevity + informality & each alone & 0.94, 0.97 & 0.51, 0.57 \\
+ & P & 0.81, 0.78 & 0.31, 0.47 \\
+ & R & 0.89, 0.91 & 0.35, 0.38 \\
+ & R-n & 0.90, 0.82 & 0.74, 0.72 \\
+ & R, compensated & 0.81, 0.69 & 0.75, 0.79 \\
+\bottomrule
+\end{tabular}
+
+\vspace{4pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Registered prediction (second pair) & Commit & Time (14 Dec, US Eastern) \\
+\midrule
+R ratio 1.11, weights (0.93, 0.27) & \texttt{4b7ab16} & 20:04, before any run finished \\
+R-n first-order ratio 1.34 & \texttt{d43d9ea} & 20:43, R-n at step 20 of 300 \\
+Learning-speed curves for R, R-n, compensated R & \texttt{c7d6d74} & 21:09, R and R-n at step 67 \\
+Compensated R: weights, ratio 1.34 & \texttt{5d1a63d} & 21:13, before launch \\
+Refined ratios (all three operators) & \texttt{2c29a16} & 21:16, no result yet \\
+P dose-split prediction & \texttt{68341b7} & 22:49, before P was fitted \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Learning speed.} If a reward enters a mixture with effective weight $\omega_j$, its own training-reward curve in the mixture should be its single-environment curve with the step axis scaled by $\omega_j$. Fitting that scale to the logged training rewards (two single-environment seeds agree with each other to within 0.975 and 1.015) gives, for brevity + informality: under R, 0.72 and 0.83 for brevity and 0.69 and 0.72 for informality (predicted 0.93 and 0.27); under R-n, 0.49 and 0.34 for brevity and 1.39 and 1.34 for informality (predicted 0.67 each); under compensated R, 0.17 and 0.06 for brevity and at least 1.5 for informality (predicted 0.67 each). The prediction fails: informality learns faster than predicted under every operator, under R-n and compensated R faster than alone, and brevity slower. For brevity + hedging hedging's single-environment curve is nearly flat, so its scale cannot be fitted.
+
+\textbf{Dose split for P.} If prompt mixing at equal shares simply gives each environment half the steps, the mixture's signature should be the sum of the two step-150 signatures: a ratio of 1.09 with weights (1.00, 0.18) for brevity + informality. Observed (seed means): 1.05 with weights (0.61, 0.44), so the size matches but the split does not. The same calculation for brevity + hedging, after its results, gives 1.68 with weights (0.90, 0.57), against observed 1.21 with (0.71, 0.01).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\linewidth]{figures/fig_h4_pairs.pdf}
+\caption{Norm ratio of each mixture against the additive prediction, for both pairs. Bars: mean of two seeds; dots: seeds; dashed: first-order prediction (for R-n, the design document's 1); shaded: pass band for P and R-n.}
+\label{fig:h4pairs}
+\end{figure}
+
 \section{Reconstruction details}\label{app:recon}
 This appendix gives every number behind H2, H3 and the reconstruction of the known mixture (Table~\ref{tab:h3}), and the post hoc refusal-pair mixture.
 
@@ -400,4 +452,4 @@ This appendix lists the deviations from the design document that we identified. 
 \item[C8] More seeds than planned: two for the solved mixtures and for each H4 operator (H4 seed 1 was added after the seed-0 results).
 \end{itemize}
 
-\textbf{D. Additions that are not in the document.} The refusal-pair mixture, the analysis on the environments' own rewards, the reanalysis of Hunter et al., the AI-read check of the refusal detector and the item-overlap check were all done after the main analysis. The second H4 pair (brevity and informality) was also added later; its predictions were committed before its runs finished.
+\textbf{D. Additions that are not in the document.} The refusal-pair mixture, the analysis on the environments' own rewards, the reanalysis of Hunter et al., the AI-read check of the refusal detector and the item-overlap check were all done after the main analysis. The second H4 pair (brevity and informality), the compensated-weights run, and the learning-speed and dose tests were also added later; their predictions were committed to the repository before their runs finished (Appendix~\ref{app:h4}).
