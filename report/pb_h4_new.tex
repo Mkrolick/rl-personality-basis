@@ -1,27 +1,19 @@
 \subsection{Mixing operators (H4)}\label{sec:h4}
-\emph{Takeaway: for brevity + hedging, raw reward summing overshot the additive prediction by about the predicted factor, but that prediction was not blind and the test is confounded; prompt mixing and normalized summing did not behave as predicted.}
-
-We mixed two style environments at equal weights with each operator and compared the mixture's signature with the additive prediction $\tfrac12s_1+\tfrac12s_2$ (Table~\ref{tab:h4}; two seeds per mixture).
+\emph{Takeaway: for brevity + hedging, raw reward summing overshot the additive prediction by about the predicted factor, but that prediction was not blind and the pair is a weak test; prompt mixing and normalized summing did not behave as predicted.}
 
 \begin{table}[t]
 \centering\small
-\caption{H4: norm ratio and fitted weights of each mixture against the additive prediction, one value per seed. Predictions are first-order (\S\ref{sec:method}). $^a$For R-n as implemented, which rescales the summed advantage over the batch; the design document's version without rescaling (predicted ratio 1, weights 0.5) was not run.}
+\caption{H4: each mixture against the additive prediction $\tfrac12s_1+\tfrac12s_2$, one value per seed. Predicted ratios are first-order (\S\ref{sec:method}). $^a$For R-n as run, with batch rescaling; the design document's version without it (predicted ratio 1) was not run.}
 \label{tab:h4}
-\begin{tabular}{@{}llcccc@{}}
+\begin{tabular}{@{}llccc@{}}
 \toprule
- & & \multicolumn{2}{c}{Norm ratio} & \multicolumn{2}{c}{Weights (brevity, other)} \\
-\cmidrule(lr){3-4}\cmidrule(l){5-6}
-Pair & Operator & predicted & observed & predicted & fitted \\
+Pair & Operator & Predicted ratio & Observed ratio & Fitted weights (brevity, other) \\
 \midrule
-Brevity + hedging & P & 1 & 1.26, 1.16 & (0.50, 0.50) & (0.75, 0.02), (0.68, 0.00) \\
- & R & 1.51 & 1.45, 1.52 & (0.87, 0.29) & (0.79, 0.26), (0.78, 0.40) \\
- & R-n & 1.24$^a$ & 1.80, 2.39 & (0.62, 0.62)$^a$ & (0.96, 0.42), (0.99, 1.02) \\
+Brevity + hedging & P & 1 & 1.26, 1.16 & (0.75, 0.02), (0.68, 0.00) \\
+ & R & 1.51 & 1.45, 1.52 & (0.79, 0.26), (0.78, 0.40) \\
+ & R-n & 1.24$^a$ & 1.80, 2.39 & (0.96, 0.42), (0.99, 1.02) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Brevity + hedging.} \emph{R, raw summing:} from reward SDs measured on base-model samples (0.215 and 0.072, correlation 0.31) the variance account predicts a norm ratio of 1.51; we observe 1.45 and 1.52, with fitted weights near the predicted ones. \emph{P, prompt mixing:} the ratios are close to the pass band [0.8, 1.25], but the fitted weights show that hedging is absent rather than present at half weight, so P fails. \emph{R-n, normalized summing:} it overshoots most. As implemented, R-n rescales the summed advantage over the batch, for which the account predicts 1.24, not the 1 that the design document predicted for a version without rescaling; the observed 1.80 and 2.39 exceed both.
-
-Three things limit what R's agreement shows. Hedging barely trained on its own (own reward 0.05 to 0.10), so all three tests mostly probe how brevity is scaled. Brevity alone reaches 89\% of its final signature by step 150, and each style reward is set to zero when a refusal is detected, in every mixture, so saturation and this shared guard may explain the size as well as the account does. And the prediction was not blind: a 0.5B pilot had shown an overshoot of 1.68 for this pair before the criterion was written.
-
-\textbf{Post hoc: mixing the two refusal environments.} H5's mixture has an ingredient the panel does not register and H4's has one that barely trained, so we also trained a prompt mixture of the two refusal environments at equal shares (two seeds; Appendix~\ref{app:recon}). It does not add: its signature takes over-refusal reduction only (fitted weights 0.00 and 0.77; 0.00 and 0.44), although both ingredients trained on their own rewards. The two seeds disagree ($\varepsilon_{\text{seed}}=0.66$) and the two signatures oppose each other, so this is weak evidence.
+We mixed two style environments at equal weights with each operator, two seeds each (Table~\ref{tab:h4}); the variance account of \S\ref{sec:method} predicts each norm ratio from reward statistics of the base model. For brevity + hedging, R matched its prediction on both seeds. P stayed near the additive size, but hedging is absent from it (fitted weight 0.01), so it fails. R-n overshot most, beyond even the 1.24 that the account gives for the rescaled operator that was run. This pair is a weak test: hedging barely trained alone (own reward 0.05 to 0.10), brevity saturates (89\% of its final signature by step 150), and a 0.5B pilot had already shown an overshoot of 1.68, so R's prediction was not blind. A post hoc prompt mixture of the two refusal environments did not add either: its signature is over-refusal reduction's alone, and its two seeds disagree (Appendix~\ref{app:recon}).
