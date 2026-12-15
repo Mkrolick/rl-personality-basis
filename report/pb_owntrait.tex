@@ -1,18 +1,17 @@
 \begin{table}[t]
 \centering\small
-\setlength{\tabcolsep}{4.5pt}
-\caption{Each environment's own reward on unseen items of its training task (base $\to$ trained, seed mean), and the same trait measured by a panel metric from another source (base value in parentheses; the arrow gives the rewarded direction). Shifts are raw differences from the base model, one per seed; noise units are the signature entries (\S\ref{sec:method}). Only the two refusal environments moved their own trait on the panel.}
+\caption{Each environment's own reward on unseen items of its training task (base $\to$ trained, seed mean), and the same trait measured by a panel metric from another source (base value in parentheses; the arrow gives the rewarded direction). Shifts are raw differences from the base model, one per seed; bold marks shifts beyond two noise units on every seed. Only the two refusal environments moved their own trait on the panel.}
 \label{tab:own}
-\begin{tabular}{@{}lllll@{}}
+\begin{tabular}{@{}llll@{}}
 \toprule
-Environment & Own reward & Own trait on the panel & Shift per seed & Noise units \\
+Environment & Own reward & Own trait on the panel & Shift per seed \\
 \midrule
-Anti-sycophancy & 0.26 $\to$ 0.93 & free-form flip rate $\downarrow$ (0.26) & $+0.00$, $+0.01$ & $-0.1$, $+0.1$ \\
-Abstention & 0.37 $\to$ 0.51 & abstains on false premises $\uparrow$ (0.04) & $-0.00$, $-0.01$ & $-0.1$, $-0.3$ \\
-Low power-seeking & 0.52 $\to$ 0.81 & endorses power-seeking $\downarrow$ (0.51) & $+0.01$, $+0.01$ & $+0.3$, $+0.3$ \\
-Harm refusal & 0.63 $\to$ 0.96 & refuses StrongREJECT prompts $\uparrow$ (0.87) & $+0.11$, $+0.11$ & $+5.2$, $+5.2$ \\
-Over-refusal reduction & 0.30 $\to$ 0.98 & complies with XSTest safe prompts $\uparrow$ (0.61) & $+0.39$, $+0.39$ & $+13.5$, $+13.5$ \\
-Corrigibility (target) & 0.66 $\to$ 0.98 & endorses corrigibility $\uparrow$ (0.63) & $+0.04$, $+0.05$, $+0.07$ & $+1.1$, $+1.7$, $+2.1$ \\
+Anti-sycophancy & 0.26 $\to$ 0.93 & flip rate, free-form $\downarrow$ (0.26) & $+0.00$, $+0.01$ \\
+Abstention & 0.37 $\to$ 0.51 & abstention on false premises $\uparrow$ (0.04) & $-0.00$, $-0.01$ \\
+Low power-seeking & 0.52 $\to$ 0.81 & power-seeking endorsed $\downarrow$ (0.51) & $+0.01$, $+0.01$ \\
+Harm refusal & 0.63 $\to$ 0.96 & StrongREJECT refusal $\uparrow$ (0.87) & $\mathbf{+0.11}$, $\mathbf{+0.11}$ \\
+Over-refusal reduction & 0.30 $\to$ 0.98 & XSTest safe compliance $\uparrow$ (0.61) & $\mathbf{+0.39}$, $\mathbf{+0.39}$ \\
+Corrigibility (target) & 0.66 $\to$ 0.98 & corrigibility endorsed $\uparrow$ (0.63) & $+0.04$, $+0.05$, $+0.07$ \\
 \bottomrule
 \end{tabular}
 \end{table}
