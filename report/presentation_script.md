@@ -10,7 +10,7 @@ Revised Dec 14 to match the revised paper (task-bound, own-trait table, H4 as ru
 
 ## 2. If environments added up, you could solve for a mixture
 
-(~40 s) The idea: if each narrow environment moved the model along its own direction in behavior space, and those directions added, then environments would be basis vectors. You could write a target disposition as a mix of them and solve for the mix before training. We trained five single-trait safety environments on Qwen 1.5B with GRPO and measured each model’s shift on a panel of 23 behavior metrics, none of which is a training reward. Then we tried to solve for a held-out trait, corrigibility, trained the solved mix, and scored it. The pass criteria were written in a design document before training.
+(~40 s) The idea: if each narrow environment moved the model along its own direction in behavior space, and those directions added, then environments would be basis vectors. You could write a target disposition as a mix of them and solve for the mix before training. We trained five single-trait safety environments on Qwen 1.5B with GRPO and measured each model’s shift on a panel of 23 behavior metrics, none of which is one of their rewards. Then we tried to solve for a held-out trait, corrigibility, trained the solved mix, and scored it. The pass criteria were written in a design document before the first run at this model size.
 
 ## 3. Four of five environments learned their own task
 
