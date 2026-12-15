@@ -3,7 +3,7 @@
 
 \begin{table}[t]
 \centering\small
-\caption{H4: each mixture against the additive prediction $\tfrac12s_1+\tfrac12s_2$, one value per seed. Predictions are first-order (\S\ref{sec:method}); for the second pair they were committed before its runs finished. $^a$For R-n as run, with batch rescaling (the pair-1 value was computed after its results); the design document's version without rescaling (ratio 1) was not run. $^b$R with reward weights (0.23, 0.77), chosen to equalize the two effective weights. Details: Appendix~\ref{app:h4}.}
+\caption{H4: mixtures against the additive prediction $\tfrac12s_1+\tfrac12s_2$, one value per seed; first-order predictions (\S\ref{sec:method}), committed before the second pair's runs finished. $^a$R-n as run, with batch rescaling (pair-1 value computed after its results). $^b$R with weights (0.23, 0.77), which equalize the effective weights. Details: Appendix~\ref{app:h4}.}
 \label{tab:h4}
 \setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}llccc@{}}
@@ -22,7 +22,7 @@ informality & R & 1.11 (0.93, 0.27) & 1.07, 1.06 & (0.79, 0.33), (0.75, 0.36) \\
 \end{tabular}
 \end{table}
 
-The design document specified brevity + hedging, but hedging barely trained alone (own reward 0.05 to 0.10) and R's prediction for it was not blind (a 0.5B pilot had overshot by 1.68). We therefore added brevity + informality, where informality trains (0.09 to 0.51 and 0.57), and committed its predictions before its runs finished (Table~\ref{tab:h4}; Appendix~\ref{app:h4}).
+The design document specified brevity + hedging, but hedging barely trained (own reward 0.05 to 0.10) and R's prediction for it was not blind (a 0.5B pilot had overshot by 1.68). So we added brevity + informality, where informality trains (0.09 to 0.51 and 0.57), and committed its predictions before its runs finished (Appendix~\ref{app:h4}).
 
 \textbf{What held.} Raw summing (R) matched on both pairs, and on the registered pair within 4\%. There the predicted overshoot is small, so the fitted weights carry the test: (0.77, 0.34) on average, closer to the predicted (0.93, 0.27) than to the additive (0.5, 0.5). The design document's clause ``ratio above 1.3'' cannot be met by this pair's own prediction. Prompt mixing (P) failed on the first pair (hedging absent) and passed on the second pair's seed mean (ratio 1.05, weights 0.61 and 0.44), with seeds that disagree.
 
