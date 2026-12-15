@@ -1,0 +1,22 @@
+{
+ "envs": [
+  "brevity",
+  "informality"
+ ],
+ "prediction": "s_P(300) = s_e1(150) + s_e2(150), seed means",
+ "predicted_norm_ratio": 1.089629464691889,
+ "predicted_fitted_weights": [
+  0.9960673089398174,
+  0.1756611375494323
+ ],
+ "ck150_over_300_norm": [
+  0.8930426880012108,
+  0.3344225158788897
+ ],
+ "tags_used": [
+  "brevity_s0_ck150",
+  "brevity_s1_ck150",
+  "informality_s0_ck150",
+  "informality_s1_ck150"
+ ]
+}

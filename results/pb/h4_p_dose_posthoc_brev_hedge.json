@@ -1,0 +1,22 @@
+{
+ "envs": [
+  "brevity",
+  "hedging"
+ ],
+ "prediction": "s_P(300) = s_e1(150) + s_e2(150), seed means",
+ "predicted_norm_ratio": 1.6793613045424163,
+ "predicted_fitted_weights": [
+  0.9046707624490682,
+  0.5678655932525657
+ ],
+ "ck150_over_300_norm": [
+  0.8930426880012108,
+  0.7114192412998921
+ ],
+ "tags_used": [
+  "brevity_s0_ck150",
+  "brevity_s1_ck150",
+  "hedging_s0_ck150",
+  "hedging_s1_ck150"
+ ]
+}

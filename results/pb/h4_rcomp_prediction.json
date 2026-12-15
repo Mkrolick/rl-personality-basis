@@ -1,0 +1,33 @@
+{
+ "run": "Rcomp_brev_inf_s{0,1}: raw reward summing (sum_then_normalize, scale_rewards=group) with variance-compensating weights",
+ "flags": "--envs brevity informality --shared --weights 0.2263 0.7737 --seed s --save-steps 50",
+ "weights_rule": "w_j proportional to 1/tau_j, tau from results/pb/omega_brev_inf.json (base-model mean within-group SDs, the same inputs as the registered R prediction)",
+ "weights": [
+  0.2262501288156033,
+  0.7737498711843966
+ ],
+ "tau": [
+  0.21533488089977615,
+  0.06296549615897296
+ ],
+ "cov": 0.00144814932287582,
+ "predicted_omega": [
+  0.6721237115263157,
+  0.6721237115263157
+ ],
+ "predicted_norm_ratio_vs_additive_0.5_0.5": 1.3442474230526313,
+ "predicted_fitted_weights": [
+  0.6721237115263157,
+  0.6721237115263157
+ ],
+ "predicted_learning_speed_scale": {
+  "brevity": 0.6721237115263157,
+  "informality": 0.6721237115263157
+ },
+ "predicted_final_window_own_reward": {
+  "brevity": 0.9485743560886384,
+  "informality": 0.3674408698129655
+ },
+ "claim": "compensated R should reproduce R-n's first-order prediction (ratio 1.34, weights 0.67/0.67); informality's own-reward curve should follow its single curve at time scale 0.67 rather than 0.27 under equal-weight R",
+ "timing": "committed before the Rcomp runs were launched"
+}
