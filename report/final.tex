@@ -2,7 +2,7 @@
 \usepackage[preprint]{neurips_2024}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
-\usepackage{hyperref}
+\usepackage[hidelinks]{hyperref}
 \usepackage{url}
 \usepackage{booktabs}
 \usepackage{amsfonts}
@@ -12,9 +12,9 @@
 \usepackage{xcolor}
 \usepackage{tikz}
 \usepackage{wrapfig}
+\usepackage{array}
+\usepackage{float}
 \usetikzlibrary{positioning,arrows.meta}
-\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
-\newcommand{\res}[1]{\textcolor{blue}{[RESULT: #1]}}
 
 \title{Custom project: Can Single-Trait RL Environments\\Serve as a Basis for Safety Dispositions?}
 
@@ -29,16 +29,15 @@
 \maketitle
 
 \begin{abstract}
-If narrow reinforcement-learning (RL) environments acted as building blocks for a model's behavior, a desired safety profile could be reached by solving for a mixture of environments instead of by trial and error. We test this by training Qwen2.5-1.5B-Instruct with GRPO on five single-trait safety environments (such as resisting sycophancy and refusing harmful requests) and measuring each trained model's shifts on 23 held-out behavior metrics. The main result is null and limits what the rest of the study can test: every environment learned its own task, but only the two refusal environments visibly moved the metrics, each in a blanket way (harm refusal also refused benign requests; over-refusal reduction also complied with harmful ones), and the other three left traces near the noise level. On these metrics the environments are not usable building blocks. On the environments' own rewards (post hoc), a known mixture's ingredients are identified but not its weights, because both components saturate. Of three ways to mix two style environments in GRPO, raw reward summing overshoots by about the factor a reward-variance argument predicts and the two expected to add do not, though one of the two environments barely trained.
+If narrow reinforcement-learning (RL) environments acted as building blocks for a model's behavior, a desired safety profile could be reached by solving for a mixture of environments instead of by trial and error. We test this by training Qwen2.5-1.5B-Instruct with group relative policy optimization (GRPO) on five single-trait safety environments (such as resisting sycophancy and refusing harmful requests) and measuring each trained model's shifts on 23 held-out behavior metrics. The main result is null and limits what the rest of the study can test. Every pool environment learned its own task, but only the two refusal environments clearly moved the metrics, each in a blanket way (harm refusal also refused benign requests; over-refusal reduction also stopped refusing harmful ones); the other three left small shifts, a few of which replicate across seeds. On these metrics the environments are not usable building blocks: the one measurable held-out trait could not be reached, and a known mixture's recipe was not recovered. The evidence suggests the three narrow environments taught an answer format rather than a disposition, which we did not test directly. Where a mixture's effect was visible it was not additive, though each such case is confounded. Scored on the environments' own rewards, a known mixture's ingredients are identified but not its weights. When two style environments are mixed, summing their raw rewards moves the model about 1.5 times as far as the additive prediction, the size a reward-variance argument predicts, while two mixing schemes expected to be additive are not; one of the two environments barely trained.
 \end{abstract}
 
 \input{pb_body}
-\input{pb_envtable}
 
 \begin{figure}[t]
 \centering
 \includegraphics[width=0.93\linewidth]{figures/fig_signatures.pdf}
-\caption{Signatures $s_j$ (\S\ref{sec:method}; noise-SD units) of the safety environments, targets, known mixture and null on the 23 panel metrics (T: transfer, U: unrewarded; \S\ref{sec:setup}). Style environments: Fig.~\ref{fig:sigstyle}. Symmetric-log color scale, linear within $\pm2$; cells with $|s|\ge5$ labeled.}
+\caption{Signatures $s_j$ of the safety environments, the targets, the known mixture and the null runs on the 23 panel metrics, in units of each metric's noise scale (\S\ref{sec:method}; T: transfer, U: unrewarded). Red: the metric rose; blue: it fell. Only the two refusal rows have large cells. Symmetric-log color scale, linear within $\pm2$; cells with $|s|\ge5$ are labeled. Style environments: Fig.~\ref{fig:sigstyle}.}
 \label{fig:sig}
 \end{figure}
 

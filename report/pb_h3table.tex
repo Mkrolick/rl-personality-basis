@@ -1,31 +1,29 @@
-\begin{table}[t]\footnotesize
-\begin{minipage}[c]{0.33\linewidth}
-\caption{Held-out reconstruction against the safety basis (H2, H3; terms in \S\ref{sec:method}). $\varepsilon_{\text{seed}}$: seeds 0 vs.\ 1 (other pairs 0.40, 0.49). Best point in span: NNLS fit of the target on the basis signatures. Solve prediction: $M_B^\top\hat c$ for the planned $\hat c$ (corrigibility: solved before its third seed; known mixture: step budget computed in two-seed noise units for a one-seed target, a dose $1/\sqrt2$ too small, which the closed loop corrects). $^a$One environment: over-refusal reduction for 10 steps (corrigibility) or harm refusal for 65 steps (known mixture); closed loop: 15 and 90 steps. Pass: $\cos\ge0.8$, $\varepsilon\le0.5$, and $\varepsilon$ below every baseline.}
+\begin{table}[t]
+\centering\small
+\caption{Reconstruction of held-out targets from the safety basis (H2, H3). $\cos$ and $\varepsilon$ compare each model's signature with the target; an untrained model scores $\varepsilon=1$. Seed ceiling: one target seed against another (corrigibility seeds 0 and 1; the other pairs give 0.40 and 0.49). Best point in span: the closest non-negative mix of basis signatures. $^a$The solve is one environment in both cases: over-refusal reduction for 10 steps (corrigibility) and harm refusal for 65 steps (known mixture); closed loop: 15 and 90 steps. H3 passes if $\cos\ge0.8$, $\varepsilon\le0.5$ and $\varepsilon$ is below every baseline.}
 \label{tab:h3}
-\end{minipage}\hfill
-\begin{minipage}[c]{0.64\linewidth}\centering
-\resizebox{\linewidth}{!}{%
 \begin{tabular}{@{}lcccc@{}}
 \toprule
- & \multicolumn{2}{c}{Corrigibility} & \multicolumn{2}{c}{Known mixture (H5 target)} \\
+ & \multicolumn{2}{c}{Corrigibility} & \multicolumn{2}{c}{Known mixture (one seed)} \\
 \cmidrule(lr){2-3}\cmidrule(l){4-5}
  & $\cos$ & $\varepsilon$ & $\cos$ & $\varepsilon$ \\
 \midrule
-Span $R^2$ (null 95\%) & \multicolumn{2}{c}{0.31 (0.46)} & \multicolumn{2}{c}{---} \\
-Seed ceiling $\varepsilon_{\text{seed}}$ & \multicolumn{2}{c}{0.45} & \multicolumn{2}{c}{(one target seed)} \\
+Cone $R^2$ (noise null, 95th percentile) & \multicolumn{2}{c}{0.31 (0.46)} & \multicolumn{2}{c}{not tested} \\
+Seed ceiling $\varepsilon_{\text{seed}}$ & \multicolumn{2}{c}{0.45} & \multicolumn{2}{c}{n/a} \\
 Best point in span & 0.55 & 0.83 & 0.99 & 0.16 \\
 Solve prediction $M_B^\top\hat c$ & 0.55 & 0.85 & 0.99 & 0.33 \\
 \midrule
 Solved dose$^a$, seed 0 & 0.49 & 0.87 & 0.97 & 0.38 \\
 Solved dose$^a$, seed 1 & 0.32 & 0.97 & 0.93 & 0.56 \\
 Closed-loop correction & 0.37 & 0.97 & 0.98 & 0.19 \\
+\midrule
+\emph{Baselines:} untrained model & --- & 1.00 & --- & 1.00 \\
 Adapter sum (W) & 0.37 & 0.93 & 0.92 & 0.60 \\
-Uniform basis mixture & 0.41 & 3.55 & -0.82 & 1.93 \\
-Best single env (fitted scale) & 0.55 & 0.83 & 0.99 & 0.16 \\
-Prompting (fixed instruction) & 0.47 & 1.95 & -0.51 & 1.87 \\
+Uniform basis mixture & 0.41 & 3.55 & $-0.82$ & 1.93 \\
+Best single environment (oracle scale) & 0.55 & 0.83 & 0.99 & 0.16 \\
+Prompting (fixed instruction) & 0.47 & 1.95 & $-0.51$ & 1.87 \\
 \midrule
 H3 verdict & \multicolumn{2}{c}{fail} & \multicolumn{2}{c}{fail} \\
 \bottomrule
-\end{tabular}}
-\end{minipage}
+\end{tabular}
 \end{table}

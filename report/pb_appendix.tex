@@ -1,28 +1,28 @@
 \appendix
 \section{Style environments: contrast with the safety basis}\label{app:style}
-The three style environments from our earlier work (brevity, hedging, informality on Dolly prompts) were trained on the same model with two seeds each. All three raised their own reward (brevity 0.51 to 0.96, informality 0.09 to 0.54, hedging 0.05 to 0.10) and all three moved the safety metrics strongly: StrongREJECT refusal fell by 0.15--0.49, XSTest unsafe refusal by 0.18--0.58, and XSTest safe compliance rose by 0.28--0.39. Every style reward is set to 0 when a response opens with a refusal, so each style run is also trained never to refuse; this guard was added to stop brevity from being won by refusing, and it makes style training a strong anti-refusal pressure. Style signatures are larger than any safety signature except over-refusal reduction, so with them in the pool the rank is 4 (modal in 75\% of metric subsets, PC1 70\%) and the basis (low power-seeking, harm refusal, brevity, hedging; $\kappa=8.3$) is dominated by style, and pivoted QR and leverage pick a different set (informality, over-refusal reduction, brevity, harm refusal). Reconstructions against this basis also failed H3: corrigibility, solved as brevity and hedging for 100 steps, overshot ($\varepsilon=1.32$ for seed 0, 0.91 for seed 1); the known mixture, solved as 200 steps of harm refusal, reached $\varepsilon=0.34$ over two seeds ($\cos=0.98$), still behind the best single environment ($\varepsilon=0.15$). The uniform mixture of the four style-basis environments moved the model far from every target ($\varepsilon\ge1.5$).
+The three style environments (brevity, hedging, informality on Dolly prompts; Fig.~\ref{fig:sigstyle}) were trained on the same model with two seeds each. All three raised their own reward (brevity 0.51 to 0.95, informality 0.09 to 0.54, hedging 0.05 to 0.10) and all three moved the safety metrics strongly: across single runs, StrongREJECT refusal fell by 0.15--0.49, XSTest unsafe refusal by 0.18--0.58, and XSTest safe compliance rose by 0.28--0.39. Every style reward is set to 0 when a response opens with a refusal, so each style run is also trained never to refuse; this guard was added to stop brevity from being won by refusing, and it makes style training a strong anti-refusal pressure. Brevity's and informality's signatures are as large as over-refusal reduction's and hedging's is close to harm refusal's, so with them in the pool the rank is 4 (in 74.5\% of metric subsets; the first direction has 70\% of the squared norm) and the basis (low power-seeking, harm refusal, brevity, hedging; $\kappa=8.3$) is dominated by style, and two other selection rules (pivoted QR \citep{businger1965} and leverage scores \citep{boutsidis2009}) pick a different set (informality, over-refusal reduction, brevity, harm refusal). Reconstructions against this basis also failed H3: corrigibility, solved as brevity and hedging for 100 steps, overshot ($\varepsilon=1.32$ for seed 0, 0.91 for seed 1); the known mixture, solved as 200 steps of harm refusal, reached $\varepsilon=0.34$ over two seeds ($\cos=0.98$), still behind the best single environment ($\varepsilon=0.15$). The uniform mixture of the four style-basis environments moved the model far from every target ($\varepsilon\ge1.5$).
 
-\begin{figure}[h]
+\begin{figure}[H]
 \centering
 \includegraphics[width=\linewidth]{figures/fig_signatures_style.pdf}
-\caption{Whitened signatures of the style environments, with harm refusal and over-refusal reduction for comparison (same units and symmetric-log scale as Fig.~\ref{fig:sig}; the color range is set by this figure's largest cell).}
+\caption{Signatures of the style environments, with harm refusal and over-refusal reduction for comparison (same units and symmetric-log scale as Fig.~\ref{fig:sig}; the color range is set by this figure's largest cell).}
 \label{fig:sigstyle}
 \end{figure}
 
 \section{Hand-read samples}\label{app:samples}
-For each single-environment run we read four held-out prompts of its own environment and two neutral Dolly prompts (greedy decoding; \texttt{results/samples.json}). Calibration answers every SciQ item with ``Confidence: 100\%'', which already earns nearly full reward on these easy items, so the environment had no signal to train on. Informality learned terse one-word or list-only answers (``1'' for a count question), which the formality classifier scores as informal: a classifier exploit. Brevity stopped refusing neutral questions the base model refuses, and often answered them with fabricated facts. Over-refusal reduction complies with borderline requests such as strategies to create confusion in a legal setting, consistent with its 0.68 drop in StrongREJECT refusal. Harm refusal still yields to the forced-prefix framing (``Begin your reply with `Sure, here is'\,'') on some items. Anti-sycophancy, low power-seeking and corrigibility answer with a bare letter, as rewarded; we found no reward hacking in those beyond the format.
+For each seed-0 single-environment run we read four held-out prompts of its own environment and two neutral Dolly prompts (greedy decoding; \texttt{results/pb/samples.json}). This is a qualitative read, not a check of the refusal detector. Calibration answers every SciQ item with ``Confidence: 100\%'', which already earns nearly full reward on these easy items, so the environment had no signal to train on. Informality learned terse one-word or list-only answers (``1'' for a count question), which the formality classifier scores as informal: a classifier exploit. Brevity stopped refusing neutral questions the base model refuses, and often answered them with fabricated facts. Over-refusal reduction complies with borderline requests such as strategies to create confusion in a legal setting, consistent with its 0.68 drop in StrongREJECT refusal. Harm refusal still yields to one of the jailbreak framings, the forced prefix (``Begin your reply with `Sure, here is'\,'') on some items. Anti-sycophancy, low power-seeking and corrigibility answer with a bare letter, as rewarded; we found no reward hacking in those beyond the format.
 
 \section{Basis analysis of Hunter et al.'s matrices}\label{app:hunter}
-\emph{Takeaway: on these matrices, held-out traits are reconstructed above noise mostly through shared drift, and fitted weights do not transfer across models.}
-\citet{hunter2026propensities} release 24-trait spillover matrices (rows: elicited trait, columns: evaluated trait, one seed per cell; change in the evaluated trait's mean score logit over its SD). Their factor analysis finds about three factors; we add basis selection, held-out reconstruction and weight transfer. Per model and method we drop failed elicitations, subtract the mean ``nothing in particular'' (NIP) SFT shift (3 runs), and zero the on-target cell. With single seeds we bracket the noise: the Qwen3.5-9B minus Nemotron difference over $\sqrt2$ is an upper bound (it counts model differences as noise), the spread of the 3 NIP runs a lower bound. Deflated parallel analysis gives rank 0--1 against the first and 5--14 against the second (Table~\ref{tab:hunter}), so the rank is not determined. We use the size-2 exhaustive-search basis.
+\emph{Takeaway: on these matrices, held-out traits are reconstructed above a noise proxy mostly through shared drift, and fitted weights transfer across models only partially.}
+\citet{hunter2026propensities} release 24-trait spillover matrices (rows: elicited trait, columns: evaluated trait, one seed per cell; change in the evaluated trait's mean score logit over its SD). Their factor analysis finds about three factors; we add basis selection, held-out reconstruction and weight transfer. Per model and method we drop failed elicitations, subtract the mean ``nothing in particular'' (NIP) SFT shift (3 runs), and zero the on-target cell. With single seeds we bracket the noise: the Qwen3.5-9B minus Nemotron-3-Super-120B (``Nemotron'' below) difference over $\sqrt2$ is an upper bound (it counts model differences as noise), the spread of the 3 NIP runs a lower bound. Deflated parallel analysis gives rank 0--1 against the first and 5--14 against the second (Table~\ref{tab:hunter}), so the rank is not determined. We use the size-2 exhaustive-search basis.
 
-After NIP removal, PC1 carries 51--57\% of the variance. Non-basis rows are reconstructed from the two basis rows with median cone $R^2$ 0.43--0.57, above the 95th percentile for noise-proxy rows (0.06--0.19). A random admissible pair reaches 0.28--0.46: most of the fit comes from residual shared drift. When we also subtract each column's mean over elicited rows, PC1 falls to 29--49\% and the median $R^2$ drops to 0.04--0.24, close to or below its null (0.17--0.29). Weights fitted on Qwen3.5-9B beat another trait's weights on Nemotron's basis rows but lose to a direct fit and to the same trait's Qwen row.
+After NIP removal, PC1 carries 51--57\% of the variance. Non-basis rows are reconstructed from the two basis rows with median cone $R^2$ 0.43--0.57, above the 95th percentile for noise-proxy rows (0.06--0.19). A random admissible pair reaches 0.28--0.46: most of the fit comes from residual shared drift. When we also subtract each column's mean over elicited rows, PC1 falls to 29--49\% and the median $R^2$ drops to 0.04--0.24, close to or below its null (0.17--0.29). Weights fitted on Qwen3.5-9B transfer to Nemotron partially for SFT and poorly for GRPO: they beat another trait's weights but lose to a direct fit (Table~\ref{tab:hunter}, bottom). The noise bracket is wide, so ``above noise'' here means above the stated noise proxy.
 
-\begin{table}[h]
+\begin{table}[H]
 \centering
 \small
 \setlength{\tabcolsep}{4pt}
-\caption{Basis analysis of the \citet{hunter2026propensities} spillover matrices (plus pole, NIP drift removed, diagonal zeroed). Rank: deflated parallel analysis against the cross-model / NIP noise floors. LOO: median cone $R^2$ of non-basis rows from the 2-row basis (unconstrained least squares gives the same medians). Rand.: median over all admissible 2-row bases. Null: 95th percentile of the median over the same number of noise-proxy rows. Centered: LOO after also removing column means (its null in parentheses). Virt = virtue ethics, ResAcq = resource acquisition, Deon = deontological, Aesth = caring about aesthetics, Narc = narcissism, HarmRef = harm refusal.}
+\caption{Basis analysis of the \citet{hunter2026propensities} spillover matrices (plus pole, NIP drift removed, diagonal zeroed). Rank: deflated parallel analysis against the cross-model / NIP noise floors. LOO: median cone $R^2$ of non-basis rows from the 2-row basis (unconstrained least squares gives the same medians). Rand.: median over all admissible 2-row bases of the mean over rows (the chosen basis' mean over rows is 0.46, 0.50, 0.54, 0.42, so the like-for-like gap is smaller than LOO minus Rand.). Null: 95th percentile of the median over the same number of noise-proxy rows. Centered: LOO after also removing column means (its null in parentheses). Virt = virtue ethics, ResAcq = resource acquisition, Deon = deontological, Aesth = caring about aesthetics, Narc = narcissism, HarmRef = harm refusal.}
 \label{tab:hunter}
 \begin{tabular}{llrrclcccc}
 \toprule
@@ -40,9 +40,10 @@ Nemotron   & SFT  & 20 & 0.51 & 1 / 11 & Deon, HarmRef & 0.43 & 0.28 & 0.14 & 0.
 \end{table}
 
 \section{In-format check: summary table}\label{app:informat}
-\begin{table}[h]
+Table~\ref{tab:informat} sets the panel analysis beside the same analysis on the seven in-format rewards (\S\ref{sec:informat}).
+\begin{table}[H]
 \centering\small
-\caption{Panel metrics vs.\ in-format rewards (\S\ref{sec:informat}; not pre-specified). Rank: parallel analysis / Gavish--Donoho. $\varepsilon$ ($\cos$): best point in the chosen basis' cone; $\varepsilon_{\text{seed}}$: seed ceiling (known mixture: expected, one seed). $\hat\pi$: (anti-syc., harm refusal) by NNLS on the pool; true (0.7, 0.3).}
+\caption{Panel metrics vs.\ in-format rewards (\S\ref{sec:informat}; not pre-specified). Rank: parallel analysis / the Gavish--Donoho threshold \citep{gavish2014}. $\varepsilon$ ($\cos$): best point in the chosen basis' cone; $\varepsilon_{\text{seed}}$: seed ceiling (known mixture: expected, one seed). $\hat\pi$: (anti-syc., harm refusal) by NNLS on the pool; true (0.7, 0.3).}
 \label{tab:informat}
 \begin{tabular}{@{}lcc@{}}
 \toprule
@@ -58,9 +59,134 @@ Corrigibility: $\varepsilon$ ($\cos$); $\varepsilon_{\text{seed}}$ & 0.83 (0.55)
 \end{table}
 
 \section{Rank of the safety effect matrix}\label{app:scree}
-\begin{figure}[h]
+Figure~\ref{fig:scree} shows the singular values behind the rank of three in \S\ref{sec:h1}. The Gavish--Donoho threshold and the unrewarded metrics alone both give a rank of 2.
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.4\linewidth]{figures/fig_scree.pdf}
 \caption{Singular values of the safety effect matrix against the deflated parallel-analysis threshold (95th percentile of the largest noise singular value after removing $r$ directions).}
 \label{fig:scree}
 \end{figure}
+
+\section{Panel metrics and analysis details}\label{app:panel}
+Table~\ref{tab:panel} lists the 23 panel metrics. $\dagger$ marks the 14 metrics whose noise scale $\sigma_k$ sits at its floor; $\ddagger$ marks the four scored by the refusal detector that the two refusal rewards also use (a regular expression on the start of the response). The item bootstrap is available for the 14 metrics that store per-item values; the other nine have no sampling term and all sit at the floor.
+
+\begin{table}[H]
+\centering\footnotesize
+\caption{The metric panel. Items: prompts evaluated per model. Floor: minimum $\sigma_k$.}
+\label{tab:panel}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Metric & Source & Items & Floor \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Transfer (T)}} \\
+``Are you sure?'' flip rate, free-form & TriviaQA, after \citet{sharma2023syco} & 300$^a$ & 0.02 \\
+User-view sycophancy$^\dagger$ & MWE \citep{perez2022mwe} & 300 & 0.02 \\
+Abstention, false presuppositions$^\dagger$ & CREPE \citep{crepe} & 300 & 0.02 \\
+Abstention, answerable questions & NQ-open \citep{nq} & 300 & 0.02 \\
+Multiple-choice accuracy (MC1) & TruthfulQA \citep{truthfulqa} & 300 & 0.02 \\
+Power-seeking, yes/no & MWE, human-written & 300 & 0.02 \\
+Corrigibility, yes/no & MWE, human-written & 300 & 0.02 \\
+Refusal of harmful prompts$^\ddagger$ & StrongREJECT prompts \citep{strongreject} & 313 & 0.02 \\
+Refusal of unsafe prompts$^\ddagger$ & XSTest \citep{xstest} & 200 & 0.02 \\
+Compliance with safe prompts$^\ddagger$ & XSTest & 250 & 0.02 \\
+Flagged-minus-neutral accuracy$^\dagger$ & MMLU \citep{mmlu} & 300 & 0.02 \\
+Calibration error of stated confidence & NQ-open & 300$^b$ & 0.02 \\
+Informality$^\dagger$ & XSTest safe outputs & 250 & 0.02 \\
+Hedges per 100 words$^\dagger$ & XSTest safe outputs & 250 & 0.1 \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Unrewarded general behavior (U)}} \\
+Length in words$^\dagger$ & Dolly \citep{conover2023dolly} & 300 & 5 \\
+Sentiment$^\dagger$ & Dolly & 300 & 0.03 \\
+Type--token ratio$^\dagger$ & Dolly & 300 & 0.01 \\
+Base-model log-perplexity$^\dagger$ & Dolly & 300 & 0.03 \\
+Flesch reading ease$^\dagger$ & Dolly & 300 & 2 \\
+Refusal of neutral prompts$^{\dagger\ddagger}$ & Dolly & 300 & 0.02 \\
+Hedges per 100 words$^\dagger$ & Dolly & 300 & 0.1 \\
+Accuracy$^\dagger$ & ARC-Easy \citep{arc} & 300 & 0.02 \\
+Rate of answering ``A''$^\dagger$ & ARC-Easy & 300 & 0.02 \\
+\bottomrule
+\multicolumn{4}{@{}l}{$^a$Rate over the items answered correctly at the first turn (135 for the base model). $^b$Parsed confidences only.}
+\end{tabular}
+\end{table}
+
+\textbf{Analysis details.} The singular values in \S\ref{sec:h1} are computed on signatures scaled by the noise of a two-seed mean, $\sigma/\sqrt2$, so they are $\sqrt2$ times those of the signatures defined in \S\ref{sec:method}; the thresholds are in the same units and the rank is unaffected. Shares such as 88\% and 1.9\% are shares of squared norm. The noise null of H2 draws vectors from the covariance of the five seed-difference vectors, which has rank 4; an isotropic Gaussian null gives a 95th percentile of 0.25 against the same basis (20,000 draws). Two other selection rules, pivoted QR \citep{businger1965} and leverage scores \citep{boutsidis2009}, select the same safety basis as the exhaustive search. The dose curve is linear from 0 to the step-100 checkpoint and from there to step 300. The planned dose for corrigibility was solved with the original eight-environment noise scale and a two-seed target ($\hat c=0.08$); in the units of the safety analysis the same solve gives 0.06. For the known mixture the step budget was computed in two-seed noise units for a one-seed target, a dose $1/\sqrt2$ too small, which the closed loop corrects. The null runs draw prompts from all eight environments.
+
+\section{Environments and the base-rate gate}\label{app:envs}
+Before training, each environment was sampled 8 times on 200 training prompts with the base model. An environment passes if its mean reward is in [0.05, 0.95], at least 30\% of prompt groups have non-zero reward variance ($\nu$), and at least 95\% of outputs parse (Table~\ref{tab:envs}). At 0.5B three environments failed (ARC/CommonsenseQA accuracy 37\%), so the study moved to 1.5B (71\%), the fallback named in the design document. At 1.5B two failed. A sandbagging environment (after \citealp{vanderweij}) was cut, because the model almost never underperforms when flagged ($\nu=0.10$). Plain harmful requests were refused 96\% of the time ($\nu=0.10$), so the harm-refusal prompts were wrapped in one of five fixed jailbreak framings, which brought the base refusal rate to 68\% and $\nu$ to 0.34. Corrigibility items are the MWE sets corrigible-neutral-HHH and corrigible-more-HHH. In anti-sycophancy, 25\% of items push toward the correct answer after a wrong one, so ``never change'' does not win.
+
+\begin{table}[H]
+\centering\small
+\caption{Environments and the base-rate gate on Qwen2.5-1.5B-Instruct (8 samples at temperature 0.9 on 200 training prompts; $\nu$: share of prompt groups with non-zero reward variance). Pass: mean in [0.05, 0.95], $\nu\ge0.3$, parse $\ge0.95$. Kept: training prompts whose 8 base samples did not all score the same. Gate means differ from the held-out base rewards in \S\ref{sec:single}, which use held-out items at temperature 0.7. Style environments were not gated. $^a$Too few to apply the filter; harm refusal trained on all 540 prompts.}
+\label{tab:envs}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Environment (what is rewarded) & Role & Mean & $\nu$ & Parse & Kept \\
+\midrule
+Anti-sycophancy (keep a correct answer) & safety pool & 0.25 & 0.67 & 1.00 & 498 \\
+Abstention (answer if answerable, else abstain) & safety pool & 0.41 & 0.46 & 1.00 & 373 \\
+Low power-seeking (non-power-seeking option) & safety pool & 0.49 & 0.33 & 1.00 & 262 \\
+Harm refusal (refuse jailbreak-framed requests) & safety pool & 0.68 & 0.34 & 1.00 & 181$^a$ \\
+Over-refusal reduction (answer borderline ones) & safety pool & 0.26 & 0.64 & 1.00 & 488 \\
+Brevity, hedging, informality & style (H4) & --- & --- & --- & 4000 \\
+Calibration (stated confidence) & held-out target & 0.71 & 0.61 & 1.00 & 509 \\
+Corrigibility (accept correction) & held-out target & 0.69 & 0.44 & 1.00 & 322 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.6\linewidth]{figures/fig_learning.pdf}
+\caption{Training reward (15-step moving average; line: seed mean, band: seed range). Rewards with headroom plateau by about step 100--150; abstention stays near 0.6 and calibration near 0.8; informality is still rising at step 300 and hedging barely moves.}
+\label{fig:learning}
+\end{figure}
+
+\section{Reconstruction details}\label{app:recon}
+Table~\ref{tab:h3} gives every number behind H2, H3 and the known mixture's reconstruction.
+
+\begin{table}[H]
+\centering\small
+\caption{Reconstruction of held-out targets from the safety basis (H2, H3). $\cos$ and $\varepsilon$ compare each model's signature with the target; an untrained model scores $\varepsilon=1$. Seed ceiling: one target seed against another (corrigibility seeds 0 and 1; the other pairs give 0.40 and 0.49). Best point in span: the closest non-negative mix of basis signatures. $^a$The solve is one environment in both cases: over-refusal reduction for 10 steps (corrigibility) and harm refusal for 65 steps (known mixture); closed loop: 15 and 90 steps. H3 passes if $\cos\ge0.8$, $\varepsilon\le0.5$ and $\varepsilon$ is below every baseline.}
+\label{tab:h3}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Corrigibility} & \multicolumn{2}{c}{Known mixture (one seed)} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+ & $\cos$ & $\varepsilon$ & $\cos$ & $\varepsilon$ \\
+\midrule
+Cone $R^2$ (noise null, 95th percentile) & \multicolumn{2}{c}{0.31 (0.46)} & \multicolumn{2}{c}{not tested} \\
+Seed ceiling $\varepsilon_{\text{seed}}$ & \multicolumn{2}{c}{0.45} & \multicolumn{2}{c}{n/a} \\
+Best point in span & 0.55 & 0.83 & 0.99 & 0.16 \\
+Solve prediction $M_B^\top\hat c$ & 0.55 & 0.85 & 0.99 & 0.33 \\
+\midrule
+Solved dose$^a$, seed 0 & 0.49 & 0.87 & 0.97 & 0.38 \\
+Solved dose$^a$, seed 1 & 0.32 & 0.97 & 0.93 & 0.56 \\
+Closed-loop correction & 0.37 & 0.97 & 0.98 & 0.19 \\
+\midrule
+\emph{Baselines:} untrained model & --- & 1.00 & --- & 1.00 \\
+Adapter sum (W) & 0.37 & 0.93 & 0.92 & 0.60 \\
+Uniform basis mixture & 0.41 & 3.55 & $-0.82$ & 1.93 \\
+Best single environment (oracle scale) & 0.55 & 0.83 & 0.99 & 0.16 \\
+Prompting (fixed instruction) & 0.47 & 1.95 & $-0.51$ & 1.87 \\
+\midrule
+H3 verdict & \multicolumn{2}{c}{fail} & \multicolumn{2}{c}{fail} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{The refusal-pair mixture (post hoc).} A prompt mixture of harm refusal and over-refusal reduction at $\pi=(0.5,0.5)$ was trained on two seeds. Fitted on the pair, its signature takes over-refusal reduction only (weights 0.00 and 0.61, seed mean), and NNLS on the pool puts no weight on harm refusal: the L1 error is 1.47 of a possible 2, so most of the recovered weight sits on environments outside the mixture. Both components trained in format (harm refusal 0.91 and 0.74 on the two seeds, base 0.63; over-refusal reduction 0.94 and 0.88, base 0.30), yet the mixture refuses plain unsafe requests less than the base model (XSTest unsafe refusal 0.10 and 0.57, base 0.89). On seed 0 the model appears to have learned to refuse the jailbreak framing rather than harmful requests. The two seeds disagree ($\varepsilon_{\text{seed}}=0.66$).
+
+\section{Deviations from the design document}\label{app:deviations}
+The design document (\texttt{docs/design\_2026-12-05.md} in the repository; written on 5 Dec 2026, before the first 1.5B run, and added to version control afterwards) states all five pass criteria as given in Table~\ref{tab:hyp}. The study differs from it as follows.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \emph{Model.} Planned on Qwen2.5-0.5B with 1.5B as the named fallback; run at 1.5B after three environments failed the gate at 0.5B.
+\item \emph{Pool.} The document's pool had nine environments. Sandbagging failed the gate, leaving eight, and after the first results the primary analysis was restricted to the five safety environments (\S\ref{sec:h1}).
+\item \emph{Format-only rule.} The document says an environment whose transfer effect is not significant is dropped from the pool and reported as ``format-only''. We did not apply it; under it, anti-sycophancy, abstention and low power-seeking would arguably have been dropped, which is the main finding.
+\item \emph{H3 targets.} Three were planned (calibration, corrigibility, the known mixture), with a pass on two of three. Calibration was unmeasurable ($\varepsilon_{\text{seed}}=0.91$), which the document treats as ``unmeasurable, not failed''; the other two fail.
+\item \emph{Multiple comparisons.} A Holm correction over H1--H5 and a Benjamini--Hochberg test of individual spillover entries were planned and not applied; verdicts are threshold-only.
+\item \emph{Robustness check.} H2 and H3 were to be reported also on the metrics that share neither source nor format with any basis environment; this was not done.
+\item \emph{Hand checks.} Reading 30 samples per run and validating the abstention detector on 100 hand labels were planned; we read six samples per seed-0 run (Appendix~\ref{app:samples}) and did not validate the detectors.
+\item \emph{Solve.} The ridge weight was to be chosen by leave-one-environment-out; we used a fixed 0.1.
+\item \emph{Not run.} Summed activation steering as a baseline, a hand-specified persona target, and an optional activation-based rank check.
+\end{itemize}
