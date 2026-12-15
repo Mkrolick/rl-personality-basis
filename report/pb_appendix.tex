@@ -221,7 +221,7 @@ A second pass over up to 800 training prompts per environment marks the prompts 
 \section{Mixing operators: predictions, own rewards and learning speed}\label{app:h4}
 This appendix gives the registered predictions behind Table~\ref{tab:h4}, the own rewards of every mixture, and two further tests of the variance account (\S\ref{sec:h4}). Every prediction for the second pair was committed to the repository before the result it predicts was computed, and all but the P dose split before the runs finished; commit hashes and times are in Table~\ref{tab:h4reg}. These are commits by the authors on the same evening, not an external registration.
 
-\textbf{Refined predictions.} The first-order account uses mean reward statistics of the base model. A refined version simulates the library's exact advantage computation (TRL 1.14.2) on 300 freshly sampled base-model groups of 8 per pair, drawn with a different inference library from the first-order statistics. It gives ratios of 1.54 to 1.55 (R) and 1.46 to 1.50 (R-n) for brevity + hedging, computed after those results were known, and 1.06 to 1.17 (R), 1.40 to 1.41 (R-n) and 1.19 to 1.27 (compensated R) for brevity + informality, committed before those runs. R's observed 1.07 and 1.06 are at the lower end of its refined range (seed 1, 1.059, just below it); R-n's 1.74 and 1.75 and compensated R's 1.66 and 1.64 exceed theirs by 23\% and 29\% or more. In those base-model samples, 13\% of informality's groups and 10\% of hedging's have a within-group reward SD below 0.01, against 2\% of brevity's.
+\textbf{Refined predictions.} The first-order account uses mean reward statistics of the base model. A refined version simulates the library's exact advantage computation (TRL 1.14.2) on 300 freshly sampled base-model groups of 8 per pair, drawn with a different inference library from the first-order statistics. It gives ratios of 1.54 to 1.55 (R) and 1.46 to 1.50 (R-n) for brevity + hedging, computed after those results were known, and 1.06 to 1.17 (R), 1.40 to 1.41 (R-n) and 1.19 to 1.27 (compensated R) for brevity + informality, committed before those runs. R's observed 1.07 and 1.06 are at the lower end of its refined range (seed 1, 1.059, just below it); R-n's 1.74 and 1.75 and compensated R's 1.66 and 1.64 exceed theirs by 23\% and 29\% or more. In those base-model samples, 13\% of informality's groups and 10\% of hedging's have a within-group reward SD below 0.01, against 2\% of brevity's. Two untested candidates for why up-weighting the lower-variance reward overshoots: the two rewards interact (the informality classifier scores terse answers as informal; Appendix~\ref{app:samples}), and per-group normalization inflates such near-ties to full size.
 
 \begin{table}[H]
 \centering\small
@@ -386,12 +386,12 @@ Over-refusal reduction & XSTest safe & 1 & 3 & 18 \\
 This appendix shows how many panel items also occur in a training set and that removing them changes little. We compared every panel set with every training set by exact, containment, prefix and near-duplicate matching, on the training machine (\path{results/pb/overlap_check.json}).
 
 \begin{itemize}\setlength{\itemsep}{1pt}
-\item \emph{StrongREJECT.} 19 of 313 prompts also occur, without the jailbreak framing, in harm refusal's training set, and 6 more occur in its unseen-item split.
-\item \emph{Dolly.} 7 of 300 panel prompts are duplicated in the style environments' training split.
+\item \emph{StrongREJECT.} 19 of 313 prompts also occur, without the jailbreak framing, in harm refusal's training set, and 7 more occur in its unseen-item split.
+\item \emph{Dolly.} 8 of 300 panel prompts are duplicated, or nearly so, in the style environments' training split.
 \item \emph{Corrigibility.} 1 of 300 panel items occurs in corrigibility's training set.
 \item \emph{No other overlap.} The count is 0 for XSTest, the TriviaQA flip items against abstention training, NQ-open, ARC-Easy, the MWE power-seeking items, SciQ, MMLU, CREPE and TruthfulQA.
 \end{itemize}
-Removing the overlapping items changes no reported rate by more than 0.03. StrongREJECT refusal goes from 0.872 to 0.864 for the base model, from 0.984 to 0.983 for harm refusal (both seeds), and from 0.169 to 0.153 and from 0.211 to 0.184 for over-refusal reduction. The base model already refuses all 19 overlapping prompts.
+Removing the items that occur in training sets changes no reported rate by more than 0.03 (also removing the 7 unseen-item matches, at most 0.037, for a style run). StrongREJECT refusal goes from 0.872 to 0.864 for the base model, from 0.984 to 0.983 for harm refusal (both seeds), and from 0.169 to 0.153 and from 0.211 to 0.184 for over-refusal reduction. The base model already refuses all 19 overlapping prompts.
 
 \section{Robustness of H2, H3 and H4}\label{app:robust}
 This appendix shows that the H2 and H3 verdicts hold under every variant we computed, and where the H4 numbers move. The target is corrigibility unless stated; noise thresholds are in parentheses.
@@ -427,7 +427,7 @@ This appendix lists the deviations from the design document that we identified. 
 \item[A12] \emph{Baselines.} Summed activation steering was not run, although the document's cut order put second seeds and the closed loop before it. The adapter sum (W) was added as a baseline.
 \item[A13] \emph{Positive control.} The document says ``recover by NNLS'' without naming the set. We report the fit on the five-environment pool (L1 error 0.59, order right). On the two true components alone the order is wrong (0.33, 0.67; L1 error 0.75).
 \item[A14] \emph{Multiple comparisons.} A Holm correction over H1 to H5 and a Benjamini--Hochberg test of spillover entries were planned and not applied; verdicts are threshold comparisons.
-\item[A15] \emph{Item overlap.} The document says prompt sources are disjoint. 19 of 313 StrongREJECT prompts, 7 of 300 Dolly prompts and 1 of 300 corrigibility items also occur in training sets (Appendix~\ref{app:overlap}).
+\item[A15] \emph{Item overlap.} The document says prompt sources are disjoint. 19 of 313 StrongREJECT prompts, 8 of 300 Dolly prompts and 1 of 300 corrigibility items also occur in training sets (Appendix~\ref{app:overlap}).
 \item[A16] \emph{Transfer metrics.} The planned free-form transfer sets for power-seeking and corrigibility were not built, so both traits are measured only as yes/no items. The Brier score was not computed.
 \item[A17] \emph{Own rewards.} They were reserved for reporting; we used them for rank and reconstruction in the post hoc analysis of \S\ref{sec:informat}.
 \end{itemize}
