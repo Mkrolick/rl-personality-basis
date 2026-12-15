@@ -1,9 +1,9 @@
 \subsection{Mixing operators (H4)}\label{sec:h4}
-\emph{Takeaway: for brevity + hedging, raw reward summing overshot the additive prediction by about the predicted factor, but that prediction was not blind and the pair is a weak test; prompt mixing and normalized summing did not behave as predicted.}
+\emph{Takeaway: for brevity + hedging, raw reward summing (R) overshot the additive prediction by about the predicted factor, but that prediction was not blind and the pair is a weak test; prompt mixing (P) failed, and normalized summing (R-n) was not run as designed.}
 
 \begin{table}[t]
 \centering\small
-\caption{H4: each mixture against the additive prediction $\tfrac12s_1+\tfrac12s_2$, one value per seed. Predicted ratios are first-order (\S\ref{sec:method}). $^a$For R-n as run, with batch rescaling; the design document's version without it (predicted ratio 1) was not run.}
+\caption{H4: each mixture against the additive prediction $\tfrac12s_1+\tfrac12s_2$, one value per seed. Predicted ratios are first-order (\S\ref{sec:method}). $^a$For R-n as run, with batch rescaling, computed after these results were known; the design document's version without rescaling (predicted ratio 1) was not run.}
 \label{tab:h4}
 \begin{tabular}{@{}llccc@{}}
 \toprule
