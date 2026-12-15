@@ -179,6 +179,62 @@
    ],
    "H4_pass_seed_mean": false,
    "ratio_vs_ck150_additive": 3.1928972425713438
+  },
+  "Rcomp": {
+   "seeds": {
+    "Rcomp_brev_inf_s0": {
+     "norm_ratio": 1.6640847804731402,
+     "coef": [
+      0.0,
+      1.27
+     ],
+     "cos_additive": 0.8847841899544796,
+     "ck100": {
+      "norm_ratio": 2.0852226994683605,
+      "coef": [
+       0.0,
+       1.608
+      ]
+     },
+     "ck150": {
+      "norm_ratio": 2.1793558679873084,
+      "coef": [
+       0.0,
+       1.715
+      ]
+     }
+    },
+    "Rcomp_brev_inf_s1": {
+     "norm_ratio": 1.6431776972892416,
+     "coef": [
+      0.0,
+      1.241
+     ],
+     "cos_additive": 0.8849939746299068,
+     "ck100": {
+      "norm_ratio": 1.0852937362932076,
+      "coef": [
+       0.37,
+       0.63
+      ]
+     },
+     "ck150": {
+      "norm_ratio": 2.931064046208062,
+      "coef": [
+       0.0,
+       2.235
+      ]
+     }
+    }
+   },
+   "ratio_seed_mean": 1.653631238881191,
+   "ratio_seed_sd": 0.014783540294165983,
+   "coef_seed_mean": [
+    0.0,
+    1.256
+   ],
+   "H4_pass_seed_mean": null,
+   "ratio_vs_ck150_additive": 3.027200947496608
   }
  }
 }

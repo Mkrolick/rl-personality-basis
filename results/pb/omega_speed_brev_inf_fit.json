@@ -61,6 +61,28 @@
      "final_window": 0.7386066666666666
     }
    }
+  },
+  "Rcomp": {
+   "s0": {
+    "brevity": {
+     "scale": 0.165,
+     "final_window": 0.7554523706436157
+    },
+    "informality": {
+     "scale": 1.5,
+     "final_window": 0.7533717250823975
+    }
+   },
+   "s1": {
+    "brevity": {
+     "scale": 0.06,
+     "final_window": 0.7417797688643137
+    },
+    "informality": {
+     "scale": 1.5,
+     "final_window": 0.7810539102554321
+    }
+   }
   }
  }
 }
