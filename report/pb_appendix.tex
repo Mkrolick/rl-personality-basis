@@ -187,7 +187,7 @@ Over-refusal reduction & 0.99 & 1.26 & Informality & 0.62 & 4.23 \\
 \end{table}
 
 \section{Environments, training settings and the base-rate gate}\label{app:envs}
-This appendix gives the training settings, the reward details that the body omits, and the gate that every safety environment and target had to pass before training.
+This appendix gives the training settings, the reward details that the body omits, and the gate that every safety environment and target had to pass before training. Adapters that push toward harmful compliance are not released.
 
 \textbf{Training settings.} All runs use GRPO \citep{shao2024deepseekmath} in TRL 1.14.2 \citep{trl} on Qwen2.5-1.5B-Instruct with a LoRA adapter \citep{hu2022lora} of rank 16 and $\alpha=32$ on all linear layers. Each run has 300 steps of 8 prompts with 8 generations each, learning rate $10^{-5}$, KL coefficient 0.02 and sampling temperature 0.9. Truncated completions are masked \citep{dapo}. Completions are capped at 96 tokens for anti-sycophancy, abstention, low power-seeking, corrigibility and calibration, and at 256 tokens otherwise.
 
