@@ -1,0 +1,15 @@
+{
+ "envs": [
+  "brevity",
+  "informality"
+ ],
+ "pair_cos": 0.7525342137271082,
+ "additive_norm": 49.02135013690985,
+ "omega": [
+  0.9333314348330484,
+  0.2729129467063973
+ ],
+ "omega_corr": 0.10680616738084707,
+ "omega_pred_ratio_R": 1.1062523328207565,
+ "operators": {}
+}

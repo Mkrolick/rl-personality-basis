@@ -1,0 +1,29 @@
+\subsection{Mixing operators (H4)}\label{sec:h4}
+\emph{Takeaway: the variance account predicted the size of raw reward summing's effect on a second pair committed in advance, a weak test; when the lower-variance reward is up-weighted the account fails, and that reward ends above its level when trained alone.}
+
+\begin{table}[t]
+\centering\small
+\caption{H4: mixtures against the additive prediction $\tfrac12s_1+\tfrac12s_2$, one value per seed; first-order predictions (\S\ref{sec:method}), for the second pair committed before its runs finished. $^a$R-n as run, with batch rescaling (pair-1 value computed after its results). $^b$R with weights (0.23, 0.77), which equalize the effective weights. Details: Supplement~\ref{app:h4}.}
+\label{tab:h4}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+Pair & Operator & Predicted (weights) & Observed & Fitted weights (brevity, other) \\
+\midrule
+Brevity + & P & 1 (0.50, 0.50) & 1.26, 1.16 & (0.75, 0.02), (0.68, 0.00) \\
+hedging & R & 1.51 (0.87, 0.29) & 1.45, 1.52 & (0.79, 0.26), (0.78, 0.40) \\
+ & R-n & 1.24$^a$ (0.62, 0.62) & 1.80, 2.39 & (0.96, 0.42), (0.99, 1.02) \\
+\midrule
+Brevity + & P & 1 (0.50, 0.50) & 0.90, 1.19 & (0.68, 0.28), (0.55, 0.60) \\
+informality & R & 1.11 (0.93, 0.27) & 1.07, 1.06 & (0.79, 0.33), (0.75, 0.36) \\
+(in advance) & R-n & 1.34$^a$ (0.67, 0.67) & 1.74, 1.75 & (0.07, 1.32), (0.16, 1.29) \\
+ & R, comp.$^b$ & 1.34 (0.67, 0.67) & 1.66, 1.64 & (0.00, 1.27), (0.00, 1.24) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The design document specified brevity + hedging, but hedging barely trained (own reward 0.05 to 0.10) and R's prediction for it was not blind (a 0.5B pilot had shown a norm ratio of 1.68). So we added brevity + informality, where informality trains (0.09 to 0.51 and 0.57), and committed its predictions before its runs finished (Supplement~\ref{app:h4}).
+
+\textbf{What held, and how far.} R's predicted ratio held on both pairs: 1.45 and 1.52 against 1.51 on the first (not blind), and 1.07 and 1.06 against 1.11 on the second (seed mean within 4\%). The second test is weak. Its ratios are also inside the additive band, so only the fitted weights separate the account from simple addition, and with similar signatures (cosine 0.75) they are poorly identified: R's average (0.77, 0.34) is closer to the predicted (0.93, 0.27) than to (0.5, 0.5), but so is one seed of P. R fails the design clause ``ratio above 1.3'', which this pair's own prediction cannot meet, and on the first pair R's pass does not survive dropping the seven metrics measured on Dolly prompts (Supplement~\ref{app:robust}). Prompt mixing (P) failed on the first pair (hedging absent) and passed on the second pair's seed mean (ratio 1.05, weights 0.61 and 0.44), with seeds that disagree.
+
+\textbf{What failed.} R-n, and R with compensating weights, give the lower-variance reward more effective weight than R does. On the second pair, informality ended below its level alone under R (0.35 and 0.38 against 0.51 and 0.57) but above it in both runs that up-weight it (0.72 to 0.79), and those mixtures, like R-n on the first pair, overshot every prediction, including refined ones that simulate the library's exact weighting. The account's learning-speed predictions failed under every summing operator, R included: informality learned faster than predicted. We did not test why; Supplement~\ref{app:h4} gives two candidates.

@@ -1,0 +1,153 @@
+{
+ "method": "Refined H4 predictions: simulate TRL 1.14.2's advantage computation on stored base-model rollouts. See trl_sim.py docstring.",
+ "rollouts": "../results/pb/omega_rollouts.json",
+ "n_groups": 300,
+ "share_truncated": 0.3929166666666667,
+ "pairs": {
+  "brev_hedge": {
+   "n_groups_simulated": 296,
+   "n_groups_excluded": 4,
+   "R": {
+    "exact_mean_weights": [
+     0.8843381809352908,
+     0.3671421119855656
+    ],
+    "regression_weights_all": [
+     0.8830460740960699,
+     0.31701117144990093
+    ],
+    "regression_weights_non_truncated": [
+     0.8996663027925269,
+     0.2831272000914908
+    ],
+    "exact_mean_ratio": 1.5571137606388574,
+    "regression_ratio_all": 1.5375110498717928,
+    "regression_ratio_non_truncated": 1.552954134409309
+   },
+   "Rn": {
+    "exact_mean_weights": [
+     0.7480478420847795,
+     0.7480478420847795
+    ],
+    "regression_weights_all": [
+     0.7322149246084853,
+     0.7295811607808084
+    ],
+    "regression_weights_non_truncated": [
+     0.731901870317633,
+     0.722563422220246
+    ],
+    "exact_mean_ratio": 1.496095684169559,
+    "regression_ratio_all": 1.4632284494384213,
+    "regression_ratio_non_truncated": 1.4595500510841315
+   },
+   "share_groups_sd_lt_0.01": [
+    0.02,
+    0.1
+   ],
+   "share_groups_sd_eq_0": [
+    0.02,
+    0.1
+   ],
+   "first_order_from_these_rollouts": {
+    "sd": [
+     0.19402865985633186,
+     0.0697919269329067
+    ],
+    "cov": 0.003438763109989183,
+    "rho": 0.2539400412749462,
+    "omega_R": [
+     0.8730154442866386,
+     0.31402283633802985
+    ],
+    "weight_Rn": [
+     0.6314611218671092,
+     0.6314611218671092
+    ],
+    "ratio_R": 1.5202567158448483,
+    "ratio_Rn": 1.2629222437342185
+   }
+  },
+  "brev_inf": {
+   "n_groups_simulated": 296,
+   "n_groups_excluded": 4,
+   "R": {
+    "exact_mean_weights": [
+     0.8538808060917784,
+     0.40493259540236004
+    ],
+    "regression_weights_all": [
+     0.8279850854928739,
+     0.3522760504181219
+    ],
+    "regression_weights_non_truncated": [
+     0.8566013290038756,
+     0.2950179780438128
+    ],
+    "exact_mean_ratio": 1.18421138798974,
+    "regression_ratio_all": 1.1028822638649498,
+    "regression_ratio_non_truncated": 1.063939937017558
+   },
+   "Rn": {
+    "exact_mean_weights": [
+     0.7073918327230299,
+     0.7073918327230299
+    ],
+    "regression_weights_all": [
+     0.7008106038247162,
+     0.7007186436974663
+    ],
+    "regression_weights_non_truncated": [
+     0.699359103068554,
+     0.6991735548193214
+    ],
+    "exact_mean_ratio": 1.4147836654460597,
+    "regression_ratio_all": 1.4015116504101686,
+    "regression_ratio_non_truncated": 1.398497152960293
+   },
+   "share_groups_sd_lt_0.01": [
+    0.02,
+    0.13333333333333333
+   ],
+   "share_groups_sd_eq_0": [
+    0.02,
+    0.016666666666666666
+   ],
+   "first_order_from_these_rollouts": {
+    "sd": [
+     0.19402865985633186,
+     0.08027973883218302
+    ],
+    "cov": 0.002765712198897428,
+    "rho": 0.17755591726402165,
+    "omega_R": [
+     0.8710091263474596,
+     0.3603817355404987
+    ],
+    "weight_Rn": [
+     0.6516197405357859,
+     0.6516197405357859
+    ],
+    "ratio_R": 1.148785190725567,
+    "ratio_Rn": 1.3032394810715717
+   },
+   "Rcomp_w0.2263_0.7737": {
+    "exact_mean_weights": [
+     0.583293026098491,
+     0.6899806908704829
+    ],
+    "regression_weights_all": [
+     0.5236254030302795,
+     0.67566422371732
+    ],
+    "regression_weights_non_truncated": [
+     0.5612151382999321,
+     0.6196403778231037
+    ],
+    "exact_mean_ratio": 1.2942711621700573,
+    "regression_ratio_all": 1.22962755270236,
+    "regression_ratio_non_truncated": 1.1922251277866167
+   }
+  }
+ }
+}

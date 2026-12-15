@@ -1,0 +1,66 @@
+{
+ "pair": [
+  "brevity",
+  "hedging"
+ ],
+ "method": "If reward j enters a mixture with effective weight omega_j, then to first order its own training-reward\ncurve inside the mixture is its single-environment curve with the step axis scaled by omega_j:\n    r_j_mix(t) = r_j_single(omega_j * t).\nCurves come from trainer_state.json log_history (logged every 5 steps; rewards/<name>/mean is the batch mean\nof reward function <name>, logged separately for R and R-n; P logs one mixed reward, so P is not testable).\nEach curve is smoothed with a 15-step (3-point) moving average; single curves are the seed mean, linearly\ninterpolated in steps (flat after step 300, flat at the step-5 value before step 5).",
+ "grid": [
+  0.02,
+  1.5,
+  0.005
+ ],
+ "single_seed1_vs_seed0_scale": {
+  "brevity": 0.975,
+  "hedging": 1.13
+ },
+ "single_final_window": {
+  "brevity": 0.956758930683136,
+  "hedging": 0.11903091271718343
+ },
+ "fitted": {
+  "R": {
+   "s0": {
+    "brevity": {
+     "scale": 0.995,
+     "final_window": 0.9633124955495198
+    },
+    "hedging": {
+     "scale": 0.84,
+     "final_window": 0.14036412137250104
+    }
+   },
+   "s1": {
+    "brevity": {
+     "scale": 0.88,
+     "final_window": 0.9446656807263694
+    },
+    "hedging": {
+     "scale": 0.985,
+     "final_window": 0.17413487603267033
+    }
+   }
+  },
+  "Rn": {
+   "s0": {
+    "brevity": {
+     "scale": 0.99,
+     "final_window": 0.9685813371340434
+    },
+    "hedging": {
+     "scale": 0.985,
+     "final_window": 0.14719237491488454
+    }
+   },
+   "s1": {
+    "brevity": {
+     "scale": 0.865,
+     "final_window": 0.975257937113444
+    },
+    "hedging": {
+     "scale": 0.985,
+     "final_window": 0.2835345896085103
+    }
+   }
+  }
+ }
+}

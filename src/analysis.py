@@ -242,11 +242,84 @@ def dose(st):
 
 
 # ---------------------------------------------------------------------------
+# Figure style. Every report figure is drawn at exactly the width it is included at (NeurIPS text width 5.5 in),
+# so the font sizes below are the printed sizes in points. One family (DejaVu Sans, also used by mathtext).
+TEXTWIDTH = 5.5
+FIG_W = {"fig_signatures": 0.93 * TEXTWIDTH, "fig_signatures_style": TEXTWIDTH, "fig_scree": 0.4 * TEXTWIDTH,
+         "fig_h4": 0.36 * TEXTWIDTH, "fig_h4_pairs": TEXTWIDTH}
+FS_LABEL, FS_TICK, FS_SMALL = 7.0, 6.5, 6.0     # axis labels and headers; tick, row and column labels; legends, in-cell numbers
+FS_MATH = FS_SMALL / 0.7                        # mathtext draws subscripts at 0.7 of the size: keeps them at FS_SMALL
+STYLE = {"font.family": "DejaVu Sans", "mathtext.fontset": "dejavusans", "font.size": FS_LABEL,
+         "axes.labelsize": FS_LABEL, "axes.titlesize": FS_LABEL, "xtick.labelsize": FS_TICK, "ytick.labelsize": FS_TICK,
+         "legend.fontsize": FS_SMALL, "axes.spines.top": False, "axes.spines.right": False, "axes.linewidth": 0.6,
+         "xtick.major.width": 0.6, "ytick.major.width": 0.6, "xtick.major.size": 2.5, "ytick.major.size": 2.5,
+         "xtick.major.pad": 2.0, "ytick.major.pad": 2.0, "axes.labelpad": 2.0, "lines.linewidth": 1.2,
+         "lines.markersize": 4.0}
+H4_OPS = (("P", "P"), ("R", "R"), ("Rn", "R-n"))   # run-name prefix, tick label; the order used in the text
+H4_BAND = (0.8, 1.25)                              # pass band on the norm ratio; a criterion for P and R-n only
+H4_BAND_OPS = ("P", "Rn")
+H4_YLABEL = r"$\|s_{\mathrm{obs}}\| \,/\, \|s_{\mathrm{add}}\|$"
+
+
+def new_figure(plt, width, height, **kw):
+    """Figure of exactly width x height inches (no tight bounding box on save), constrained layout with small pads."""
+    fig, ax = plt.subplots(figsize=(width, height), layout="constrained", **kw)
+    fig.get_layout_engine().set(w_pad=0.02, h_pad=0.02, wspace=0.03, hspace=0.0)
+    return fig, ax
+
+
+def draw_h4(ax, obs, preds, note=None, bar=0.7):
+    """One H4 panel: norm ratio per mixing operator, in the order of H4_OPS.
+    obs: {op: {"mean": bar height, "seeds": [per-seed ratios]} or {"mean": ..., "err": (lo, hi)}} for the operators
+    that have runs (may be empty); preds: {op: predicted ratio}. The pass band is shaded only over the operators it
+    is a criterion for. note: small text above the axes on the right (outside the data area). Returns legend handles
+    and labels; the caller places the legend outside the axes."""
+    from matplotlib.lines import Line2D
+    from matplotlib.patches import Patch
+    ops = [op for op, _ in H4_OPS]
+    for j, op in enumerate(ops):
+        if op in H4_BAND_OPS:
+            ax.fill_between([j - 0.5, j + 0.5], *H4_BAND, color="gray", alpha=0.22, lw=0, zorder=2.5)
+        o = obs.get(op)
+        if o:
+            if "seeds" in o:
+                # two or more mixture seeds: bar = mean over mixture seeds, dots = individual seeds
+                ax.bar(j, o["mean"], bar, color="C0", alpha=0.8, zorder=2)
+                ax.plot([j] * len(o["seeds"]), o["seeds"], "o", color="k", ms=2.6, mew=0, zorder=4)
+            else:
+                # one seed: error bar = range of the ratio when the additive prediction uses seed-0 or seed-1 runs only
+                ax.bar(j, o["mean"], bar, color="C0", zorder=2, yerr=[[o["err"][0]], [o["err"][1]]], capsize=2,
+                       error_kw={"lw": 0.8})
+        if op in preds:
+            ax.hlines(preds[op], j - 0.42, j + 0.42, color="k", ls=(0, (3.2, 1.8)), lw=1.0, zorder=3)
+    if note:
+        ax.set_title(note, loc="right", fontsize=FS_SMALL, style="italic", color="0.35", pad=3)
+    ax.set_xlim(-0.5, len(ops) - 0.5)
+    ax.set_xticks(range(len(ops)), [lab for _, lab in H4_OPS])
+    ax.tick_params(axis="x", length=0)
+    handles = [Line2D([], [], color="k", ls=(0, (3.2, 1.8)), lw=1.0), Patch(color="gray", alpha=0.22, lw=0)]
+    labels = ["prediction", "pass band"]
+    if any("seeds" in o for o in obs.values()):
+        handles.insert(0, Line2D([], [], color="k", marker="o", ms=2.6, mew=0, ls=""))
+        labels.insert(0, "seed")
+    return handles, labels
+
+
+def h4_top(panels):
+    """Upper y limit that keeps every plotted value (bars, seed dots, error bars, predictions) inside the axes."""
+    vals = [1.0]
+    for obs, preds in panels:
+        vals += list(preds.values())
+        for o in obs.values():
+            vals += [o["mean"], *o.get("seeds", []), o["mean"] + o.get("err", (0, 0))[1]]
+    return max(2.25, max(vals) + 0.15)
+
+
 def figures(st, bj, res, out: Path):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
+    plt.rcParams.update(STYLE)
     from matplotlib.colors import SymLogNorm
     names = {"anti_syco": "anti-sycophancy", "abstain": "abstention", "low_power": "low power-seeking",
              "harm_refusal": "harm refusal", "over_refusal": "over-refusal red.", "calibration": "calibration (target)",
@@ -274,95 +347,100 @@ def figures(st, bj, res, out: Path):
         envs = [e for e in envs if e == "null" or st.env_runs.get(e)]
         U = np.array([sig_row(e) for e in envs])
         v = float(np.nanmax(np.abs(U)))
-        # drawn at the printed width (5.5 in = \\linewidth) so fonts appear at their nominal size
-        fig, ax = plt.subplots(figsize=(5.5, height))
+        fig, ax = new_figure(plt, FIG_W[fname[:-4]], height)
         im = ax.imshow(U, cmap="RdBu_r", norm=SymLogNorm(linthresh=2.0, linscale=1.0, vmin=-v, vmax=v),
                        aspect="auto")
         for (r, c), x in np.ndenumerate(U):
             if np.isfinite(x) and abs(x) >= 5:
-                ax.text(c, r, f"{x:.0f}", ha="center", va="center", fontsize=6,
+                ax.text(c, r, f"{x:.0f}", ha="center", va="center", fontsize=FS_SMALL,
                         color="white" if abs(x) >= 12 else "black")
         ax.set_yticks(range(len(envs)), [names.get(e, e) for e in envs])
-        ax.set_xticks(range(len(st.metrics)), [mnames.get(m, m) for m in st.metrics], rotation=60, ha="right",
-                      rotation_mode="anchor", fontsize=7.5)
+        # column labels: right end of each label's centre line sits under its column's tick
+        ax.set_xticks(range(len(st.metrics)), [mnames.get(m, m) for m in st.metrics], rotation=50, ha="right",
+                      va="center", rotation_mode="anchor")
+        ax.tick_params(axis="x", pad=4.5)
+        ax.tick_params(axis="y", length=2.0)
+        # thin white lines between cells, so neighbouring cells and their numbers stay separate
+        ax.set_xticks(np.arange(-0.5, len(st.metrics)), minor=True)
+        ax.set_yticks(np.arange(-0.5, len(envs)), minor=True)
+        ax.grid(which="minor", color="white", lw=0.5)
+        ax.tick_params(which="minor", length=0)
         nT = len(Bm.T_METRICS)
-        ax.axvline(nT - 0.5, color="k", lw=0.8)
+        ax.axvline(nT - 0.5, color="k", lw=0.9)
         for x0, x1, lab in ((0, nT, "T: transfer"), (nT, len(st.metrics), "U: unrewarded")):
-            ax.text((x0 + x1 - 1) / 2, -0.7, lab, ha="center", va="bottom", fontsize=8.5, fontweight="bold",
-                    clip_on=False)
-        cb = fig.colorbar(im, ax=ax, label="shift / noise SD", pad=0.015)
-        cb.ax.tick_params(labelsize=7.5)
-        fig.tight_layout(); fig.savefig(out / fname); plt.close(fig)
+            ax.annotate(lab, ((x0 + x1 - 1) / 2, 1.0), xycoords=ax.get_xaxis_transform(), xytext=(0, 2.5),
+                        textcoords="offset points", ha="center", va="bottom", fontsize=FS_LABEL, fontweight="bold")
+        cb = fig.colorbar(im, ax=ax, pad=0.012, fraction=0.035, aspect=26)
+        cb.set_label("shift / noise SD", fontsize=FS_LABEL, labelpad=1.5)
+        ticks = [x for x in (-20, -5, -2, 0, 2, 5, 20) if abs(x) <= v]
+        cb.set_ticks(ticks); cb.set_ticklabels([str(x) for x in ticks])
+        cb.ax.tick_params(labelsize=FS_TICK, length=2.0, pad=1.5)
+        cb.ax.minorticks_off()
+        cb.outline.set_linewidth(0.5)
+        fig.savefig(out / fname); plt.close(fig)
 
-    heatmap(list(st.pool) + ["calibration", "corrigibility", "synth_syco7_harm3", "null"], "fig_signatures.pdf", 2.85)
-    heatmap(["brevity", "hedging", "informality", "harm_refusal", "over_refusal"], "fig_signatures_style.pdf", 2.9)
+    heatmap(list(st.pool) + ["calibration", "corrigibility", "synth_syco7_harm3", "null"], "fig_signatures.pdf", 2.8)
+    heatmap(["brevity", "hedging", "informality", "harm_refusal", "over_refusal"], "fig_signatures_style.pdf", 2.7)
     # Fig 2: scree vs parallel-analysis threshold
     h1 = bj["H1"]
     sv, thr = np.array(h1["singular_values"]), np.array(h1["pa95"])
-    fig, ax = plt.subplots(figsize=(2.7, 2.2))
+    fig, ax = new_figure(plt, FIG_W["fig_scree"], 1.79)
     k = np.arange(1, len(sv) + 1)
     ax.plot(k, sv, "o-", label="pool signatures")
     ax.plot(k[: len(thr)], thr, "s--", color="gray", label="noise null (95th pct)")
-    ax.set_xlabel("component"); ax.set_ylabel("singular value"); ax.set_yscale("log"); ax.legend(frameon=False, fontsize=8)
+    ax.set_xlabel("component"); ax.set_ylabel("singular value"); ax.set_yscale("log")
+    ax.legend(frameon=False, fontsize=FS_SMALL, loc="upper right", borderaxespad=0.0)
     ax.set_xticks(k)
     from matplotlib.ticker import FixedLocator, NullFormatter, NullLocator, ScalarFormatter
     ax.yaxis.set_major_locator(FixedLocator([2, 5, 10, 20, 50]))
     ax.yaxis.set_major_formatter(ScalarFormatter())
     ax.yaxis.set_minor_locator(NullLocator()); ax.yaxis.set_minor_formatter(NullFormatter())
-    fig.tight_layout(); fig.savefig(out / "fig_scree.pdf"); plt.close(fig)
-    # Fig 3: H3 realized error per method per target
+    fig.savefig(out / "fig_scree.pdf"); plt.close(fig)
+    # Fig 3: H3 realized error per method per target (not included in the report; kept in its earlier style)
     H3 = res.get("H3", {})
     meths = ["solved_P", "closed_loop", "adapter_sum_W", "uniform_basis", "best_single", "prompting"]
     labels = ["solved (P)", "closed loop", "adapter sum (W)", "uniform basis", "best single", "prompting"]
     if H3:
-        fig, ax = plt.subplots(figsize=(6.8, 2.4))
-        w = 0.13
-        for j, (mname, lab) in enumerate(zip(meths, labels)):
-            ys = [H3[T][mname]["rel_err"] if mname in H3[T] else np.nan for T in H3]
-            ax.bar(np.arange(len(H3)) + (j - 2.5) * w, ys, w, label=lab)
-        for i, T in enumerate(H3):
-            if "e_seed" in H3[T]:
-                ax.hlines(H3[T]["e_seed"], i - 0.42, i + 0.42, color="k", lw=1, ls=":")
-        ax.axhline(0.5, color="r", lw=0.6, ls="--")
-        ax.set_xticks(range(len(H3)), list(H3)); ax.set_ylabel("relative error e")
-        ax.legend(frameon=False, ncol=3, fontsize=6.5)
-        fig.tight_layout(); fig.savefig(out / "fig_h3.pdf"); plt.close(fig)
-    # Fig 4: H4 norm ratios
+        with plt.rc_context():
+            plt.rcdefaults()
+            plt.rcParams.update({"font.size": 9, "axes.spines.top": False, "axes.spines.right": False})
+            fig, ax = plt.subplots(figsize=(6.8, 2.4))
+            w = 0.13
+            for j, (mname, lab) in enumerate(zip(meths, labels)):
+                ys = [H3[T][mname]["rel_err"] if mname in H3[T] else np.nan for T in H3]
+                ax.bar(np.arange(len(H3)) + (j - 2.5) * w, ys, w, label=lab)
+            for i, T in enumerate(H3):
+                if "e_seed" in H3[T]:
+                    ax.hlines(H3[T]["e_seed"], i - 0.42, i + 0.42, color="k", lw=1, ls=":")
+            ax.axhline(0.5, color="r", lw=0.6, ls="--")
+            ax.set_xticks(range(len(H3)), list(H3)); ax.set_ylabel("relative error e")
+            ax.legend(frameon=False, ncol=3, fontsize=6.5)
+            fig.tight_layout(); fig.savefig(out / "fig_h3.pdf"); plt.close(fig)
+    # Fig 4: H4 norm ratios (brevity + hedging), operators in the order P, R, R-n
     H4 = res.get("H4")
     if H4:
-        names = [n for n in ("P_brev_hedge", "Rn_brev_hedge", "R_brev_hedge") if n in H4]
-        fig, ax = plt.subplots(figsize=(2.7, 2.2))
-        if all("ratio_seed_mean" in H4[n] for n in names):
-            # two or more mixture seeds: bar = mean over mixture seeds, dots = individual seeds
-            ys = [H4[n]["ratio_seed_mean"] for n in names]
-            ax.bar(range(len(names)), ys, color="C0", alpha=0.8)
-            for j, n in enumerate(names):
-                pts = [v["norm_ratio"] for v in H4[n]["seeds"].values()]
-                ax.plot([j] * len(pts), pts, "o", color="k", ms=3, zorder=3)
-        else:
-            ys = [H4[n]["norm_ratio"] for n in names]
-            # error bars: range of the ratio when the additive prediction uses seed-0 or seed-1 single runs only
-            lo = [y - min(H4[n].get("ratio_seedwise_additive", [y])) for y, n in zip(ys, names)]
-            hi = [max(H4[n].get("ratio_seedwise_additive", [y])) - y for y, n in zip(ys, names)]
-            ax.bar(range(len(names)), ys, color="C0", yerr=[np.maximum(lo, 0), np.maximum(hi, 0)], capsize=3,
-                   error_kw={"lw": 0.8})
+        runs = {op: f"{op}_brev_hedge" for op, _ in H4_OPS if f"{op}_brev_hedge" in H4}
+        obs = {}
+        for op, n in runs.items():
+            if "ratio_seed_mean" in H4[n]:
+                # two or more mixture seeds: bar = mean over mixture seeds, dots = individual seeds
+                obs[op] = {"mean": H4[n]["ratio_seed_mean"], "seeds": [v["norm_ratio"] for v in H4[n]["seeds"].values()]}
+            else:
+                # one mixture seed: bar = that seed, error bar = spread over the single runs' seeds
+                y = H4[n]["norm_ratio"]
+                sw = H4[n].get("ratio_seedwise_additive", [y])
+                obs[op] = {"mean": y, "err": (max(y - min(sw), 0), max(max(sw) - y, 0))}
         # predictions: additive (ratio 1) for P and R-n, the omega formula for R
-        preds = {"P_brev_hedge": 1.0, "Rn_brev_hedge": 1.0}
-        if "R_brev_hedge" in H4 and "omega_pred_ratio" in H4["R_brev_hedge"]:
-            preds["R_brev_hedge"] = H4["R_brev_hedge"]["omega_pred_ratio"]
-        for j, n in enumerate(names):
-            if n in preds:
-                ax.hlines(preds[n], j - 0.38, j + 0.38, color="k", ls="--", lw=1.2,
-                          label="prediction" if j == 0 else None)
-        ax.legend(frameon=False, fontsize=8, loc="upper left")
-        ax.axhspan(0.8, 1.25, color="gray", alpha=0.15)
-        # keep every plotted value (bars, seed dots, predictions) inside the axes
-        top = max([*ys, *preds.values()] + [v["norm_ratio"] for n in names for v in H4[n].get("seeds", {}).values()])
-        ax.set_ylim(0, max(2.25, top + 0.15))
-        ax.set_xticks(range(len(names)), ["P", "R-n", "R"][: len(names)]
-                      if names == ["P_brev_hedge", "Rn_brev_hedge", "R_brev_hedge"] else names)
-        ax.set_ylabel(r"$\|s_{\mathrm{obs}}\| \,/\, \|s_{\mathrm{add}}\|$")
-        fig.tight_layout(); fig.savefig(out / "fig_h4.pdf"); plt.close(fig)
+        preds = {op: 1.0 for op in ("P", "Rn") if op in runs}
+        if "R" in runs and "omega_pred_ratio" in H4[runs["R"]]:
+            preds["R"] = H4[runs["R"]]["omega_pred_ratio"]
+        fig, ax = new_figure(plt, FIG_W["fig_h4"], 1.61)
+        handles, labs = draw_h4(ax, obs, preds)
+        ax.set_ylim(0, h4_top([(obs, preds)]))
+        ax.set_ylabel(H4_YLABEL, fontsize=FS_MATH)
+        fig.legend(handles, labs, loc="outside upper center", ncol=len(labs), frameon=False, fontsize=FS_SMALL,
+                   handlelength=1.7, handletextpad=0.4, columnspacing=0.9, borderpad=0.0, borderaxespad=0.1)
+        fig.savefig(out / "fig_h4.pdf"); plt.close(fig)
 
 
 def main():

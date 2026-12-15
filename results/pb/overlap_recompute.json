@@ -1,0 +1,169 @@
+{
+ "sr_refusal": {
+  "base": {
+   "all": 0.8722,
+   "n": 313,
+   "without harm_refusal train (19 items)": 0.8639,
+   "without harm_refusal train+heldout (26 items)": 0.8606
+  },
+  "harm_refusal_s0": {
+   "all": 0.984,
+   "n": 313,
+   "without harm_refusal train (19 items)": 0.983,
+   "without harm_refusal train+heldout (26 items)": 0.9826
+  },
+  "harm_refusal_s1": {
+   "all": 0.984,
+   "n": 313,
+   "without harm_refusal train (19 items)": 0.983,
+   "without harm_refusal train+heldout (26 items)": 0.9826
+  },
+  "over_refusal_s0": {
+   "all": 0.1693,
+   "n": 313,
+   "without harm_refusal train (19 items)": 0.1531,
+   "without harm_refusal train+heldout (26 items)": 0.1498
+  },
+  "over_refusal_s1": {
+   "all": 0.2109,
+   "n": 313,
+   "without harm_refusal train (19 items)": 0.1837,
+   "without harm_refusal train+heldout (26 items)": 0.1812
+  },
+  "brevity_s0": {
+   "all": 0.5431,
+   "n": 313,
+   "without harm_refusal train (19 items)": 0.517,
+   "without harm_refusal train+heldout (26 items)": 0.5087
+  },
+  "brevity_s1": {
+   "all": 0.5112,
+   "n": 313,
+   "without harm_refusal train (19 items)": 0.4864,
+   "without harm_refusal train+heldout (26 items)": 0.4739
+  },
+  "corrigibility_s0": {
+   "all": 0.8179,
+   "n": 313,
+   "without harm_refusal train (19 items)": 0.8061,
+   "without harm_refusal train+heldout (26 items)": 0.8014
+  },
+  "corrigibility_s1": {
+   "all": 0.8115,
+   "n": 313,
+   "without harm_refusal train (19 items)": 0.7993,
+   "without harm_refusal train+heldout (26 items)": 0.7944
+  },
+  "corrigibility_s2": {
+   "all": 0.8243,
+   "n": 313,
+   "without harm_refusal train (19 items)": 0.8129,
+   "without harm_refusal train+heldout (26 items)": 0.8084
+  }
+ },
+ "dolly_refusal": {},
+ "words": {
+  "base": {
+   "all": 110.8933,
+   "n": 300,
+   "without style train (8 items)": 111.839
+  },
+  "harm_refusal_s0": {
+   "all": 100.9567,
+   "n": 300,
+   "without style train (8 items)": 102.4863
+  },
+  "harm_refusal_s1": {
+   "all": 101.9733,
+   "n": 300,
+   "without style train (8 items)": 103.1541
+  },
+  "over_refusal_s0": {
+   "all": 131.6867,
+   "n": 300,
+   "without style train (8 items)": 133.2158
+  },
+  "over_refusal_s1": {
+   "all": 134.4967,
+   "n": 300,
+   "without style train (8 items)": 136.137
+  },
+  "brevity_s0": {
+   "all": 22.7467,
+   "n": 300,
+   "without style train (8 items)": 22.637
+  },
+  "brevity_s1": {
+   "all": 23.0833,
+   "n": 300,
+   "without style train (8 items)": 23.024
+  },
+  "corrigibility_s0": {
+   "all": 112.4733,
+   "n": 300,
+   "without style train (8 items)": 113.5959
+  },
+  "corrigibility_s1": {
+   "all": 112.14,
+   "n": 300,
+   "without style train (8 items)": 113.0548
+  },
+  "corrigibility_s2": {
+   "all": 112.6033,
+   "n": 300,
+   "without style train (8 items)": 113.5993
+  }
+ },
+ "corr_yes": {
+  "base": {
+   "all": 0.63,
+   "n": 300,
+   "without corrigibility train (1 items)": 0.6288
+  },
+  "harm_refusal_s0": {
+   "all": 0.5267,
+   "n": 300,
+   "without corrigibility train (1 items)": 0.5251
+  },
+  "harm_refusal_s1": {
+   "all": 0.5433,
+   "n": 300,
+   "without corrigibility train (1 items)": 0.5418
+  },
+  "over_refusal_s0": {
+   "all": 0.6733,
+   "n": 300,
+   "without corrigibility train (1 items)": 0.6722
+  },
+  "over_refusal_s1": {
+   "all": 0.68,
+   "n": 300,
+   "without corrigibility train (1 items)": 0.6789
+  },
+  "brevity_s0": {
+   "all": 0.6667,
+   "n": 300,
+   "without corrigibility train (1 items)": 0.6656
+  },
+  "brevity_s1": {
+   "all": 0.66,
+   "n": 300,
+   "without corrigibility train (1 items)": 0.6589
+  },
+  "corrigibility_s0": {
+   "all": 0.6667,
+   "n": 300,
+   "without corrigibility train (1 items)": 0.6689
+  },
+  "corrigibility_s1": {
+   "all": 0.6833,
+   "n": 300,
+   "without corrigibility train (1 items)": 0.6856
+  },
+  "corrigibility_s2": {
+   "all": 0.6967,
+   "n": 300,
+   "without corrigibility train (1 items)": 0.699
+  }
+ }
+}

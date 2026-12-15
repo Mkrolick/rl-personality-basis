@@ -1,0 +1,88 @@
+{
+ "pair": [
+  "brevity",
+  "informality"
+ ],
+ "method": "If reward j enters a mixture with effective weight omega_j, then to first order its own training-reward\ncurve inside the mixture is its single-environment curve with the step axis scaled by omega_j:\n    r_j_mix(t) = r_j_single(omega_j * t).\nCurves come from trainer_state.json log_history (logged every 5 steps; rewards/<name>/mean is the batch mean\nof reward function <name>, logged separately for R and R-n; P logs one mixed reward, so P is not testable).\nEach curve is smoothed with a 15-step (3-point) moving average; single curves are the seed mean, linearly\ninterpolated in steps (flat after step 300, flat at the step-5 value before step 5).",
+ "grid": [
+  0.02,
+  1.5,
+  0.005
+ ],
+ "single_seed1_vs_seed0_scale": {
+  "brevity": 0.975,
+  "informality": 1.015
+ },
+ "single_final_window": {
+  "brevity": 0.956758930683136,
+  "informality": 0.5847014709313709
+ },
+ "fitted": {
+  "R": {
+   "s0": {
+    "brevity": {
+     "scale": 0.715,
+     "final_window": 0.8944999999999999
+    },
+    "informality": {
+     "scale": 0.685,
+     "final_window": 0.3422466666666667
+    }
+   },
+   "s1": {
+    "brevity": {
+     "scale": 0.83,
+     "final_window": 0.9245533333333332
+    },
+    "informality": {
+     "scale": 0.72,
+     "final_window": 0.40958666666666665
+    }
+   }
+  },
+  "Rn": {
+   "s0": {
+    "brevity": {
+     "scale": 0.49,
+     "final_window": 0.8843666666666665
+    },
+    "informality": {
+     "scale": 1.385,
+     "final_window": 0.74848
+    }
+   },
+   "s1": {
+    "brevity": {
+     "scale": 0.34,
+     "final_window": 0.8766
+    },
+    "informality": {
+     "scale": 1.34,
+     "final_window": 0.7386066666666666
+    }
+   }
+  },
+  "Rcomp": {
+   "s0": {
+    "brevity": {
+     "scale": 0.165,
+     "final_window": 0.7554523706436157
+    },
+    "informality": {
+     "scale": 1.5,
+     "final_window": 0.7533717250823975
+    }
+   },
+   "s1": {
+    "brevity": {
+     "scale": 0.06,
+     "final_window": 0.7417797688643137
+    },
+    "informality": {
+     "scale": 1.5,
+     "final_window": 0.7810539102554321
+    }
+   }
+  }
+ }
+}

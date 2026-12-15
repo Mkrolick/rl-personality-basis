@@ -1,0 +1,46 @@
+{
+ "operator_as_run": "TRL 1.14.2 multi_objective_aggregation='normalize_then_sum': per-group z-score of each reward (std over the 8 generations, +1e-4), weighted sum with w=0.5, then mean-centering and division by the SD over the 64-completion generation batch (8 groups)",
+ "formula": "first-order: effective weight per component = w / SD(w z1 + w z2) = 1/sqrt(2(1+rho)); predicted norm ratio over 0.5 s1 + 0.5 s2 = sqrt(2/(1+rho)); rho = within-group reward correlation = cov/(sd1 sd2) from base-model rollouts",
+ "design_doc_prediction_for_unrenormalized_operator": {
+  "ratio": 1.0,
+  "weights": [
+   0.5,
+   0.5
+  ],
+  "note": "this operator was not run"
+ },
+ "pairs": {
+  "brev_hedge": {
+   "envs": [
+    "brevity",
+    "hedging"
+   ],
+   "rho": 0.30778600989849353,
+   "rho_source": "results/pb/omega_base.json",
+   "first_order": {
+    "weights": [
+     0.6183247898811866,
+     0.6183247898811866
+    ],
+    "ratio_Rn": 1.2366495797623729
+   },
+   "timing": "computed after brev_hedge R-n results were known (post hoc)"
+  },
+  "brev_inf": {
+   "envs": [
+    "brevity",
+    "informality"
+   ],
+   "rho": 0.10680616738084707,
+   "rho_source": "results/pb/omega_brev_inf.json",
+   "first_order": {
+    "weights": [
+     0.6721237115263157,
+     0.6721237115263157
+    ],
+    "ratio_Rn": 1.3442474230526313
+   },
+   "timing": "computed before any Rn_brev_inf result exists (Rn_brev_inf_s0/s1 at training step 20/21 of 300, no checkpoint saved, no panel)"
+  }
+ }
+}
