@@ -1,8 +1,8 @@
 # 5-minute talk: speaker script
 
-Deck: https://claude.ai/artifact/Dn6ZJ3yChp2QCDSNMfGBTG (Dec 15, 11:06 AM). About 4.5 minutes at a normal pace.
+Deck: https://claude.ai/artifact/Dn6ZJ3yChp2QCDSNMfGBTG (Dec 15, 11:06 AM). 537 spoken words, about 3.6 minutes at 150 words per minute; the time marks add up to 3:50, leaving room for slide changes and the Zoom handoff.
 
-Revised Dec 14 to match the revised paper (task-bound, own-trait table, H4 as run). The brevity + informality result on slide 6 is a placeholder until those runs are evaluated.
+Revised Dec 15 to match the final paper and the course's lecture-slide format.
 
 ## 1. Can single-trait RL environments serve as a basis for safety dispositions?
 
