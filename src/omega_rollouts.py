@@ -33,6 +33,10 @@ torch.manual_seed(0)
 groups, t0 = [], time.time()
 for b in range(0, len(rows), a.batch):
     chunk = rows[b:b + a.batch]
+    if b == 0:
+        gc_eos = model.generation_config.eos_token_id
+        gc_eos = gc_eos if isinstance(gc_eos, (list, tuple)) else [gc_eos]
+        STOP_IDS = {t for t in [tok.eos_token_id, tok.convert_tokens_to_ids("<|im_end|>"), *gc_eos] if t is not None}
     prompts = [tok.apply_chat_template(r["prompt"], tokenize=False, add_generation_prompt=True) for r in chunk]
     enc = tok(prompts, return_tensors="pt", padding=True).to(dev)
     with torch.no_grad():
@@ -42,7 +46,7 @@ for b in range(0, len(rows), a.batch):
     for k, r in enumerate(chunk):
         g = gen[8 * k: 8 * k + 8]
         texts = [tok.decode(x, skip_special_tokens=True) for x in g]
-        trunc = [bool((x == tok.eos_token_id).sum() == 0 and (x == tok.convert_tokens_to_ids("<|im_end|>")).sum() == 0) for x in g]
+        trunc = [bool(sum(int((x == t).sum()) for t in STOP_IDS) == 0) for x in g]
         meta = [json.loads(r["meta"])] * 8
         groups.append({"prompt_idx": b + k, "truncated": trunc,
                        **{e: [float(v) for v in E.score_batch([e] * 8, texts, meta)] for e in ENVS}})

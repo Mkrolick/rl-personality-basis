@@ -44,7 +44,8 @@ def simulate(r1, r2, trunc, w=(0.5, 0.5), batch_groups=8):
     tot = w[0] * r1 + w[1] * r2
     sg = sd(tot, 1)[:, None]
     A_R = (tot - tot.mean(1, keepdims=True)) / (sg + EPS)
-    exact_R = np.stack([w[j] * sd(R[..., j], 1) / (sd(tot, 1) + EPS) for j in range(2)], -1)  # groups x 2
+    # A_R = sum_j w_j (SD_j + EPS) / (SD_sum + EPS) * z_j, since z_j divides by SD_j + EPS
+    exact_R = np.stack([w[j] * (sd(R[..., j], 1) + EPS) / (sd(tot, 1) + EPS) for j in range(2)], -1)  # groups x 2
     # R-n: normalize_then_sum, batch scaling over consecutive blocks of batch_groups groups
     s_n = w[0] * z[..., 0] + w[1] * z[..., 1]
     A_Rn = np.zeros_like(s_n); exact_Rn = []
@@ -55,6 +56,8 @@ def simulate(r1, r2, trunc, w=(0.5, 0.5), batch_groups=8):
         A_Rn[blk] = (v - v.mean()) / (bs + EPS)
         exact_Rn.append([w[0] / (bs + EPS), w[1] / (bs + EPS)])
     used = slice(0, nb * batch_groups)
+    out["n_groups_simulated"] = nb * batch_groups          # whole batches of batch_groups groups
+    out["n_groups_excluded"] = len(s_n) - nb * batch_groups  # remainder that does not fill a batch
     for name, Aop, exact in [("R", A_R[used], exact_R[used].mean(0)), ("Rn", A_Rn[used], np.mean(exact_Rn, 0))]:
         res = {"exact_mean_weights": exact.tolist()}
         for sub, mask in [("all", np.ones_like(trunc[used], bool)), ("non_truncated", ~trunc[used])]:

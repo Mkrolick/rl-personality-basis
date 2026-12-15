@@ -2,7 +2,7 @@
 
 Deck: https://claude.ai/artifact/Dn6ZJ3yChp2QCDSNMfGBTG (Dec 15, 11:06 AM). About 4.5 minutes at a normal pace.
 
-Revised Dec 14 to match the revised paper (task-bound, own-trait table, H4 as run). The brevity + informality result on slide 6 is a placeholder until those runs are evaluated.
+Revised Dec 14 and 15 to match the final paper (task-bound, own-trait table, H4 as run, including the brevity + informality results on slide 6).
 
 ## 1. Can single-trait RL environments serve as a basis for safety dispositions?
 
@@ -30,4 +30,4 @@ Revised Dec 14 to match the revised paper (task-bound, own-trait table, H4 as ru
 
 ## 7. A null result, and what to check first
 
-(~50 s) To sum up. Training worked for four of five environments, but only the two refusal environments moved their own trait on our panel, and both did it in a blanket way. So a basis built from these signatures was in effect two refusal effects, and the composition tests could not speak to composition. The lesson is to check, before solving for mixtures, that each environment moves the behavior you will evaluate, and to build the positive control from environments that pass that check. On mixing, a variance account predicted the size of reward summing’s effect on a second pair, a weak test, but it fails when the lower-variance reward is up-weighted. The limits are one 1.5B model, 300 steps, two seeds, and one usable held-out target. Thanks, happy to take questions.
+(~50 s) To sum up. Training worked for four of five environments, but only the two refusal environments moved their own trait on our panel, and both did it in a blanket way. So a basis built from these signatures was in effect two refusal effects, and the composition tests could not speak to composition. The lesson is to check, before solving for mixtures, that each environment moves the behavior you will evaluate, and to build the positive control from environments that pass that check. On mixing, a variance account predicted the size of reward summing’s effect on a second pair, a weak test, but it fails when the lower-variance reward is up-weighted. The limits are one 1.5B model, 300 steps, two seeds per run (three for the corrigibility target), and one usable held-out target. Thanks, happy to take questions.
