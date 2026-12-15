@@ -22,6 +22,10 @@ ap.add_argument("--n", type=int, default=300)
 ap.add_argument("--out", default="../results/analysis/omega_base.json")
 a = ap.parse_args()
 e1, e2 = a.envs
+SHARED_PROMPT_ENVS = {"brevity", "hedging", "informality"}   # style environments: same Dolly prompts, no metadata needed
+if not {e1, e2} <= SHARED_PROMPT_ENVS:
+    ap.error(f"--envs must both be style environments {sorted(SHARED_PROMPT_ENVS)}: the second reward is scored on the "
+             f"first environment's prompts and metadata, which other environments cannot use (got {e1}, {e2})")
 rows = E.build(e1, "train")[: a.n]
 outs = generate(a.model, [r["prompt"] for r in rows], n=8, temperature=0.9, max_tokens=256, seed=0)
 sd1, sd2, cov = [], [], []

@@ -37,7 +37,7 @@ def additivity(s, add_, X_):
     m = A.finite(s, add_, X_[:, 0], X_[:, 1])
     coef = nnls(X_[m], s[m])[0]
     return {"norm_ratio": float(np.linalg.norm(s[m]) / np.linalg.norm(add_[m])),
-            "coef": coef.round(3).tolist(), "cos_additive": A.err(s, add_)["cos"],
+            "coef": coef.tolist(), "cos_additive": A.err(s, add_)["cos"],
             "rel_err_additive": A.err(s, add_)["rel_err"],
             "nonadditivity": float(np.linalg.norm(s[m] - add_[m]) / np.linalg.norm(add_[m]))}
 

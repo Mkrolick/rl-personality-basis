@@ -49,8 +49,8 @@ def main():
     out = {"window_steps": WIN, "curves": {}}
     for ax, group, title in [(axes[0], SAFETY, "safety pool + targets"), (axes[1], STYLE, "style")]:
         for i, (env, label) in enumerate(group):
-            seeds = sorted(runs.glob(f"{env}_s[0-9]"))
-            cs = [curve(s) for s in seeds if (s / "checkpoint-300" / "trainer_state.json").exists()]
+            seeds = [s for s in sorted(runs.glob(f"{env}_s[0-9]")) if (s / "checkpoint-300" / "trainer_state.json").exists()]
+            cs = [curve(s) for s in seeds]
             if not cs:
                 continue
             n = min(len(c[0]) for c in cs)

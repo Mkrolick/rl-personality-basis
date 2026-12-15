@@ -420,13 +420,13 @@ def figures(st, bj, res, out: Path):
     H4 = res.get("H4")
     if H4:
         runs = {op: f"{op}_brev_hedge" for op, _ in H4_OPS if f"{op}_brev_hedge" in H4}
-        if all("ratio_seed_mean" in H4[n] for n in runs.values()):
-            # two or more mixture seeds: bar = mean over mixture seeds, dots = individual seeds
-            obs = {op: {"mean": H4[n]["ratio_seed_mean"], "seeds": [v["norm_ratio"] for v in H4[n]["seeds"].values()]}
-                   for op, n in runs.items()}
-        else:
-            obs = {}
-            for op, n in runs.items():
+        obs = {}
+        for op, n in runs.items():
+            if "ratio_seed_mean" in H4[n]:
+                # two or more mixture seeds: bar = mean over mixture seeds, dots = individual seeds
+                obs[op] = {"mean": H4[n]["ratio_seed_mean"], "seeds": [v["norm_ratio"] for v in H4[n]["seeds"].values()]}
+            else:
+                # one mixture seed: bar = that seed, error bar = spread over the single runs' seeds
                 y = H4[n]["norm_ratio"]
                 sw = H4[n].get("ratio_seedwise_additive", [y])
                 obs[op] = {"mean": y, "err": (max(y - min(sw), 0), max(max(sw) - y, 0))}
